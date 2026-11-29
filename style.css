@@ -2544,3 +2544,8 @@ body.premium-mode .sidebar-backdrop{background:rgba(15,2,1,.52)!important;backdr
 
 /* Restore the earlier clean premium background: remove snowfall entirely */
 #premiumSnowfall,body.premium-mode #premiumSnowfall{display:none!important;visibility:hidden!important;}
+
+
+/* Fix Premium homepage blank gap: keep the closed sidebar out of normal document flow. */
+body.premium-mode #navLinks{position:fixed!important;top:76px!important;left:0!important;bottom:0!important;z-index:40!important;}
+@media(max-width:650px){body.premium-mode #navLinks{top:66px!important;}}
