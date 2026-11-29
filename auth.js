@@ -17,6 +17,8 @@ const recoveryForm = $("recoveryForm");
 const newPasswordForm = $("newPasswordForm");
 const appBase = window.location.pathname.replace(/[^/]*$/, "");
 const redirectUrl = window.location.origin + appBase + "login.html";
+const returnToPremium = new URLSearchParams(window.location.search).get("return") === "premium";
+const afterAuthUrl = returnToPremium ? "premium.html?v=2" : "index.html";
 
 function showStatus(message, kind = "info") {
   statusBox.textContent = message;
@@ -156,7 +158,7 @@ otpForm.addEventListener("submit", async (event) => {
       sessionStorage.setItem("bcaSyncNewUserWelcome", "1");
       sessionStorage.setItem("bcaSyncWelcomeName", studentName);
     } catch (_) {}
-    window.location.replace("index.html");
+    window.location.replace(afterAuthUrl);
     return;
   } else {
     showForm("login");
@@ -192,8 +194,9 @@ loginForm.addEventListener("submit", async (event) => {
   if (error) return showStatus(readableError(error), "error");
   if (openAdminPanel(data.user)) return;
 
-  // After a successful student login, return to the public homepage
-  // and play the existing BCA SYNC welcome-orbit animation.
+  // Continue to the requested page when login was triggered by Premium.
+  if (returnToPremium) { window.location.replace(afterAuthUrl); return; }
+  // Otherwise return to the public homepage and play the existing welcome animation.
   const studentName = data.user.user_metadata?.display_name || data.user.email?.split("@")[0] || "Student";
   try {
     sessionStorage.setItem("bcaSyncNewUserWelcome", "1");
