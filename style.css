@@ -2552,5 +2552,10 @@ body.premium-mode #navLinks{position:fixed!important;top:76px!important;left:0!i
 
 
 
-/* Remove emoji Santa; awaiting a clean real Santa asset */
-body.premium-mode main>.hero:after{content:none!important;display:none!important;}
+
+
+/* Santa emoji peeking at the right side of premium home hero */
+body.premium-mode main>.hero{position:relative!important;overflow:hidden!important;}
+body.premium-mode main>.hero:after{content:"🎅🏻"!important;display:block!important;position:absolute!important;right:-18px!important;top:clamp(135px,24vh,240px)!important;font-size:clamp(100px,25vw,210px)!important;line-height:1!important;z-index:4!important;pointer-events:none!important;transform:translateX(48%) rotate(-8deg)!important;animation:premiumSantaPeekEmoji 6s ease-in-out infinite!important;}
+@keyframes premiumSantaPeekEmoji{0%,15%,100%{transform:translateX(48%) rotate(-8deg)!important}35%,67%{transform:translateX(0) rotate(-4deg)!important}82%{transform:translateX(10%) rotate(-6deg)!important}}
+@media(max-width:650px){body.premium-mode main>.hero:after{right:-12px!important;top:155px!important;font-size:clamp(92px,30vw,145px)!important;animation-duration:6.5s!important;}}
