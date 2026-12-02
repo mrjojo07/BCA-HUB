@@ -2846,3 +2846,24 @@ body.premium-mode main>.hero h1::before{
  body.premium-mode #brandMenuToggle::after{width:27px!important;height:26px!important;left:-2px!important;top:-10px!important;}
  body.premium-mode main>.hero h1::before{width:32px!important;height:31px!important;left:-4px!important;top:-17px!important;}
 }
+
+
+/* Final fix: use valid transparent WebP embedded in the SVG asset */
+body.premium-mode #brandMenuToggle::before{content:none!important;display:none!important;}
+body.premium-mode #brandMenuToggle::after{
+ content:""!important;display:block!important;position:absolute!important;
+ width:28px!important;height:27px!important;left:-1px!important;top:-9px!important;
+ background:url("assets/santa-cap-exact.svg?v=2") center/contain no-repeat!important;
+ transform:rotate(-12deg)!important;z-index:100!important;pointer-events:none!important;
+}
+body.premium-mode main>.hero h1::before{
+ content:""!important;display:block!important;position:absolute!important;
+ width:34px!important;height:33px!important;left:-5px!important;top:-18px!important;
+ background:url("assets/santa-cap-exact.svg?v=2") center/contain no-repeat!important;
+ transform:rotate(-12deg)!important;z-index:100!important;pointer-events:none!important;
+}
+body.premium-mode main>.hero::after{content:none!important;display:none!important;}
+@media(max-width:700px){
+ body.premium-mode #brandMenuToggle::after{width:28px!important;height:27px!important;left:-1px!important;top:-9px!important;}
+ body.premium-mode main>.hero h1::before{width:34px!important;height:33px!important;left:-5px!important;top:-18px!important;}
+}
