@@ -2811,3 +2811,12 @@ body.premium-mode .christmas-gift-trigger{display:none!important;visibility:hidd
  body.premium-mode #brandMenuToggle::after{width:39px!important;height:32px!important;left:-3px!important;top:-16px!important;}
  body.premium-mode main>.hero h1::before{width:42px!important;height:34px!important;left:-8px!important;top:-23px!important;}
 }
+
+
+/* User requested no Santa caps anywhere */
+body.premium-mode #brandMenuToggle::before,
+body.premium-mode #brandMenuToggle::after,
+body.premium-mode main>.hero h1::before,
+body.premium-mode main>.hero h1::after{
+ content:none!important;display:none!important;background:none!important;
+}
