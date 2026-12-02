@@ -2820,3 +2820,29 @@ body.premium-mode main>.hero h1::before,
 body.premium-mode main>.hero h1::after{
  content:none!important;display:none!important;background:none!important;
 }
+
+
+/* Exact uploaded Santa cap artwork — small, aligned in both requested places */
+body.premium-mode #brandMenuToggle{
+ position:relative!important;overflow:visible!important;
+}
+body.premium-mode #brandMenuToggle::before{content:none!important;display:none!important;}
+body.premium-mode #brandMenuToggle::after{
+ content:""!important;display:block!important;position:absolute!important;
+ width:29px!important;height:28px!important;left:-2px!important;top:-11px!important;
+ background:url("assets/santa-cap-exact.svg?v=1") center/contain no-repeat!important;
+ transform:rotate(-12deg)!important;filter:drop-shadow(0 1px 2px #0008)!important;
+ z-index:100!important;pointer-events:none!important;
+}
+body.premium-mode main>.hero h1{position:relative!important;}
+body.premium-mode main>.hero h1::before{
+ content:""!important;display:block!important;position:absolute!important;
+ width:34px!important;height:33px!important;left:-5px!important;top:-18px!important;
+ background:url("assets/santa-cap-exact.svg?v=1") center/contain no-repeat!important;
+ transform:rotate(-12deg)!important;filter:drop-shadow(0 1px 2px #0008)!important;
+ z-index:100!important;pointer-events:none!important;
+}
+@media(max-width:700px){
+ body.premium-mode #brandMenuToggle::after{width:27px!important;height:26px!important;left:-2px!important;top:-10px!important;}
+ body.premium-mode main>.hero h1::before{width:32px!important;height:31px!important;left:-4px!important;top:-17px!important;}
+}
