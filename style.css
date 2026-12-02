@@ -2678,3 +2678,51 @@ body.premium-mode .section-heading h2 span,body.premium-mode .about-section h2 s
  body.premium-mode main>.hero .chip-code{bottom:5px!important;left:0!important}
  body.premium-mode .semester-section{padding:48px 18px!important}
 }
+
+
+/* Christmas reference background — clean red scene, no Santa or gifts */
+body.premium-mode #brandMenuToggle:after,
+body.premium-mode .hero h1:before{content:none!important;display:none!important;}
+body.premium-mode main>.hero .hero-art:before,
+body.premium-mode main>.hero .hero-art:after{content:none!important;display:none!important;}
+body.premium-mode main>.hero{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:
+ radial-gradient(ellipse at 52% 35%,#8f0808 0%,#650000 42%,#330000 100%)!important;
+}
+body.premium-mode main>.hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ opacity:.95!important;pointer-events:none!important;
+ background:
+ radial-gradient(circle at 4% 8%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 15% 23%,#ffd9d9 0 1px,transparent 2px),
+ radial-gradient(circle at 34% 12%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 57% 28%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 78% 17%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 91% 41%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 23% 66%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 67% 72%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 44% 83%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 84% 89%,#fff 0 1px,transparent 2px);
+ background-size:180px 170px,230px 210px,260px 190px,210px 240px,190px 220px,240px 180px,220px 190px,200px 210px,240px 210px,210px 200px;
+}
+body.premium-mode main>.hero:after{
+ content:"🎄"!important;position:absolute!important;left:-24px!important;top:-25px!important;
+ width:240px!important;height:190px!important;font-size:0!important;line-height:1!important;
+ opacity:.95!important;pointer-events:none!important;z-index:1!important;
+ background:radial-gradient(ellipse at 25% 5%,#ffd94c 0 2px,transparent 4px),
+ radial-gradient(ellipse at 40% 20%,#d91d1d 0 5px,transparent 7px),
+ radial-gradient(ellipse at 18% 35%,#f5c84b 0 3px,transparent 5px),
+ radial-gradient(ellipse at 55% 8%,#fff0a0 0 2px,transparent 4px);
+}
+body.premium-mode main>.hero .hero-content,
+body.premium-mode main>.hero .hero-art{z-index:2!important;}
+body.premium-mode main>.hero{padding-top:68px!important;padding-bottom:90px!important;}
+body.premium-mode main>.hero .hero-art{opacity:0!important;visibility:hidden!important;}
+body.premium-mode main>.hero .hero-content{max-width:680px!important;}
+body.premium-mode main>.hero .hero-note{margin-top:34px!important;}
+@media(max-width:700px){
+ body.premium-mode main>.hero{padding:52px 22px 95px!important;min-height:0!important;}
+ body.premium-mode main>.hero .hero-art{display:none!important;}
+ body.premium-mode main>.hero:after{width:170px!important;height:140px!important;left:-18px!important;top:-18px!important;}
+}
