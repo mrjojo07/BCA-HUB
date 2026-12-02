@@ -2771,3 +2771,11 @@ body.premium-mode main>.hero .hero-content{position:relative!important;z-index:3
  body.premium-mode main>.hero h1::before{width:40px!important;height:32px!important;left:-6px!important;top:-24px!important;}
  body.premium-mode main>.hero::after{width:135px!important;height:155px!important;left:-15px!important;top:-8px!important;}
 }
+
+
+/* Keep only the Santa hat decorations in the premium Christmas theme */
+body.premium-mode .christmas-gift-trigger,
+body.premium-mode .christmas-gift-modal{display:none!important;}
+body.premium-mode main>.hero::after{
+ content:none!important;display:none!important;background:none!important;
+}
