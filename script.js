@@ -186,6 +186,13 @@ function showNotesModules() {
   subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function showMaterials(category, moduleNumber = 0) {
+  if (["notes", "important-questions", "previous-year-questions", "answer-key"].includes(category)) {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) {
+      window.location.href = "login.html?mode=login";
+      return;
+    }
+  }
   if (category === "mcq") { startMcqQuiz(); return; }
   const labels = {"notes":"Notes","important-questions":"Important Questions","previous-year-questions":"Previous Year Questions","answer-key":"Answer Key","mcq":"MCQ"};
   const backTarget = category === "notes" && moduleNumber ? "modules" : "subject";
