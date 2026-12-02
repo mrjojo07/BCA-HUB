@@ -2564,3 +2564,117 @@ body.premium-mode #brandMenuToggle{position:relative!important;overflow:visible!
 body.premium-mode #brandMenuToggle:after{content:"";position:absolute;left:-3px;top:-16px;width:39px;height:32px;background:url("assets/santa-hat.svg") center/contain no-repeat;transform:rotate(-17deg);filter:drop-shadow(0 2px 3px #0008);pointer-events:none;z-index:8;}
 body.premium-mode .hero h1{position:relative;}
 body.premium-mode .hero h1:before{content:"";position:absolute;left:-8px;top:-23px;width:42px;height:34px;background:url("assets/santa-hat.svg") center/contain no-repeat;transform:rotate(-17deg);filter:drop-shadow(0 2px 3px #0008);pointer-events:none;z-index:10;}
+
+
+/* BCA SYNC Christmas home redesign — premium theme only */
+body.premium-mode{background:#260300!important;color:#fff8ef!important;}
+body.premium-mode .site-header{
+ background:linear-gradient(100deg,#260300 0%,#4b0805 48%,#240200 100%)!important;
+ border-bottom:1px solid #d9a83e!important;box-shadow:0 5px 24px #170000aa!important;
+}
+body.premium-mode .brand b{color:#ffd65b!important}
+body.premium-mode .header-search,body.premium-mode .notification-bell,body.premium-mode .account-button{
+ border-color:#b72c20!important;background:#190403!important;color:#fff5dc!important;
+}
+body.premium-mode .upload-notes-bar{
+ background:linear-gradient(90deg,#310300,#690b08 50%,#310300)!important;
+ border-bottom:1px solid #9c261a!important;padding-top:9px!important;padding-bottom:9px!important;
+}
+body.premium-mode .header-upload-notes,body.premium-mode .header-admin-button{
+ background:linear-gradient(110deg,#ffe58a,#d99b24)!important;color:#2c1000!important;
+ border:1px solid #fff0ae!important;box-shadow:0 0 18px #ffbf3e55!important;
+}
+body.premium-mode main>.hero{
+ min-height:610px!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(220px,.75fr)!important;
+ align-items:center!important;overflow:hidden!important;isolation:isolate!important;
+ padding:68px max(6vw,25px) 54px!important;
+ border:1px solid #a82a1b!important;
+ background:
+ radial-gradient(ellipse at 77% 44%,#a51b0c88 0%,transparent 34%),
+ radial-gradient(ellipse at 40% 80%,#7e130a99 0%,transparent 48%),
+ linear-gradient(135deg,#310300 0%,#610800 48%,#260200 100%)!important;
+}
+body.premium-mode main>.hero:before{
+ content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;right:0;top:0;
+ opacity:.78;pointer-events:none;z-index:0;
+ background:
+ radial-gradient(circle at 7% 17%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 26% 35%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 58% 18%,#fff 0 1.5px,transparent 3px),
+ radial-gradient(circle at 76% 65%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 37% 77%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 89% 22%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 16% 88%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 64% 91%,#fff 0 1px,transparent 2px);
+ background-size:180px 170px,230px 210px,260px 190px,210px 240px,190px 220px,240px 180px,220px 190px,200px 210px;
+}
+body.premium-mode main>.hero:after{
+ content:"🎄";position:absolute;left:-13px;top:-28px;font-size:105px;line-height:1;
+ opacity:.9;filter:drop-shadow(0 5px 8px #160000);z-index:1;pointer-events:none;
+}
+body.premium-mode main>.hero .hero-content{z-index:3!important;max-width:610px}
+body.premium-mode main>.hero .eyebrow{color:#ffe17a!important;font-size:12px!important;letter-spacing:2.2px!important}
+body.premium-mode main>.hero .eyebrow-dot{background:#ffe17a!important;box-shadow:0 0 12px #ffe17a!important}
+body.premium-mode main>.hero h1{color:#fff!important;font-size:clamp(45px,6vw,76px)!important;line-height:1.02!important;letter-spacing:-2px!important;margin-top:27px!important}
+body.premium-mode main>.hero h1 span{color:#ffd45b!important;text-shadow:0 2px 22px #ffb52c35}
+body.premium-mode main>.hero .hero-copy{color:#fff0df!important;font-size:clamp(14px,1.6vw,17px)!important;line-height:1.65!important;max-width:500px!important}
+body.premium-mode main>.hero .hero-actions{gap:14px!important;flex-wrap:wrap!important}
+body.premium-mode main>.hero .button-gold{
+ background:linear-gradient(110deg,#ffe477,#f2b832)!important;color:#2b1100!important;
+ border:1px solid #fff0a4!important;border-radius:11px!important;box-shadow:0 5px 20px #ffb52c44!important;
+}
+body.premium-mode main>.hero .text-link{
+ background:#350400!important;color:#ffe28a!important;-webkit-text-fill-color:#ffe28a!important;
+ border:1px solid #e7b83d!important;border-radius:11px!important;
+}
+body.premium-mode main>.hero .hero-note{color:#ffe3a0!important;margin-top:30px!important;font-size:12px!important}
+body.premium-mode main>.hero .note-icon{color:#ffdf73!important}
+body.premium-mode main>.hero .hero-art{
+ height:420px!important;min-width:0!important;z-index:2!important;position:relative!important;
+ display:grid!important;place-items:center!important;
+}
+body.premium-mode main>.hero .code-card{
+ width:min(340px,92%)!important;background:linear-gradient(145deg,#250704eF,#160301f2)!important;
+ border:1px solid #e6b84c88!important;box-shadow:0 25px 65px #13000099!important;
+}
+body.premium-mode main>.hero .floating-chip{background:#280400!important;border-color:#e2b64d!important;color:#ffe6a0!important}
+body.premium-mode main>.hero .chip-notes{top:30px!important;right:-4px!important}
+body.premium-mode main>.hero .chip-code{bottom:22px!important;left:-8px!important}
+body.premium-mode main>.hero .sparkle{color:#ffe18a!important}
+body.premium-mode main>.hero .hero-art:after{
+ content:"🎅";position:absolute;right:-15px;top:42px;font-size:clamp(110px,18vw,190px);
+ line-height:1;z-index:4;filter:drop-shadow(0 12px 16px #140000aa);
+ transform:rotate(5deg);pointer-events:none;
+}
+body.premium-mode main>.hero .hero-art:before{
+ content:"🎁";position:absolute;right:2px;bottom:-13px;font-size:clamp(54px,8vw,84px);
+ z-index:5;filter:drop-shadow(0 8px 10px #140000aa);pointer-events:none;
+}
+body.premium-mode .semester-section,body.premium-mode .countdown-section,
+body.premium-mode .community-upload-section,body.premium-mode .saved-resources-section,
+body.premium-mode .resource-request-section{
+ background:linear-gradient(145deg,#350400,#220200)!important;color:#fff3e2!important;
+ border-top:1px solid #a62b1b!important;
+}
+body.premium-mode .semester-card,body.premium-mode .countdown-card,body.premium-mode .resource-card,
+body.premium-mode .subject-item,body.premium-mode .saved-resources-list{
+ background:linear-gradient(145deg,#4a0905,#260300)!important;border-color:#b77c36!important;
+}
+body.premium-mode .semester-card>span,body.premium-mode .semester-card i,
+body.premium-mode .resource-card>a,body.premium-mode .syllabus-link{color:#ffda6a!important}
+body.premium-mode .semester-card:hover,body.premium-mode .subject-item:hover{border-color:#ffe18a!important}
+body.premium-mode .section-heading h2 span,body.premium-mode .about-section h2 span{color:#ffd45b!important}
+@media(max-width:700px){
+ body.premium-mode main>.hero{
+  min-height:0!important;grid-template-columns:1fr!important;padding:42px 22px 30px!important;
+ }
+ body.premium-mode main>.hero .hero-content{max-width:100%!important}
+ body.premium-mode main>.hero h1{font-size:clamp(43px,12vw,62px)!important;margin:22px 0 16px!important}
+ body.premium-mode main>.hero .hero-art{height:250px!important;margin-top:16px!important}
+ body.premium-mode main>.hero .code-card{width:min(78%,330px)!important;transform:rotate(-3deg)!important}
+ body.premium-mode main>.hero .hero-art:after{font-size:118px!important;right:-13px!important;top:18px!important}
+ body.premium-mode main>.hero .hero-art:before{font-size:57px!important;right:3px!important;bottom:-9px!important}
+ body.premium-mode main>.hero .chip-notes{top:9px!important;right:0!important}
+ body.premium-mode main>.hero .chip-code{bottom:5px!important;left:0!important}
+ body.premium-mode .semester-section{padding:48px 18px!important}
+}
