@@ -2867,3 +2867,28 @@ body.premium-mode main>.hero::after{content:none!important;display:none!importan
  body.premium-mode #brandMenuToggle::after{width:28px!important;height:27px!important;left:-1px!important;top:-9px!important;}
  body.premium-mode main>.hero h1::before{width:34px!important;height:33px!important;left:-5px!important;top:-18px!important;}
 }
+
+
+/* Fine alignment: slightly smaller, neatly tilted Santa caps */
+body.premium-mode #brandMenuToggle::after{
+ width:23px!important;height:22px!important;
+ left:1px!important;top:-7px!important;
+ transform:rotate(-16deg)!important;
+}
+body.premium-mode main>.hero h1::before{
+ width:28px!important;height:27px!important;
+ left:-2px!important;top:-15px!important;
+ transform:rotate(-16deg)!important;
+}
+@media(max-width:700px){
+ body.premium-mode #brandMenuToggle::after{
+  width:23px!important;height:22px!important;
+  left:1px!important;top:-7px!important;
+  transform:rotate(-16deg)!important;
+ }
+ body.premium-mode main>.hero h1::before{
+  width:28px!important;height:27px!important;
+  left:-2px!important;top:-15px!important;
+  transform:rotate(-16deg)!important;
+ }
+}
