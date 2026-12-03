@@ -17,6 +17,12 @@
 
 </head>
 <body class="admin-page">
+  <script>
+    // Restore the selected Gold Premium theme in Admin Panel without importing homepage-only themes.
+    if (sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium") {
+      document.body.classList.add("premium-mode");
+    }
+  </script>
   <header class="site-header">
     <a class="brand" href="index.html"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt="" aria-hidden="true"><span>BCA <b>SYNC</b></span></a>
     <nav style="display:flex;gap:16px;align-items:center"><a class="admin-back" href="index.html">← Back to website</a></nav>
