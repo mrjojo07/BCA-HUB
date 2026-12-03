@@ -772,16 +772,26 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
             const aiBox = document.createElement("div");
             aiBox.className = "admin-ai-bug-box";
             const aiHeading = document.createElement("strong");
-            aiHeading.textContent = "Automatic Bug Check · Free";
+            aiHeading.textContent = "Gemini AI Bug Analysis";
             const aiState = document.createElement("span");
             aiState.className = "admin-ai-bug-state";
-            const check = getLocalBugCheck(item.details);
-            aiState.textContent = "Rule-based check complete";
+            const completed = item.ai_status === "completed";
+            const check = completed ? {
+              severity: item.ai_severity || "medium",
+              summary: item.ai_summary || "",
+              rootCause: item.ai_root_cause || "",
+              suggestedFix: item.ai_suggested_fix || "",
+              steps: item.ai_steps || ""
+            } : getLocalBugCheck(item.details);
+            aiState.textContent = completed ? "Gemini analysis complete" :
+              item.ai_status === "processing" ? "Gemini is analyzing…" :
+              item.ai_status === "failed" ? "Gemini unavailable · preliminary check shown" :
+              "Preliminary check · waiting for Gemini";
             aiBox.append(aiHeading, aiState);
 
             const severity = document.createElement("p");
             severity.className = "admin-ai-bug-severity";
-            severity.textContent = "Estimated priority: " + check.severity.toUpperCase();
+            severity.textContent = (completed ? "AI-estimated priority: " : "Preliminary priority: ") + String(check.severity).toUpperCase();
             aiBox.append(severity);
             const addAiDetail = (label, value) => {
               if (!value) return;
@@ -794,13 +804,15 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
               section.append(heading, body);
               aiBox.append(section);
             };
-            addAiDetail("Automatic summary", check.summary);
+            addAiDetail("Summary", check.summary);
             addAiDetail("Possible cause", check.rootCause);
-            addAiDetail("Suggested checks · Admin review only", check.suggestedFix);
+            addAiDetail("Suggested fix · Admin review only", check.suggestedFix);
             addAiDetail("Verification steps", check.steps);
             const note = document.createElement("p");
             note.className = "admin-ai-bug-note";
-            note.textContent = "This free keyword-based check can be inaccurate and does not change website code. Admin must verify the issue and approve any fix.";
+            note.textContent = completed
+              ? "Gemini provides a suggested diagnosis only. It has not inspected the live website or changed code. Admin must reproduce the issue and approve any fix."
+              : "This keyword-based result is only a temporary fallback until Gemini is configured and a new bug report is submitted. Admin must verify every suggested fix.";
             aiBox.append(note);
             card.append(aiBox);
           }
