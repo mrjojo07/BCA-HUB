@@ -693,7 +693,7 @@ subjectBrowser?.addEventListener("click", (event) => {
 
 
 
-/* Feedback is stored privately in Supabase. Bug reports are automatically sent for AI triage. */
+/* Feedback is stored privately in Supabase. Bug reports use a local, rule-based check (no external AI/API). */
 const feedbackForm = document.getElementById("feedbackForm");
 feedbackForm?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -707,7 +707,6 @@ feedbackForm?.addEventListener("submit", async event => {
   button.disabled = true;
   status.textContent = "Sending feedback…";
   try {
-    const submissionToken = crypto.randomUUID();
     const response = await fetch("https://efbkhmfekfujbwfdpfhk.supabase.co/rest/v1/feedback", {
       method: "POST",
       headers: {
@@ -716,37 +715,13 @@ feedbackForm?.addEventListener("submit", async event => {
         "Content-Type": "application/json",
         "Prefer": "return=minimal"
       },
-      body: JSON.stringify({ topic, rating, details, submission_token: submissionToken })
+      body: JSON.stringify({ topic, rating, details })
     });
     if (!response.ok) throw new Error("Feedback could not be sent. Please try again.");
-
     feedbackForm.reset();
-    if (topic === "Website issue / Bug") {
-      status.textContent = "Bug report received. AI is checking it now…";
-      try {
-        const aiResponse = await fetch("https://efbkhmfekfujbwfdpfhk.supabase.co/functions/v1/analyze-bug-feedback", {
-          method: "POST",
-          headers: {
-            "apikey": "sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ submission_token: submissionToken })
-        });
-        if (aiResponse.ok) {
-          status.textContent = "Bug report received and AI analysis completed. Admin will review the suggested fix.";
-        } else if (aiResponse.status === 503) {
-          status.textContent = "Bug report received. AI setup is pending; Admin can still review your report.";
-        } else if (aiResponse.status === 429) {
-          status.textContent = "Bug report received. AI queue is busy; Admin can review it shortly.";
-        } else {
-          status.textContent = "Bug report received. AI could not complete the check, but Admin has your report.";
-        }
-      } catch (_) {
-        status.textContent = "Bug report received. AI check could not connect, but Admin has your report.";
-      }
-    } else {
-      status.textContent = "Thank you! Your feedback was sent successfully.";
-    }
+    status.textContent = topic === "Website issue / Bug"
+      ? "Bug report received. A free automatic check will be shown in the Admin Panel."
+      : "Thank you! Your feedback was sent successfully.";
   } catch (error) {
     status.textContent = error.message || "Could not send feedback. Please try again.";
   } finally {
