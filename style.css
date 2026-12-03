@@ -2898,3 +2898,17 @@ body:not(.premium-mode) main>.hero .hero-art::after{
  content:none!important;
  background-image:none!important;
 }
+
+
+/* Premium profile menu: keep dashboard, saved notes and logout visible. */
+body.premium-mode .account-dropdown #accountProfileLink,
+body.premium-mode .account-dropdown #accountSavedLink,
+body.premium-mode .account-dropdown #accountLogoutButton{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body.premium-mode .account-dropdown #accountSavedLink[hidden],
+body.premium-mode .account-dropdown #accountLogoutButton[hidden]{
+  display:block!important;
+}
