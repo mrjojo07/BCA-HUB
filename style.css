@@ -2900,31 +2900,18 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 }
 
 
-/* Pin the profile menu as a floating layer so it overlays the Admin / Upload Notes row. */
-.site-header{
-  position:sticky!important;
-  top:0!important;
-  z-index:5000!important;
-  overflow:visible!important;
-}
-.site-header .header-actions,
-.site-header .account-menu-wrap{
-  position:static!important;
-  overflow:visible!important;
-}
-.site-header .account-dropdown{
+/* The profile menu is moved to body by script.js so no header stacking context can cover it. */
+.account-dropdown.account-dropdown-portal{
   position:fixed!important;
-  z-index:10000!important;
-  top:74px!important;
-  right:14px!important;
+  z-index:100000!important;
+  left:14px;
+  right:auto!important;
+  top:74px;
   width:min(230px,calc(100vw - 28px))!important;
   max-height:calc(100vh - 90px)!important;
+  max-height:calc(100dvh - 90px)!important;
+  overflow-x:hidden!important;
   overflow-y:auto!important;
 }
-.upload-notes-bar{position:relative!important;z-index:1!important;}
-@media(min-width:700px){
-  .site-header .account-dropdown{top:84px!important;right:clamp(18px,3vw,42px)!important;}
-}
-/* Keep authentication-controlled hidden states intact. */
-.account-dropdown[hidden],
-.account-dropdown [hidden]{display:none!important;}
+.account-dropdown-portal[hidden],
+.account-dropdown-portal [hidden]{display:none!important;}
