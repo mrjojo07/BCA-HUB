@@ -628,6 +628,10 @@ async function syncSavedResourcesFromAccount() {
 }
 syncSavedResourcesFromAccount();
 const savedPanel = document.getElementById("savedResourcesSection");
+if(savedPanel){
+  savedPanel.classList.add("saved-resources-portal");
+  document.body.appendChild(savedPanel);
+}
 function closeSavedResources() {
   if (savedPanel) savedPanel.hidden = true;
   document.getElementById("savedResourcesButton")?.setAttribute("aria-expanded", "false");
