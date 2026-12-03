@@ -75,7 +75,7 @@
       const isAdmin=meta.role==="admin"||meta.admin===true;
       if(adminPanelMenu) adminPanelMenu.hidden=!isAdmin;
       if(adminPanelTopButton) adminPanelTopButton.hidden=!isAdmin;
-      if(headerChatButton) headerChatButton.hidden=isAdmin;
+      if(headerChatButton) headerChatButton.hidden=false;
     };
     // Read the locally cached session first to avoid waiting for a network user lookup.
     supabase.auth.getSession().then(({data:{session}})=>setAdminMenuVisible(session?.user||null));
