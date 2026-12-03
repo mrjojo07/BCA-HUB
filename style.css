@@ -2900,15 +2900,39 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 }
 
 
-/* Premium profile menu: keep dashboard, saved notes and logout visible. */
-body.premium-mode .account-dropdown #accountProfileLink,
-body.premium-mode .account-dropdown #accountSavedLink,
-body.premium-mode .account-dropdown #accountLogoutButton{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
+/* Keep the profile dropdown above the Admin / Upload Notes row. */
+.site-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:2000!important;
+  overflow:visible!important;
 }
+.site-header .header-actions,
+.site-header .account-menu-wrap{
+  position:relative!important;
+  z-index:2001!important;
+  overflow:visible!important;
+}
+.site-header .account-dropdown{
+  position:absolute!important;
+  z-index:2002!important;
+  right:0!important;
+  top:calc(100% + 10px)!important;
+  max-height:calc(100vh - 90px)!important;
+  overflow-y:auto!important;
+}
+.upload-notes-bar{
+  position:relative!important;
+  z-index:1!important;
+}
+body.premium-mode .account-dropdown a,
+body.premium-mode .account-dropdown button{
+  display:block;
+  visibility:visible;
+  opacity:1;
+}
+/* Respect the auth script's hidden state for Saved Notes and Logout. */
 body.premium-mode .account-dropdown #accountSavedLink[hidden],
 body.premium-mode .account-dropdown #accountLogoutButton[hidden]{
-  display:block!important;
+  display:none!important;
 }
