@@ -10,6 +10,8 @@
   <style>
 .admin-bulk-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;padding:14px;border:1px solid #26364c;border-radius:12px;background:#0b1421}.admin-bulk-step{font-size:12px;line-height:1.6;color:#c4d0e0}.admin-bulk-step strong{display:block;color:#eaf2ff;font-size:13px;margin-bottom:4px}@media(max-width:620px){.admin-bulk-guide{grid-template-columns:1fr}}.admin-resource-requests{display:grid;gap:12px;margin-top:16px}.admin-request-card{padding:16px;border:1px solid #26364c;border-radius:12px;background:#0b1421}.admin-request-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.admin-request-top strong{font-size:13px;color:#eaf2ff}.admin-request-state{flex:none;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700}.admin-request-state.is-open{background:#123b2c;color:#86e0b1}.admin-request-state.is-closed{background:#263448;color:#aebbd0}.admin-request-body{white-space:pre-wrap;overflow-wrap:anywhere;color:#c4d0e0;font-size:12px;line-height:1.6;margin:10px 0 14px}
 .admin-nav{position:sticky;top:8px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px;margin:16px 0 22px;border:1px solid #26364c;border-radius:14px;background:rgba(7,13,23,.96);backdrop-filter:blur(12px);scrollbar-width:thin}.admin-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #26364c;border-radius:10px;color:#dce8f8;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s}.admin-nav a:hover,.admin-nav a:focus-visible{background:#14243a;border-color:#4b83c5;color:#fff;outline:none}.admin-nav a span{font-size:15px}@media(max-width:620px){.admin-nav{top:4px;margin:12px -4px 18px;padding:8px}.admin-nav a{padding:10px 12px}}
+
+.admin-ai-bug-box{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid #35506d;border-radius:12px;background:#0a1726}.admin-ai-bug-box>strong{font-size:13px;color:#8fc7ff}.admin-ai-bug-state{width:max-content;padding:4px 9px;border-radius:20px;background:#1a2d43;color:#d8eaff;font-size:10px;font-weight:700}.admin-ai-bug-severity{margin:0;color:#f4d28a;font-size:11px;font-weight:800}.admin-ai-bug-detail{display:grid;gap:4px}.admin-ai-bug-detail b{font-size:11px;color:#d9e8fa}.admin-ai-bug-detail p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9db;font-size:12px;line-height:1.65}.admin-ai-bug-note{margin:0;color:#9aabc0;font-size:10px;line-height:1.6}
 </style>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
@@ -706,7 +708,7 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
       try {
         const { data: items, error } = await supabase
           .from("feedback")
-          .select("id, topic, rating, details, created_at")
+          .select("id, topic, rating, details, created_at, ai_status, ai_severity, ai_summary, ai_root_cause, ai_suggested_fix, ai_steps, ai_analyzed_at")
           .order("created_at", { ascending: false })
           .limit(100);
         if (error) throw error;
@@ -720,7 +722,47 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
           top.append(title, rating);
           const meta = document.createElement("p"); meta.className = "admin-intro"; meta.textContent = new Date(item.created_at).toLocaleString();
           const details = document.createElement("p"); details.className = "admin-request-body"; details.textContent = item.details;
-          card.append(top, meta, details); feedbackList.append(card);
+          card.append(top, meta, details);
+
+          if (item.topic === "Website issue / Bug") {
+            const aiBox = document.createElement("div");
+            aiBox.className = "admin-ai-bug-box";
+            const aiHeading = document.createElement("strong");
+            aiHeading.textContent = "AI Bug Assistant";
+            const aiState = document.createElement("span");
+            aiState.className = "admin-ai-bug-state";
+            const states = { pending: "Waiting for AI", processing: "Analysing…", completed: "Analysis complete", failed: "Needs attention" };
+            aiState.textContent = states[item.ai_status] || "Not analysed";
+            aiBox.append(aiHeading, aiState);
+
+            if (item.ai_severity) {
+              const severity = document.createElement("p");
+              severity.className = "admin-ai-bug-severity";
+              severity.textContent = "Severity: " + item.ai_severity.toUpperCase();
+              aiBox.append(severity);
+            }
+            const addAiDetail = (label, value) => {
+              if (!value) return;
+              const section = document.createElement("div");
+              section.className = "admin-ai-bug-detail";
+              const heading = document.createElement("b");
+              heading.textContent = label;
+              const body = document.createElement("p");
+              body.textContent = value;
+              section.append(heading, body);
+              aiBox.append(section);
+            };
+            addAiDetail("AI summary", item.ai_summary);
+            addAiDetail("Likely cause", item.ai_root_cause);
+            addAiDetail("Suggested fix · Admin review only", item.ai_suggested_fix);
+            addAiDetail("Verification steps", item.ai_steps);
+            const note = document.createElement("p");
+            note.className = "admin-ai-bug-note";
+            note.textContent = "AI suggestions may be incorrect. Test and review any change before publishing it to the live website.";
+            aiBox.append(note);
+            card.append(aiBox);
+          }
+          feedbackList.append(card);
         });
       } catch (error) { feedbackStatus.textContent = error.message || "Could not load feedback. Check Admin access and MFA."; }
     }
