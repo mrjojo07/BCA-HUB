@@ -2884,3 +2884,17 @@ body.premium-mode main>.hero .christmas-santa-mascot{
   right:-12px!important;top:31%!important;
  }
 }
+
+
+/* Old theme: remove all Santa decorations; keep Christmas art confined to premium mode */
+body:not(.premium-mode) .christmas-santa-mascot,
+body:not(.premium-mode) #brandMenuToggle::before,
+body:not(.premium-mode) #brandMenuToggle::after,
+body:not(.premium-mode) main>.hero h1::before,
+body:not(.premium-mode) main>.hero h1::after,
+body:not(.premium-mode) main>.hero .hero-art::before,
+body:not(.premium-mode) main>.hero .hero-art::after{
+ display:none!important;
+ content:none!important;
+ background-image:none!important;
+}
