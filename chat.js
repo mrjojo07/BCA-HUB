@@ -6,7 +6,7 @@ let session=null, user=null, isAdmin=false, adminMfa=false, activeRoom=null, liv
 const escText=value=>String(value??"");
 function status(message,error=false){statusBox.textContent=message;statusBox.classList.toggle("is-error",error);statusBox.hidden=false;}
 function timeLabel(value){return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",month:"short",day:"numeric"}).format(new Date(value));}
-function roomButton(room,label){const b=document.createElement("button");b.type="button";b.className="chat-room-option";b.innerHTML='<span class="chat-room-icon chat-room-icon-private">✉</span><span><strong></strong><small>Private conversation</small></span><i>›</i>';b.querySelector("strong").textContent=label;b.addEventListener("click",()=>selectRoom(room));return b;}
+function roomButton(room,label){const b=document.createElement("button");b.type="button";b.className="chat-room-option";b.innerHTML='<span class="chat-room-icon chat-room-icon-private">✉</span><span><strong></strong><small>Private conversation</small></span><i>›</i>';b.querySelector("strong").textContent=label;b.dataset.roomId=room.id;b.addEventListener("click",()=>selectRoom(room));return b;}
 function setActiveButton(id){document.querySelectorAll(".chat-sidebar .chat-room-option").forEach(b=>b.classList.remove("active"));el(id)?.classList.add("active");}
 async function ensureStudentRoom(){
   const found=await supabase.from("chat_rooms").select("*").eq("room_type","private").eq("student_id",user.id).maybeSingle();
@@ -61,7 +61,7 @@ async function selectRoom(room){
   el("activeRoomTitle").textContent=isGroup?"Group Discussion":(isAdmin?(room.student_name||"Student")+" · Private Chat":"Private Admin Chat");
   el("activeRoomSubtitle").textContent=isGroup?"Visible to all signed-in BCA SYNC students":"Visible only to this student and authorized administrators";
   el("chatMessageInput").placeholder=isGroup?"Write a study question or helpful reply…":"Ask your doubt privately to the Admin…";
-  setActiveButton(isGroup?"groupRoomButton":"privateRoomButton");
+  if(isGroup){setActiveButton("groupRoomButton");}else if(isAdmin){document.querySelectorAll(".chat-sidebar .chat-room-option").forEach(b=>b.classList.remove("active"));el("adminRoomList").querySelector('[data-room-id="'+room.id+'"]')?.classList.add("active");}else{setActiveButton("privateRoomButton");}
   messagesBox.innerHTML='<div class="chat-empty-state"><span>Loading messages…</span></div>';
   await loadMessages();
   liveChannel=supabase.channel("chat-room-"+room.id)
