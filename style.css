@@ -2915,3 +2915,29 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 }
 .account-dropdown-portal[hidden],
 .account-dropdown-portal [hidden]{display:none!important;}
+
+
+/* Saved Notes panel portal: keep it above the header and Upload Notes/Admin row. */
+.saved-resources-section.saved-resources-portal{
+  position:fixed!important;
+  z-index:100000!important;
+  top:82px!important;
+  right:22px!important;
+  left:auto!important;
+  width:min(440px,calc(100vw - 28px))!important;
+  max-height:calc(100vh - 104px)!important;
+  max-height:calc(100dvh - 104px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+@media(max-width:600px){
+  .saved-resources-section.saved-resources-portal{
+    top:72px!important;
+    right:10px!important;
+    width:calc(100vw - 20px)!important;
+    max-height:calc(100vh - 84px)!important;
+    max-height:calc(100dvh - 84px)!important;
+    padding:17px!important;
+  }
+}
+.saved-resources-section.saved-resources-portal[hidden]{display:none!important;}
