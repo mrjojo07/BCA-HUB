@@ -12,6 +12,7 @@
 .admin-nav{position:sticky;top:8px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px;margin:16px 0 22px;border:1px solid #26364c;border-radius:14px;background:rgba(7,13,23,.96);backdrop-filter:blur(12px);scrollbar-width:thin}.admin-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #26364c;border-radius:10px;color:#dce8f8;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s}.admin-nav a:hover,.admin-nav a:focus-visible{background:#14243a;border-color:#4b83c5;color:#fff;outline:none}.admin-nav a span{font-size:15px}@media(max-width:620px){.admin-nav{top:4px;margin:12px -4px 18px;padding:8px}.admin-nav a{padding:10px 12px}}
 
 .admin-ai-bug-box{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid #35506d;border-radius:12px;background:#0a1726}.admin-ai-bug-box>strong{font-size:13px;color:#8fc7ff}.admin-ai-bug-state{width:max-content;padding:4px 9px;border-radius:20px;background:#1a2d43;color:#d8eaff;font-size:10px;font-weight:700}.admin-ai-bug-severity{margin:0;color:#f4d28a;font-size:11px;font-weight:800}.admin-ai-bug-detail{display:grid;gap:4px}.admin-ai-bug-detail b{font-size:11px;color:#d9e8fa}.admin-ai-bug-detail p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9db;font-size:12px;line-height:1.65}.admin-ai-bug-note{margin:0;color:#9aabc0;font-size:10px;line-height:1.6}
+.admin-ai-fix-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:4px}.admin-ai-fix-button{width:max-content;max-width:100%;font-size:12px}.admin-ai-fix-status{font-size:11px;color:#b9c9db}.admin-ai-fix-link{color:#8fc7ff;font-size:12px;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 </style>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
@@ -752,7 +753,7 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
       try {
         const { data: items, error } = await supabase
           .from("feedback")
-          .select("id, topic, rating, details, created_at, ai_status, ai_severity, ai_summary, ai_root_cause, ai_suggested_fix, ai_steps, ai_analyzed_at")
+          .select("id, topic, rating, details, created_at, ai_status, ai_severity, ai_summary, ai_root_cause, ai_suggested_fix, ai_steps, ai_analyzed_at, ai_fix_status, ai_fix_pr_url, ai_fix_pr_number, ai_fix_branch, ai_fix_created_at")
           .order("created_at", { ascending: false })
           .limit(100);
         if (error) throw error;
@@ -811,9 +812,56 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
             const note = document.createElement("p");
             note.className = "admin-ai-bug-note";
             note.textContent = completed
-              ? "Gemini provides a suggested diagnosis only. It has not inspected the live website or changed code. Admin must reproduce the issue and approve any fix."
+              ? "Gemini provides a suggested diagnosis only. Approving prepares a GitHub Pull Request; the live website changes only after an administrator reviews and merges it."
               : "This keyword-based result is only a temporary fallback until Gemini is configured and a new bug report is submitted. Admin must verify every suggested fix.";
             aiBox.append(note);
+
+            const fixActions = document.createElement("div");
+            fixActions.className = "admin-ai-fix-actions";
+            const fixStatus = document.createElement("span");
+            fixStatus.className = "admin-ai-fix-status";
+            const hasPullRequest = typeof item.ai_fix_pr_url === "string" && item.ai_fix_pr_url.startsWith("https://github.com/");
+            if (hasPullRequest) {
+              fixStatus.textContent = "Code proposal created · not live yet";
+              const pullLink = document.createElement("a");
+              pullLink.className = "admin-ai-fix-link";
+              pullLink.href = item.ai_fix_pr_url;
+              pullLink.target = "_blank";
+              pullLink.rel = "noopener noreferrer";
+              pullLink.textContent = "Review GitHub Pull Request #" + String(item.ai_fix_pr_number || "");
+              fixActions.append(fixStatus, pullLink);
+            } else {
+              fixStatus.textContent = item.ai_fix_status === "processing" ? "Preparing code proposal…" :
+                item.ai_fix_status === "failed" ? "Last attempt failed · you can retry" :
+                "Admin approval required";
+              const approveFix = document.createElement("button");
+              approveFix.type = "button";
+              approveFix.className = "admin-action admin-ai-fix-button";
+              approveFix.textContent = item.ai_fix_status === "failed" ? "Retry AI Code Fix" : "Approve & Generate Code Fix";
+              approveFix.disabled = !completed || item.ai_fix_status === "processing";
+              approveFix.addEventListener("click", async () => {
+                if (!window.confirm("Approve this AI-assisted code proposal? Gemini will prepare a small patch and create a GitHub Pull Request. The live website will NOT change until you review and merge that Pull Request.")) return;
+                approveFix.disabled = true;
+                approveFix.textContent = "Preparing…";
+                fixStatus.textContent = "Checking the report and preparing a GitHub Pull Request…";
+                try {
+                  const { data, error } = await supabase.functions.invoke("prepare-bug-fix", {
+                    body: { feedback_id: item.id }
+                  });
+                  if (error) throw error;
+                  if (data?.error) throw new Error(data.error);
+                  if (!data?.pull_request_url) throw new Error("The code proposal was not returned. Refresh and check the report status.");
+                  fixStatus.textContent = "Pull Request created · review before merging";
+                  await loadAdminFeedback();
+                } catch (error) {
+                  fixStatus.textContent = error?.message || "Could not prepare the code proposal.";
+                  approveFix.disabled = false;
+                  approveFix.textContent = "Retry AI Code Fix";
+                }
+              });
+              fixActions.append(fixStatus, approveFix);
+            }
+            aiBox.append(fixActions);
             card.append(aiBox);
           }
           feedbackList.append(card);
