@@ -14,15 +14,9 @@
 .admin-ai-bug-box{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid #35506d;border-radius:12px;background:#0a1726}.admin-ai-bug-box>strong{font-size:13px;color:#8fc7ff}.admin-ai-bug-state{width:max-content;padding:4px 9px;border-radius:20px;background:#1a2d43;color:#d8eaff;font-size:10px;font-weight:700}.admin-ai-bug-severity{margin:0;color:#f4d28a;font-size:11px;font-weight:800}.admin-ai-bug-detail{display:grid;gap:4px}.admin-ai-bug-detail b{font-size:11px;color:#d9e8fa}.admin-ai-bug-detail p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9db;font-size:12px;line-height:1.65}.admin-ai-bug-note{margin:0;color:#9aabc0;font-size:10px;line-height:1.6}
 .admin-ai-fix-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:4px}.admin-ai-fix-button{width:max-content;max-width:100%;font-size:12px}.admin-ai-fix-status{font-size:11px;color:#b9c9db}.admin-ai-fix-link{color:#8fc7ff;font-size:12px;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 </style>
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
-const supabase=createClient("https://efbkhmfekfujbwfdpfhk.supabase.co","sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH");
-async function syncPremiumTheme(){const {data:{session}}=await supabase.auth.getSession();const meta=session?.user?.app_metadata||{};const isAdmin=meta.role==="admin"||meta.admin===true;const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";if(!isAdmin){sessionStorage.removeItem("bca-sync-experience");localStorage.removeItem("bca-sync-experience");}document.body.classList.toggle("premium-mode",isAdmin&&storedPremium);}
-syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
-</script>
+
 </head>
 <body class="admin-page">
-  <script>try{if(sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium"){document.body.classList.add("premium-mode");}}catch(e){}</script>
   <header class="site-header">
     <a class="brand" href="index.html"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt="" aria-hidden="true"><span>BCA <b>SYNC</b></span></a>
     <nav style="display:flex;gap:16px;align-items:center"><a class="admin-back" href="index.html">← Back to website</a></nav>
