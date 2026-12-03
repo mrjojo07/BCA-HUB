@@ -95,7 +95,8 @@ async function start(){
   if(!user){status("Please log in to use BCA SYNC Doubt Chat. Redirecting to login…");setTimeout(()=>location.href="login.html?mode=login",700);return;}
   const meta=user.app_metadata||{};
   isAdmin=meta.role==="admin"||meta.admin===true;
-  const aalResult=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();\n  adminMfa=isAdmin&&!aalResult.error&&aalResult.data?.currentLevel==="aal2";
+  const aalResult=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  adminMfa=isAdmin&&!aalResult.error&&aalResult.data?.currentLevel==="aal2";
   el("chatUserLabel").textContent=isAdmin?"Admin":(user.user_metadata?.display_name||"Student");
   if(isAdmin&&!adminMfa){status("You can use Group Discussion. Complete your admin MFA verification to open the private student inbox.");}
   else status("Chat is ready.");
@@ -105,11 +106,13 @@ async function start(){
     el("adminInboxSection").hidden=false;
     el("privateRoomButton").hidden=true;
     await loadAdminRooms();
-    if(!el("adminRoomList").querySelector(".chat-room-option")){}
+    supabase.channel("chat-admin-inbox")
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_rooms",filter:"room_type=eq.private"},()=>loadAdminRooms().catch(console.error))
+      .subscribe();
   }else{
     privateRoom=await ensureStudentRoom();
   }
-  statusBox.hidden=true;
+  statusBox.hidden=!(isAdmin&&!adminMfa);
   await selectRoom(groupRoom);
 }
 start().catch(error=>{console.error("BCA SYNC chat:",error);status("Chat could not load: "+(error.message||"Please refresh and try again."),true);});
