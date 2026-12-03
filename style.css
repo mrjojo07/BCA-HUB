@@ -948,6 +948,7 @@ body.image-viewer-open{overflow:hidden}
 /* Upload Notes is in normal page flow below the sticky header, so it scrolls away naturally. */
 .upload-notes-bar{
   display:flex;
+  gap:8px;
   justify-content:flex-end;
   align-items:center;
   padding:8px max(6vw,24px) 0;
@@ -2941,3 +2942,5 @@ body:not(.premium-mode) main>.hero .hero-art::after{
   }
 }
 .saved-resources-section.saved-resources-portal[hidden]{display:none!important;}
+
+body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hover{color:#17120a!important;background:linear-gradient(110deg,#f2d98e,#bd913c)!important;border:1px solid #e4c574!important;box-shadow:0 5px 20px #c39a4530!important}
