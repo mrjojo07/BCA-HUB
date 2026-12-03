@@ -899,17 +899,36 @@ sidebarBackdrop?.addEventListener("click",()=>setSidebarOpen(false));
 navLinks?.querySelectorAll("a,button").forEach(item=>item.addEventListener("click",()=>setSidebarOpen(false)));
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){setSidebarOpen(false);closeSecretAdmin();accountDropdown && (accountDropdown.hidden=true);accountMenuToggle?.setAttribute("aria-expanded","false");}});
 
-// Account dropdown and quick notification access.
+// Account dropdown: render at the document root to escape header stacking contexts.
 const accountMenuToggle=document.getElementById("accountMenuToggle");
 const accountDropdown=document.getElementById("accountDropdown");
+if(accountMenuToggle && accountDropdown){
+  accountDropdown.classList.add("account-dropdown-portal");
+  document.body.appendChild(accountDropdown);
+}
+function positionAccountDropdown(){
+  if(!accountMenuToggle || !accountDropdown) return;
+  const rect=accountMenuToggle.getBoundingClientRect();
+  const width=Math.min(230,Math.max(0,window.innerWidth-28));
+  const left=Math.max(14,Math.min(rect.right-width,window.innerWidth-width-14));
+  const top=Math.min(rect.bottom+8,Math.max(14,window.innerHeight-90));
+  accountDropdown.style.left=left+"px";
+  accountDropdown.style.top=top+"px";
+}
 accountMenuToggle?.addEventListener("click",()=>{
   const opening=accountDropdown?.hidden;
-  if(accountDropdown)accountDropdown.hidden=!opening;
+  if(accountDropdown) accountDropdown.hidden=!opening;
   accountMenuToggle.setAttribute("aria-expanded",String(Boolean(opening)));
+  if(opening) positionAccountDropdown();
+});
+window.addEventListener("resize",()=>{
+  if(accountDropdown && !accountDropdown.hidden) positionAccountDropdown();
 });
 document.addEventListener("click",event=>{
-  if(!event.target.closest(".account-menu-wrap")){
-    if(accountDropdown)accountDropdown.hidden=true;
+  const clickedToggle=accountMenuToggle?.contains(event.target);
+  const clickedDropdown=accountDropdown?.contains(event.target);
+  if(!clickedToggle && !clickedDropdown){
+    if(accountDropdown) accountDropdown.hidden=true;
     accountMenuToggle?.setAttribute("aria-expanded","false");
   }
 });
