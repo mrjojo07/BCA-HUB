@@ -2966,12 +2966,14 @@ body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hove
   .upload-notes-bar .header-admin-button{order:2!important}
 }
 
-/* Keep Upload Notes on the left, Chat immediately before Admin, and Admin in its existing rightmost position. */
-.upload-notes-bar .header-upload-notes{order:1!important}
-.upload-notes-bar .header-chat-button{order:2!important}
-.upload-notes-bar .header-admin-button{order:3!important}
+/* Match the admin homepage layout for every account: Upload Notes stays left; Chat sits immediately before Admin on the right. */
+.upload-notes-bar{justify-content:space-between!important;gap:8px!important}
+.upload-notes-bar .header-upload-notes{order:0!important;margin-left:0!important;margin-right:auto!important}
+.upload-notes-bar .header-chat-button{order:1!important;margin-left:auto!important}
+.upload-notes-bar .header-admin-button{order:2!important}
 @media(max-width:420px){
-  .upload-notes-bar .header-upload-notes{order:1!important}
-  .upload-notes-bar .header-chat-button{order:2!important}
-  .upload-notes-bar .header-admin-button{order:3!important}
+  .upload-notes-bar{justify-content:space-between!important;gap:6px!important}
+  .upload-notes-bar .header-upload-notes{order:0!important;margin-right:auto!important}
+  .upload-notes-bar .header-chat-button{order:1!important;margin-left:auto!important}
+  .upload-notes-bar .header-admin-button{order:2!important}
 }
