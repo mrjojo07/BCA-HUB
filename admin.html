@@ -702,6 +702,50 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
 
     const feedbackList = document.getElementById("adminFeedbackList");
     const feedbackStatus = document.getElementById("feedbackAdminStatus");
+    function getLocalBugCheck(details) {
+      const value = String(details || "").toLowerCase();
+      const matches = (words) => words.some(word => value.includes(word));
+      let area = "General website issue";
+      let cause = "The report needs a closer manual check; the exact cause cannot be confirmed from the description alone.";
+      let fix = "Reproduce the issue, inspect the related page and browser console, then correct the smallest confirmed cause.";
+      let steps = "1. Open the same page. 2. Repeat the reported action. 3. Check the browser console for errors. 4. Confirm the page works after the change.";
+      if (matches(["login","log in","sign in","otp","password","account"])) {
+        area = "Login / account";
+        cause = "Possible authentication, session, OTP validation, or account-state issue.";
+        fix = "Check the sign-in flow, OTP expiry/length validation, session handling, and authentication error response.";
+        steps = "1. Test with a normal student account. 2. Check OTP and session behaviour. 3. Confirm successful login and logout.";
+      } else if (matches(["upload","pdf","file","notes","document"])) {
+        area = "Upload / study material";
+        cause = "Possible file path, storage permission, upload validation, or document-loading issue.";
+        fix = "Check the selected file, storage path and permissions, file metadata, and the page that displays the uploaded material.";
+        steps = "1. Test a permitted sample file. 2. Confirm upload completes. 3. Open the saved material and verify it loads.";
+      } else if (matches(["payment","cashfree","premium","checkout","paid"])) {
+        area = "Payment / Premium";
+        cause = "Possible checkout configuration, payment callback, or premium-access verification issue.";
+        fix = "Review the payment provider response and server-side payment verification; never grant premium access based only on a browser redirect.";
+        steps = "1. Use the provider's test mode. 2. Verify payment status server-side. 3. Confirm access changes only after verified success.";
+      } else if (matches(["button","hidden","hide","display","layout","design","theme","dropdown","profile","overlap","colour","color"])) {
+        area = "Layout / interface";
+        cause = "Possible CSS visibility, stacking order, responsive layout, or click-handler conflict.";
+        fix = "Inspect the affected element's styles, parent stacking contexts, responsive rules, and event handlers.";
+        steps = "1. Reproduce on mobile and desktop. 2. Check element visibility and layering. 3. Test the affected control.";
+      } else if (matches(["slow","loading","load","blank","crash","freeze","error","not opening","doesn't open"])) {
+        area = "Loading / performance";
+        cause = "Possible failed network request, JavaScript error, or slow resource loading.";
+        fix = "Check browser console and network failures, then verify the affected resource and retry/error handling.";
+        steps = "1. Reload the page. 2. Check console and network errors. 3. Retry the action and confirm it completes.";
+      }
+      const urgent = matches(["cannot login","can't login","payment deducted","money deducted","data lost","site is down","everyone","all users"]);
+      const severity = urgent ? "high" : (area === "General website issue" || area === "Layout / interface" ? "low" : "medium");
+      return {
+        severity,
+        summary: "Automatic rule-based check: " + area + ". This is a preliminary classification, not an AI diagnosis.",
+        rootCause: cause,
+        suggestedFix: fix,
+        steps
+      };
+    }
+
     async function loadAdminFeedback() {
       feedbackStatus.textContent = "Loading private feedback…";
       feedbackList.replaceChildren();
@@ -728,19 +772,17 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
             const aiBox = document.createElement("div");
             aiBox.className = "admin-ai-bug-box";
             const aiHeading = document.createElement("strong");
-            aiHeading.textContent = "AI Bug Assistant";
+            aiHeading.textContent = "Automatic Bug Check · Free";
             const aiState = document.createElement("span");
             aiState.className = "admin-ai-bug-state";
-            const states = { pending: "Waiting for AI", processing: "Analysing…", completed: "Analysis complete", failed: "Needs attention" };
-            aiState.textContent = states[item.ai_status] || "Not analysed";
+            const check = getLocalBugCheck(item.details);
+            aiState.textContent = "Rule-based check complete";
             aiBox.append(aiHeading, aiState);
 
-            if (item.ai_severity) {
-              const severity = document.createElement("p");
-              severity.className = "admin-ai-bug-severity";
-              severity.textContent = "Severity: " + item.ai_severity.toUpperCase();
-              aiBox.append(severity);
-            }
+            const severity = document.createElement("p");
+            severity.className = "admin-ai-bug-severity";
+            severity.textContent = "Estimated priority: " + check.severity.toUpperCase();
+            aiBox.append(severity);
             const addAiDetail = (label, value) => {
               if (!value) return;
               const section = document.createElement("div");
@@ -752,13 +794,13 @@ syncPremiumTheme();supabase.auth.onAuthStateChange(()=>syncPremiumTheme());
               section.append(heading, body);
               aiBox.append(section);
             };
-            addAiDetail("AI summary", item.ai_summary);
-            addAiDetail("Likely cause", item.ai_root_cause);
-            addAiDetail("Suggested fix · Admin review only", item.ai_suggested_fix);
-            addAiDetail("Verification steps", item.ai_steps);
+            addAiDetail("Automatic summary", check.summary);
+            addAiDetail("Possible cause", check.rootCause);
+            addAiDetail("Suggested checks · Admin review only", check.suggestedFix);
+            addAiDetail("Verification steps", check.steps);
             const note = document.createElement("p");
             note.className = "admin-ai-bug-note";
-            note.textContent = "AI suggestions may be incorrect. Test and review any change before publishing it to the live website.";
+            note.textContent = "This free keyword-based check can be inaccurate and does not change website code. Admin must verify the issue and approve any fix.";
             aiBox.append(note);
             card.append(aiBox);
           }
