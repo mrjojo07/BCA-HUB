@@ -2950,3 +2950,32 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 .saved-resources-section.saved-resources-portal[hidden]{display:none!important;}
 
 body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hover{color:#17120a!important;background:linear-gradient(110deg,#f2d98e,#bd913c)!important;border:1px solid #e4c574!important;box-shadow:0 5px 20px #c39a4530!important}
+
+
+/* Match the Chat action to the Upload Notes button. */
+.upload-notes-bar .header-chat-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:8px 13px;
+  border:1px solid #168cff;
+  border-radius:9px;
+  background:linear-gradient(110deg,#0756a5,#087fe8);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  box-shadow:0 5px 16px rgba(0,125,235,.28);
+}
+.upload-notes-bar .header-chat-button:hover{background:#168cff;color:#fff}
+.premium-mode .upload-notes-bar .header-chat-button,
+body.premium-mode .upload-notes-bar .header-chat-button{
+  color:#17120a!important;
+  background:linear-gradient(110deg,#f2d98e,#bd913c)!important;
+  border:1px solid #e4c574!important;
+  box-shadow:0 5px 20px #c39a4530!important;
+}
+@media(max-width:650px){
+  .upload-notes-bar .header-chat-button{font-size:11px;padding:8px 13px}
+}
