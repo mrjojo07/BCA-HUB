@@ -2900,39 +2900,31 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 }
 
 
-/* Keep the profile dropdown above the Admin / Upload Notes row. */
+/* Pin the profile menu as a floating layer so it overlays the Admin / Upload Notes row. */
 .site-header{
   position:sticky!important;
   top:0!important;
-  z-index:2000!important;
+  z-index:5000!important;
   overflow:visible!important;
 }
 .site-header .header-actions,
 .site-header .account-menu-wrap{
-  position:relative!important;
-  z-index:2001!important;
+  position:static!important;
   overflow:visible!important;
 }
 .site-header .account-dropdown{
-  position:absolute!important;
-  z-index:2002!important;
-  right:0!important;
-  top:calc(100% + 10px)!important;
+  position:fixed!important;
+  z-index:10000!important;
+  top:74px!important;
+  right:14px!important;
+  width:min(230px,calc(100vw - 28px))!important;
   max-height:calc(100vh - 90px)!important;
   overflow-y:auto!important;
 }
-.upload-notes-bar{
-  position:relative!important;
-  z-index:1!important;
+.upload-notes-bar{position:relative!important;z-index:1!important;}
+@media(min-width:700px){
+  .site-header .account-dropdown{top:84px!important;right:clamp(18px,3vw,42px)!important;}
 }
-body.premium-mode .account-dropdown a,
-body.premium-mode .account-dropdown button{
-  display:block;
-  visibility:visible;
-  opacity:1;
-}
-/* Respect the auth script's hidden state for Saved Notes and Logout. */
-body.premium-mode .account-dropdown #accountSavedLink[hidden],
-body.premium-mode .account-dropdown #accountLogoutButton[hidden]{
-  display:none!important;
-}
+/* Keep authentication-controlled hidden states intact. */
+.account-dropdown[hidden],
+.account-dropdown [hidden]{display:none!important;}
