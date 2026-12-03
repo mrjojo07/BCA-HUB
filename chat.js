@@ -95,7 +95,7 @@ async function start(){
   if(!user){status("Please log in to use BCA SYNC Doubt Chat. Redirecting to login…");setTimeout(()=>location.href="login.html?mode=login",700);return;}
   const meta=user.app_metadata||{};
   isAdmin=meta.role==="admin"||meta.admin===true;
-  adminMfa=isAdmin&&session.user.aal==="aal2";
+  const aalResult=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();\n  adminMfa=isAdmin&&!aalResult.error&&aalResult.data?.currentLevel==="aal2";
   el("chatUserLabel").textContent=isAdmin?"Admin":(user.user_metadata?.display_name||"Student");
   if(isAdmin&&!adminMfa){status("You can use Group Discussion. Complete your admin MFA verification to open the private student inbox.");}
   else status("Chat is ready.");
