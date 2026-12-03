@@ -2966,6 +2966,12 @@ body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hove
   .upload-notes-bar .header-admin-button{order:2!important}
 }
 
-/* Keep Chat immediately to the left of Admin for admin accounts. */
+/* Keep Upload Notes on the left, Chat immediately before Admin, and Admin in its existing rightmost position. */
+.upload-notes-bar .header-upload-notes{order:1!important}
 .upload-notes-bar .header-chat-button{order:2!important}
 .upload-notes-bar .header-admin-button{order:3!important}
+@media(max-width:420px){
+  .upload-notes-bar .header-upload-notes{order:1!important}
+  .upload-notes-bar .header-chat-button{order:2!important}
+  .upload-notes-bar .header-admin-button{order:3!important}
+}
