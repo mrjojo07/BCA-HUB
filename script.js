@@ -693,7 +693,7 @@ subjectBrowser?.addEventListener("click", (event) => {
 
 
 
-/* Feedback is stored privately in Supabase. Bug reports use a local, rule-based check (no external AI/API). */
+/* Feedback is stored in Supabase. Bug reports are analyzed by Gemini on the server; the API key is never sent to the browser. */
 const feedbackForm = document.getElementById("feedbackForm");
 feedbackForm?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -707,6 +707,7 @@ feedbackForm?.addEventListener("submit", async event => {
   button.disabled = true;
   status.textContent = "Sending feedback…";
   try {
+    const submissionToken = topic === "Website issue / Bug" ? crypto.randomUUID() : null;
     const response = await fetch("https://efbkhmfekfujbwfdpfhk.supabase.co/rest/v1/feedback", {
       method: "POST",
       headers: {
@@ -715,13 +716,26 @@ feedbackForm?.addEventListener("submit", async event => {
         "Content-Type": "application/json",
         "Prefer": "return=minimal"
       },
-      body: JSON.stringify({ topic, rating, details })
+      body: JSON.stringify({ topic, rating, details, ...(submissionToken ? { submission_token: submissionToken } : {}) })
     });
     if (!response.ok) throw new Error("Feedback could not be sent. Please try again.");
     feedbackForm.reset();
-    status.textContent = topic === "Website issue / Bug"
-      ? "Bug report received. A free automatic check will be shown in the Admin Panel."
-      : "Thank you! Your feedback was sent successfully.";
+    if (submissionToken) {
+      status.textContent = "Bug report received. Gemini is checking it for the Admin Panel…";
+      fetch("https://efbkhmfekfujbwfdpfhk.supabase.co/functions/v1/analyze-bug-feedback", {
+        method: "POST",
+        headers: {
+          "apikey": "sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH",
+          "Authorization": "Bearer sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ submission_token: submissionToken })
+      }).then(async result => {
+        if (!result.ok) console.warn("Gemini bug analysis was not completed:", result.status);
+      }).catch(error => console.warn("Gemini bug analysis request failed:", error));
+    } else {
+      status.textContent = "Thank you! Your feedback was sent successfully.";
+    }
   } catch (error) {
     status.textContent = error.message || "Could not send feedback. Please try again.";
   } finally {
