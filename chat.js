@@ -102,13 +102,15 @@ async function start(){
   else status("Chat is ready.");
   app.hidden=false;
   groupRoom=await getGroupRoom();
-  if(isAdmin&&adminMfa){
-    el("adminInboxSection").hidden=false;
+  if(isAdmin){
     el("privateRoomButton").hidden=true;
-    await loadAdminRooms();
-    supabase.channel("chat-admin-inbox")
-      .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_rooms",filter:"room_type=eq.private"},()=>loadAdminRooms().catch(console.error))
-      .subscribe();
+    if(adminMfa){
+      el("adminInboxSection").hidden=false;
+      await loadAdminRooms();
+      supabase.channel("chat-admin-inbox")
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_rooms",filter:"room_type=eq.private"},()=>loadAdminRooms().catch(console.error))
+        .subscribe();
+    }
   }else{
     privateRoom=await ensureStudentRoom();
   }
