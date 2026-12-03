@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080e">
+  <meta name="description" content="Ask BCA SYNC study questions in private admin chat or student group discussion.">
+  <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=160">
+  <link rel="stylesheet" href="chat.css?v=1">
+  <title>Doubt Chat | BCA SYNC</title>
+  <script type="module" src="chat.js?v=1"></script>
+</head>
+<body class="chat-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt=""><span>BCA <b>SYNC</b></span></a>
+    <nav class="chat-top-nav"><a href="dashboard.html">Dashboard</a><a href="index.html">Website</a></nav>
+  </header>
+  <main class="chat-main">
+    <div class="chat-heading">
+      <div><div class="eyebrow">BCA SYNC COMMUNITY</div><h1>Doubt <span>Chat</span></h1><p>Ask questions, share helpful explanations and learn together.</p></div>
+      <div class="chat-secure-label"><span></span> Signed-in members only</div>
+    </div>
+    <div id="chatStatus" class="chat-status" role="status" aria-live="polite">Checking your account…</div>
+    <section id="chatApp" class="chat-app" hidden>
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar-heading"><strong>Conversations</strong><span id="chatUserLabel"></span></div>
+        <button type="button" class="chat-room-option active" id="groupRoomButton"><span class="chat-room-icon">#</span><span><strong>Group Discussion</strong><small>Ask the BCA community</small></span><i>›</i></button>
+        <div id="adminInboxSection" hidden>
+          <div class="chat-list-label">PRIVATE STUDENT CHATS</div>
+          <div id="adminRoomList" class="chat-room-list"><p class="chat-list-empty">No student chats yet.</p></div>
+        </div>
+        <button type="button" class="chat-room-option" id="privateRoomButton"><span class="chat-room-icon chat-room-icon-private">✉</span><span><strong>Private Admin Chat</strong><small>Only you and Admin can see it</small></span><i>›</i></button>
+        <div class="chat-sidebar-note">Be respectful. Do not share passwords, OTPs, phone numbers or other private information.</div>
+      </aside>
+      <section class="chat-conversation">
+        <div class="chat-conversation-head"><div><div class="chat-conversation-title" id="activeRoomTitle">Group Discussion</div><div class="chat-conversation-subtitle" id="activeRoomSubtitle">Messages are visible to signed-in students</div></div><span class="chat-live-indicator"><i></i> Live chat</span></div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-empty-state"><strong>Welcome to BCA SYNC Chat</strong><span>Start a helpful study discussion.</span></div></div>
+        <form id="chatComposer" class="chat-composer">
+          <textarea id="chatMessageInput" maxlength="2000" rows="2" placeholder="Write your doubt or reply…" aria-label="Message" required></textarea>
+          <div class="chat-composer-bottom"><span>Keep messages under 2,000 characters.</span><button type="submit" id="chatSendButton">Send <span>➤</span></button></div>
+        </form>
+      </section>
+    </section>
+    <p class="chat-footer-note">Group messages can be seen by all signed-in members. Private Admin Chat is visible only to that student and authorized administrators.</p>
+  </main>
+</body>
+</html>
