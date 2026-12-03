@@ -2965,3 +2965,7 @@ body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hove
   .upload-notes-bar .header-chat-button,
   .upload-notes-bar .header-admin-button{order:2!important}
 }
+
+/* Keep Chat immediately to the left of Admin for admin accounts. */
+.upload-notes-bar .header-chat-button{order:2!important}
+.upload-notes-bar .header-admin-button{order:3!important}
