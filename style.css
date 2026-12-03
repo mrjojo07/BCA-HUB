@@ -2399,10 +2399,10 @@ body.premium-mode .hero-art .chip-code{bottom:42px!important;left:2px!important;
 /* Admin shortcut sits opposite Upload Notes and remains hidden for non-admin accounts. */
 .upload-notes-bar{justify-content:space-between!important}
 .upload-notes-bar .header-upload-notes{margin-right:auto!important;margin-left:0!important}
-.header-admin-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #168cff;border-radius:9px;background:linear-gradient(110deg,#0756a5,#087fe8);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 5px 16px rgba(0,125,235,.28)}
+.header-chat-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #168cff66;border-radius:9px;background:#0b1b2c;color:#8fc4ff;font-size:11px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s}.header-chat-button:hover{background:#123354;border-color:#168cff;color:#fff}\n.header-admin-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid #168cff;border-radius:9px;background:linear-gradient(110deg,#0756a5,#087fe8);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 5px 16px rgba(0,125,235,.28)}
 .header-admin-button:hover{background:linear-gradient(110deg,#087fe8,#168cff);color:#fff}
 .header-admin-button[hidden]{display:none!important}
-@media(max-width:420px){.upload-notes-bar{justify-content:space-between!important}.header-admin-button{padding:8px 11px}}
+@media(max-width:420px){.upload-notes-bar{justify-content:flex-end!important;gap:6px}.header-upload-notes,.header-chat-button,.header-admin-button{padding:8px 9px;font-size:10px}}
 
 /* Admin shortcut follows the active theme: blue in Old Theme, gold in Premium Theme. */
 body.premium-mode .header-admin-button,body.premium-mode .header-admin-button:hover{color:#17120a!important;background:linear-gradient(110deg,#f2d98e,#bd913c)!important;border:1px solid #e4c574!important;box-shadow:0 5px 20px #c39a4530!important}
