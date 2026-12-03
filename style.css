@@ -948,11 +948,17 @@ body.image-viewer-open{overflow:hidden}
 /* Upload Notes is in normal page flow below the sticky header, so it scrolls away naturally. */
 .upload-notes-bar{
   display:flex;
+  width:max-content;
+  max-width:calc(100% - 28px);
+  margin:8px max(6vw,24px) 0 auto;
   gap:8px;
   justify-content:flex-end;
   align-items:center;
-  padding:8px max(6vw,24px) 0;
-  background:#05080e;
+  padding:7px;
+  border:1px solid #1b3550;
+  border-radius:13px;
+  background:linear-gradient(145deg,#0b1726,#08111d);
+  box-shadow:0 8px 24px #0003;
 }
 .upload-notes-bar .header-upload-notes{
   min-height:36px;
