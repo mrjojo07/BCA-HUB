@@ -2881,13 +2881,13 @@ body.premium-mode main>.hero::after{content:none!important;display:none!importan
 body.premium-mode main>.hero{position:relative!important;overflow:hidden!important;}
 body.premium-mode main>.hero .christmas-santa-mascot{
  position:absolute!important;display:block!important;visibility:visible!important;
- width:clamp(145px,25vw,245px)!important;height:auto!important;
+  width:clamp(165px,28vw,270px)!important;height:auto!important;
  right:-8px!important;top:29%!important;z-index:4!important;
  pointer-events:none!important;filter:drop-shadow(0 8px 16px rgba(0,0,0,.28))!important;
 }
 @media(max-width:700px){
  body.premium-mode main>.hero .christmas-santa-mascot{
-  width:clamp(132px,36vw,190px)!important;
+   width:clamp(150px,42vw,220px)!important;
   right:-12px!important;top:31%!important;
  }
 }
