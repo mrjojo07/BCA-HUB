@@ -2951,5 +2951,14 @@ body:not(.premium-mode) main>.hero .hero-art::after{
 
 body.premium-mode .header-chat-button,body.premium-mode .header-chat-button:hover{color:#17120a!important;background:linear-gradient(110deg,#f2d98e,#bd913c)!important;border:1px solid #e4c574!important;box-shadow:0 5px 20px #c39a4530!important}
 
-
-
+/* Admin Panel: keep the header in the Gold theme; never inherit the homepage Christmas-red header */
+body.premium-mode.admin-page .site-header{
+  background:linear-gradient(100deg,#080807,#17130b 55%,#080807)!important;
+  border-bottom:1px solid #b99445!important;
+  box-shadow:0 8px 30px #0009!important;
+}
+body.premium-mode.admin-page .site-header::before,
+body.premium-mode.admin-page .site-header::after{
+  content:none!important;
+  display:none!important;
+}
