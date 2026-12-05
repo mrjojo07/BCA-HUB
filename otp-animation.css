@@ -1,0 +1,79 @@
+/* Glassy OTP verification animation — visual layer only */
+body.auth-page:has(#otpForm:not([hidden])){
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(201,151,48,.17),transparent 38%),
+    radial-gradient(ellipse at 85% 78%,rgba(33,120,100,.12),transparent 36%),
+    linear-gradient(135deg,#030507,#11100b 48%,#050708);
+  background-size:180% 180%;
+  animation:otp-bg-drift 12s ease-in-out infinite alternate;
+}
+body.auth-page:has(#otpForm:not([hidden]))::before{
+  content:"";position:fixed;inset:-40%;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(125deg,transparent 0 90px,rgba(231,185,85,.055) 91px,transparent 93px 180px);
+  animation:otp-lines 22s linear infinite;
+}
+body.auth-page:has(#otpForm:not([hidden])) .auth-main,
+body.auth-page:has(#otpForm:not([hidden])) .site-header,
+body.auth-page:has(#otpForm:not([hidden])) .site-footer{position:relative;z-index:1}
+body.auth-page:has(#otpForm:not([hidden])) .auth-card{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(235,194,105,.34);
+  background:linear-gradient(145deg,rgba(35,32,24,.82),rgba(8,11,13,.84));
+  box-shadow:0 25px 90px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.10),0 0 45px rgba(210,164,69,.10);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  animation:otp-card-enter .7s cubic-bezier(.2,.8,.2,1) both;
+}
+body.auth-page:has(#otpForm:not([hidden])) .auth-card::before{
+  content:"";position:absolute;top:-60%;left:-45%;width:45%;height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,229,170,.11),transparent);
+  transform:rotate(22deg);pointer-events:none;animation:otp-glass-sweep 5.5s ease-in-out infinite;
+}
+body.auth-page:has(#otpForm:not([hidden])) #otpForm{animation:otp-form-rise .55s .12s both}
+body.auth-page:has(#otpForm:not([hidden])) #signupOtp{
+  height:62px;text-align:center;letter-spacing:.72em;padding-left:calc(.72em + 12px);
+  font:700 23px "Space Grotesk",sans-serif;color:#ffe3a0;
+  border:1px solid rgba(226,184,93,.52);border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px rgba(255,255,255,.09),0 0 24px rgba(210,164,69,.08);
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+body.auth-page:has(#otpForm:not([hidden])) #signupOtp:focus{
+  outline:0;border-color:#f4ca72;transform:translateY(-2px);
+  box-shadow:0 0 0 3px rgba(226,184,93,.12),0 0 30px rgba(226,184,93,.20);
+}
+body.auth-page:has(#otpForm:not([hidden])) #otpForm .auth-submit{
+  position:relative;overflow:hidden;border:1px solid #f5d58c;
+  background:linear-gradient(110deg,#9c6b20,#e8bd65,#a9792a);
+  color:#171108;box-shadow:0 8px 26px rgba(207,157,65,.24);
+  transition:transform .2s,box-shadow .2s;
+}
+body.auth-page:has(#otpForm:not([hidden])) #otpForm .auth-submit::after{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:otp-button-shine 3.2s ease-in-out infinite;
+}
+body.auth-page:has(#otpForm:not([hidden])) #otpForm .auth-submit:hover{
+  transform:translateY(-2px);box-shadow:0 12px 34px rgba(207,157,65,.36);
+}
+.otp-success-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:22px;
+  background:rgba(2,8,8,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.otp-success-overlay[hidden]{display:none!important}
+.otp-success-card{width:min(390px,100%);padding:38px 28px;text-align:center;border:1px solid rgba(111,230,164,.45);
+  border-radius:24px;background:linear-gradient(145deg,rgba(13,48,35,.96),rgba(5,19,16,.97));
+  box-shadow:0 25px 90px #000a,0 0 55px rgba(60,205,125,.16);animation:otp-success-pop .55s cubic-bezier(.2,.8,.2,1) both}
+.otp-success-check{width:82px;height:82px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid #78e5a7;color:#8cf0b4;font:400 48px "DM Sans",sans-serif;
+  box-shadow:0 0 0 0 rgba(95,230,155,.35);animation:otp-check-pulse 1.2s ease-out infinite}
+.otp-success-card h2{margin:0 0 9px;color:#eafff1;font:700 25px "Space Grotesk",sans-serif}
+.otp-success-card p{margin:0;color:#a9d8bd;font:500 13px "DM Sans",sans-serif}
+@keyframes otp-bg-drift{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes otp-lines{to{transform:translate3d(8%,5%,0)}}
+@keyframes otp-card-enter{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes otp-form-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes otp-glass-sweep{0%,30%{left:-55%}65%,100%{left:125%}}
+@keyframes otp-button-shine{0%,45%{left:-120%}75%,100%{left:150%}}
+@keyframes otp-success-pop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes otp-check-pulse{0%{box-shadow:0 0 0 0 rgba(95,230,155,.35)}100%{box-shadow:0 0 0 20px rgba(95,230,155,0)}}
+@media(prefers-reduced-motion:reduce){body.auth-page:has(#otpForm:not([hidden])),body.auth-page:has(#otpForm:not([hidden]))::before,
+body.auth-page:has(#otpForm:not([hidden])) .auth-card,body.auth-page:has(#otpForm:not([hidden])) #otpForm,
+body.auth-page:has(#otpForm:not([hidden])) #otpForm .auth-submit::after,.otp-success-card,.otp-success-check{animation:none!important}}
