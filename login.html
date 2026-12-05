@@ -11,12 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="otp-animation.css?v=1">
   <script type="module" src="auth.js?v=14"></script>
 </head>
 <body class="auth-page">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="BCA SYNC home"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt="" aria-hidden="true"><span>BCA <b>SYNC</b></span></a>
   </header>
+  <div id="otpSuccessOverlay" class="otp-success-overlay" hidden role="status" aria-live="polite"><div class="otp-success-card"><div class="otp-success-check">✓</div><h2>Verified Successfully</h2><p>Your email is verified and secured.</p></div></div>
   <main class="auth-main">
     <section class="auth-card">
       <div class="eyebrow">YOUR BCA SYNC ACCOUNT</div>
