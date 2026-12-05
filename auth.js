@@ -158,6 +158,11 @@ otpForm.addEventListener("submit", async (event) => {
       sessionStorage.setItem("bcaSyncNewUserWelcome", "1");
       sessionStorage.setItem("bcaSyncWelcomeName", studentName);
     } catch (_) {}
+    const successOverlay = $("otpSuccessOverlay");
+    if (successOverlay) {
+      successOverlay.hidden = false;
+      await new Promise(resolve => window.setTimeout(resolve, 1350));
+    }
     window.location.replace(afterAuthUrl);
     return;
   } else {
