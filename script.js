@@ -996,10 +996,11 @@ siteSearchForm?.addEventListener("submit",async event=>{
   const searchCategories=isPyqQuery?categories.filter(item=>item.key==="previous-year-questions"):categories;
   const results=[];
   try{
-    for(const subject of (semesterSubjects[1]||[])){
+    for(const [semester, subjects] of Object.entries(semesterSubjects)){
+      for(const subject of subjects){
       const slug=subjectSlug(subject);
       for(const category of searchCategories){
-        const folder="resources/semester-1/"+category.key+"/"+slug;
+        const folder="resources/semester-"+semester+"/"+category.key+"/"+slug;
         const [storageResult,githubResponse]=await Promise.all([
           supabase.storage.from("bca-hub-materials").list(folder,{limit:100,sortBy:{column:"name",order:"asc"}}),
           fetch("https://api.github.com/repos/mrjojo07/BCA-HUB/contents/"+folder,{headers:{Accept:"application/vnd.github+json"}})
@@ -1019,6 +1020,7 @@ siteSearchForm?.addEventListener("submit",async event=>{
         files.forEach(file=>{
           if((isPyqQuery||normalizeSearchText(file.name).includes(query))&&!results.some(item=>item.url===file.url))results.push(file);
         });
+      }
       }
     }
     browser.replaceChildren();
