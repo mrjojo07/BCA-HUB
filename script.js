@@ -1031,7 +1031,7 @@ siteSearchForm?.addEventListener("submit",async event=>{
     heading.append(title,close);browser.append(heading);
     if(!results.length){
       const empty=document.createElement("p");empty.className="browser-empty";
-      empty.textContent="No matching published files found in the available Semester 1 folders.";
+      empty.textContent="No matching published files found in the available semester folders.";
       browser.append(empty);
     }else{
       const list=document.createElement("div");list.className="subject-list";
