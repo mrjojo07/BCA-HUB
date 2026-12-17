@@ -3030,3 +3030,17 @@ body.premium-mode .upload-notes-bar .header-admin-button:hover{
 @media(max-width:420px){
   .upload-notes-bar .header-admin-button{font-size:10px;padding:8px 10px;}
 }
+
+
+/* Premium Admin card: brighter gold to match the Premium Upload Notes card. */
+body.premium-mode .upload-notes-bar .header-admin-button{
+  background:linear-gradient(110deg,#ffe58a 0%,#f3c34d 48%,#d99b24 100%)!important;
+  color:#2c1000!important;
+  border:1px solid #fff0ae!important;
+  box-shadow:0 0 18px #ffbf3e55,inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+body.premium-mode .upload-notes-bar .header-admin-button:hover{
+  background:linear-gradient(110deg,#fff0b7 0%,#ffd66b 48%,#e9ad35 100%)!important;
+  border-color:#fff5ca!important;
+  filter:brightness(1.04);
+}
