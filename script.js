@@ -148,6 +148,14 @@ const semesterSubjects = {
     "Introduction to Computers and Office Automation",
     "Mathematical Foundation for Computer Applications",
     "Discrete Structures for Computer Applications"
+  ],
+  2: [
+    "Fundamentals of Programming (C Language)",
+    "Statistical Foundation for Computer Applications",
+    "Numerical Methods and Optimization Techniques",
+    "Data Analysis using Spreadsheet",
+    "English",
+    "Additional Language"
   ]
 };
 const subjectBrowser = document.getElementById("subjectBrowser");
