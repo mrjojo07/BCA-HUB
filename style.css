@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--navy:#05080e;--navy2:#0b1220;--blue:#168cff;--gold:#168cff;--ink:#f2f5fa;--muted:#a5afbf;--paper:#080c13;--line:#202a38}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}
 .site-header{height:78px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;background:#05080e;position:sticky;top:0;z-index:20;border-bottom:1px solid #1b2431}
@@ -3043,4 +3043,38 @@ body.premium-mode .upload-notes-bar .header-admin-button:hover{
   background:linear-gradient(110deg,#fff0b7 0%,#ffd66b 48%,#e9ad35 100%)!important;
   border-color:#fff5ca!important;
   filter:brightness(1.04);
+}
+
+
+/* BCA SYNC quality pass: consistent responsive behavior, accessible controls and smoother reading. */
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #62b6ff;outline-offset:3px}
+button,a{touch-action:manipulation}
+p,li{overflow-wrap:anywhere}
+table{max-width:100%}
+pre,code{overflow-wrap:anywhere}
+iframe{max-width:100%}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)!important;padding:clamp(42px,9vw,72px) 22px 46px!important;gap:26px}
+  .hero-content{min-width:0}
+  .hero-art{width:100%;min-width:0}
+  .hero-actions{flex-wrap:wrap;gap:12px}
+  .site-footer{padding-left:18px;padding-right:18px}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px}
+}
+@media(max-width:520px){
+  .hero h1{font-size:clamp(39px,11vw,54px);line-height:1.08;letter-spacing:-1.2px}
+  .hero-copy{font-size:14px;line-height:1.75}
+  .hero-actions .button{min-height:46px;justify-content:center}
+  .upload-notes-bar{max-width:100%;min-width:0}
+  .site-footer{gap:14px}
+  .footer-links a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
