@@ -154,8 +154,7 @@ const semesterSubjects = {
     "Statistical Foundation for Computer Applications",
     "Numerical Methods and Optimization Techniques",
     "Data Analysis using Spreadsheet",
-    "English",
-    "Additional Language"
+    "English"
   ]
 };
 const subjectBrowser = document.getElementById("subjectBrowser");
