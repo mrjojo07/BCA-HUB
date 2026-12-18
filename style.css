@@ -3495,3 +3495,131 @@ body.premium-mode.dashboard-page .dashboard-theme-section{border-color:#b99445;b
 body.premium-mode.dashboard-page .dashboard-theme-card{background:#100e0a;border-color:#80652e}body.premium-mode.dashboard-page .dashboard-theme-card.is-selected{border-color:#f4df9a;box-shadow:0 0 0 3px #d8b45b22}
 @media(max-width:700px){.dashboard-theme-section{padding:17px}.dashboard-theme-heading{align-items:flex-start;flex-direction:column}.dashboard-theme-grid{gap:9px}.dashboard-theme-card{padding:7px;gap:9px}.dashboard-theme-preview{height:105px;padding:7px}.preview-hero{height:49px;padding:6px}.preview-hero b{font-size:8px}.preview-hero i{width:27px;height:21px}.preview-mini-cards i{height:13px}.dashboard-theme-card-copy strong{font-size:11px}.dashboard-theme-card-copy small{font-size:9px}}
 @media(max-width:390px){.dashboard-theme-grid{grid-template-columns:1fr}.dashboard-theme-card{display:grid;grid-template-columns:116px 1fr;align-items:center}.dashboard-theme-preview{grid-row:span 2;height:92px}.dashboard-theme-card-copy{align-self:end}.dashboard-theme-selected{right:8px;top:8px}}
+
+/* Restore the original Premium Gold appearance consistently across every page. */
+body.premium-mode{
+  --premium-gold:#d8b45b;--premium-gold-light:#f4df9a;
+  background:radial-gradient(ellipse at 18% 0%,#292114 0%,#100e0a 42%,#070707 100%)!important;
+  color:#f5f0e4!important;
+}
+body.premium-mode .site-header,
+body.premium-mode .upload-notes-bar{
+  background:linear-gradient(100deg,#080807,#17130b 55%,#080807)!important;
+  border-color:#b99445!important;
+}
+body.premium-mode main>.hero,
+body.premium-mode .hero{
+  background:radial-gradient(ellipse at 78% 38%,#6e542333,transparent 36%),linear-gradient(145deg,#211c12,#100e0a 62%,#080807)!important;
+  border:1px solid #b9944566!important;color:#f5f0e4!important;
+}
+body.premium-mode main>.hero:after,
+body.premium-mode main>.hero:before{content:none!important;display:none!important}
+body.premium-mode main>.hero .hero-art:before,
+body.premium-mode main>.hero .hero-art:after,
+body.premium-mode #brandMenuToggle:before,
+body.premium-mode #brandMenuToggle:after,
+body.premium-mode main>.hero h1:before,
+body.premium-mode main>.hero h1:after,
+body.premium-mode .christmas-santa-mascot{display:none!important;content:none!important}
+body.premium-mode .hero h1,
+body.premium-mode .hero h2,
+body.premium-mode .section-heading h2,
+body.premium-mode main h1,body.premium-mode main h2,
+body.premium-mode main h3,body.premium-mode main h4{color:#f4df9a!important}
+body.premium-mode .hero h1 span,
+body.premium-mode .brand b,
+body.premium-mode .eyebrow,
+body.premium-mode .section-heading h2 span,
+body.premium-mode .about-section h2 span{color:#e7c875!important}
+body.premium-mode .hero p,
+body.premium-mode .hero-copy,
+body.premium-mode .about-section p{color:#d6c9a9!important}
+body.premium-mode .hero .button-gold,
+body.premium-mode .header-upload-notes,
+body.premium-mode .header-admin-button,
+body.premium-mode .header-dashboard,
+body.premium-mode .admin-action,
+body.premium-mode .button-gold{
+ background:linear-gradient(110deg,#f2d98e,#bd913c)!important;color:#17120a!important;
+ border:1px solid #e4c574!important;box-shadow:0 5px 20px #c39a4530!important;
+}
+body.premium-mode .hero .text-link,
+body.premium-mode .hero-note{color:#e8c98b!important;border-color:#80652e!important}
+body.premium-mode .semester-section,
+body.premium-mode .countdown-section,
+body.premium-mode .community-upload-section,
+body.premium-mode .saved-resources-section,
+body.premium-mode .resource-request-section,
+body.premium-mode .about-section,
+body.premium-mode .coding-academy-card,
+body.premium-mode .dashboard-panel,
+body.premium-mode .dashboard-stat,
+body.premium-mode .admin-nav,
+body.premium-mode .admin-login,
+body.premium-mode .admin-panel,
+body.premium-mode .admin-card,
+body.premium-mode .admin-section,
+body.premium-mode .admin-timetable,
+body.premium-mode .admin-form,
+body.premium-mode .admin-bulk-guide,
+body.premium-mode .admin-guide,
+body.premium-mode .admin-request-card,
+body.premium-mode #analyticsPanel{
+ background:linear-gradient(145deg,#211c12,#100e0a)!important;
+ border-color:#b9944588!important;color:#f5f0e4!important;
+}
+body.premium-mode .semester-card,
+body.premium-mode .countdown-card,
+body.premium-mode .resource-card,
+body.premium-mode .subject-item,
+body.premium-mode .saved-resources-list,
+body.premium-mode .code-card,
+body.premium-mode .floating-chip,
+body.premium-mode .computer-lab-semester-card,
+body.premium-mode .dashboard-list-item,
+body.premium-mode .analytics-stat,
+body.premium-mode .analytics-columns>div{
+ background:linear-gradient(145deg,#211c12,#100e0a)!important;
+ border-color:#80652e!important;color:#f5f0e4!important;
+}
+body.premium-mode .semester-card:hover,
+body.premium-mode .subject-item:hover,
+body.premium-mode .resource-card:hover,
+body.premium-mode .computer-lab-semester-card:hover{border-color:#f0d58b!important}
+body.premium-mode input,
+body.premium-mode select,
+body.premium-mode textarea,
+body.premium-mode .header-search,
+body.premium-mode .notification-bell,
+body.premium-mode .account-button{
+ background:#0b0906!important;border-color:#80652e!important;color:#f5f0e4!important;
+}
+body.premium-mode .nav-links{
+ background:linear-gradient(180deg,#17130b,#080807 75%)!important;border-color:#80652e!important;
+}
+body.premium-mode .nav-links .sidebar-link:hover,
+body.premium-mode .nav-links .sidebar-link.active{
+ background:linear-gradient(100deg,#392b13,#21190c)!important;border-color:#a98539!important;
+ box-shadow:inset 3px 0 #d8b45b!important;color:#fff0d0!important;
+}
+body.premium-mode .dashboard-welcome,
+body.premium-mode .dashboard-theme-section{
+ background:linear-gradient(145deg,#211c12,#100e0a)!important;border-color:#b9944588!important;
+}
+body.premium-mode .dashboard-theme-card{
+ background:#100e0a!important;border-color:#80652e!important;color:#f5f0e4!important;
+}
+body.premium-mode .dashboard-theme-card.is-selected{border-color:#f4df9a!important}
+body.premium-mode .admin-title,
+body.premium-mode .admin-title span,
+body.premium-mode .dashboard-welcome h1,
+body.premium-mode .dashboard-student-name{color:#f4df9a!important}
+body.premium-mode .dashboard-stat strong,
+body.premium-mode .dashboard-score,
+body.premium-mode .countdown-days{color:#e7c875!important}
+body.premium-mode .site-footer{
+ background:#080807!important;border-color:#80652e!important;color:#d8c99e!important;
+}
+body.premium-mode .header-old-theme-link{
+ background:linear-gradient(110deg,#f2d98e,#bd913c)!important;color:#17120a!important;border-color:#e4c574!important;
+}
