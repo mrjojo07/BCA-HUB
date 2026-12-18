@@ -3357,3 +3357,18 @@ body #goldThemeButton{
 }
 body #goldThemeButton[aria-pressed="true"]{outline:2px solid #f4df9a!important;outline-offset:2px}
 body #christmasThemeButton[aria-pressed="true"]{outline:2px solid #ffd6a0!important;outline-offset:2px}
+
+/* Compact dropdown theme selector beside the Christmas label. */
+.theme-picker{position:relative;display:inline-flex;align-items:center;z-index:80}
+.theme-picker>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;white-space:nowrap;cursor:pointer;padding:9px 12px;border:1px solid #d4a34a;border-radius:10px;background:linear-gradient(120deg,#f8e7b0,#c79a43);color:#271b08;font-size:12px;font-weight:900;box-shadow:0 4px 14px #9a6d2b30}
+.theme-picker>summary::-webkit-details-marker{display:none}
+.theme-picker>summary span{font-size:16px;line-height:10px}
+.theme-picker[open]>summary{border-color:#f3d88e;box-shadow:0 0 0 2px #d8ad5540}
+.theme-picker-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:165px;padding:6px;border:1px solid #b99548;border-radius:12px;background:#171b23;box-shadow:0 12px 30px #0008;display:grid;gap:4px}
+.theme-picker-menu button{width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#f6ead0;text-align:left;font-size:12px;font-weight:750;cursor:pointer}
+.theme-picker-menu button:hover,.theme-picker-menu button.selected{background:linear-gradient(100deg,#72521d,#3e301b);color:#ffe5a1}
+body.christmas-theme .theme-picker>summary{background:linear-gradient(120deg,#9f1828,#5f0b18)!important;color:#fff4f2!important;border-color:#e45b68!important}
+body.christmas-theme .theme-picker-menu{background:#25070b;border-color:#a83243}
+body.christmas-theme .theme-picker-menu button{color:#ffe9dc}
+body.christmas-theme .theme-picker-menu button:hover,body.christmas-theme .theme-picker-menu button.selected{background:linear-gradient(100deg,#78120d,#4b0805);color:#fff}
+@media(max-width:650px){.theme-picker>summary{padding:8px 9px;font-size:10px}.theme-picker-menu{min-width:150px}}
