@@ -240,3 +240,37 @@ body.premium-mode.c-lab-page .lab-library-toggle-arrow{color:#e7c36f!important}
   .c-lab-page .lab-window-actions{gap:7px}
   .c-lab-page .lab-select{min-width:0;max-width:145px}
 }
+
+/* Standard-theme Computer Lab learning introduction */
+.lab-standard-intro{
+  margin:14px 0 18px;
+  padding:18px;
+  border:1px solid #29394d;
+  border-radius:14px;
+  background:linear-gradient(145deg,#111d2b,#0c1420);
+  box-shadow:0 12px 28px #0003;
+}
+.lab-standard-intro[hidden],.lab-library[hidden]{display:none!important}
+.lab-standard-intro-heading{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.lab-intro-icon{
+  display:grid;place-items:center;flex:0 0 43px;height:43px;
+  border:1px solid #315273;border-radius:11px;
+  background:#142b42;color:#8bc6ff;font-size:17px;font-weight:900;
+}
+.lab-standard-intro-heading h2{margin:0;color:#edf4ff;font-size:16px;line-height:1.35}
+.lab-standard-intro-heading p{margin:4px 0 0;color:#9aacc2;font-size:11px;line-height:1.5}
+.lab-intro-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lab-intro-feature-grid article{
+  min-width:0;padding:12px;border:1px solid #26374c;border-radius:9px;background:#0c1623;
+}
+.lab-intro-feature-grid article>span{display:block;margin-bottom:7px;color:#6eb8ff;font-size:10px;font-weight:900;letter-spacing:1px}
+.lab-intro-feature-grid article strong{display:block;color:#e4edf8;font-size:12px}
+.lab-intro-feature-grid article p{margin:5px 0 0;color:#9aabc0;font-size:10.5px;line-height:1.55}
+.lab-standard-note{margin:13px 0 0;padding:10px 12px;border-left:3px solid #4b9cda;border-radius:0 7px 7px 0;background:#132337;color:#b9cce1;font-size:10.5px;line-height:1.6}
+body.premium-mode .lab-standard-intro{display:none!important}
+@media(max-width:600px){
+  .lab-standard-intro{padding:13px;border-radius:11px}
+  .lab-intro-feature-grid{grid-template-columns:1fr;gap:7px}
+  .lab-intro-feature-grid article{padding:10px 11px}
+  .lab-standard-intro-heading h2{font-size:14px}
+}
