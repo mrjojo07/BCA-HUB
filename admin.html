@@ -226,7 +226,7 @@
         return false;
       }
       const appMeta = user.app_metadata || {};
-      const isAdmin = appMeta.role === "admin" || appMeta.admin === true;
+      const isAdmin = user.email?.trim().toLowerCase() === "adnancc007@gmail.com" && (appMeta.role === "admin" || appMeta.admin === true);
       if (!isAdmin) {
         // Keep the student's session active; deny only Admin Panel access.
         loginPanel.hidden = false;
