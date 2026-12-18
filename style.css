@@ -3372,3 +3372,70 @@ body.christmas-theme .theme-picker-menu{background:#25070b;border-color:#a83243}
 body.christmas-theme .theme-picker-menu button{color:#ffe9dc}
 body.christmas-theme .theme-picker-menu button:hover,body.christmas-theme .theme-picker-menu button.selected{background:linear-gradient(100deg,#78120d,#4b0805);color:#fff}
 @media(max-width:650px){.theme-picker>summary{padding:8px 9px;font-size:10px}.theme-picker-menu{min-width:150px}}
+
+
+/* Christmas theme — apply the red holiday palette across the home page content. */
+body.christmas-theme:not(.premium-mode){
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(150,20,18,.22),transparent 34rem),
+    radial-gradient(ellipse at 90% 30%,rgba(105,8,8,.16),transparent 32rem),
+    #190302!important;
+  color:#fff5ed!important;
+}
+body.christmas-theme:not(.premium-mode) .hero,
+body.christmas-theme:not(.premium-mode) .semester-section,
+body.christmas-theme:not(.premium-mode) .countdown-section,
+body.christmas-theme:not(.premium-mode) .community-upload-section,
+body.christmas-theme:not(.premium-mode) .saved-resources-section,
+body.christmas-theme:not(.premium-mode) .resource-request-section,
+body.christmas-theme:not(.premium-mode) .coding-academy-card{
+  background:linear-gradient(145deg,#410805,#260302 65%,#1d0302)!important;
+  border:1px solid #9f4b32!important;
+  color:#fff5ed!important;
+  box-shadow:0 12px 32px #13000066!important;
+}
+body.christmas-theme:not(.premium-mode) .hero h1,
+body.christmas-theme:not(.premium-mode) .hero h2,
+body.christmas-theme:not(.premium-mode) .section-heading h2,
+body.christmas-theme:not(.premium-mode) .coding-academy-copy h2,
+body.christmas-theme:not(.premium-mode) .semester-card h3{
+  color:#fff5ed!important;
+}
+body.christmas-theme:not(.premium-mode) .hero p,
+body.christmas-theme:not(.premium-mode) .coding-academy-copy p,
+body.christmas-theme:not(.premium-mode) .semester-card p{
+  color:#e4c8bd!important;
+}
+body.christmas-theme:not(.premium-mode) .semester-card,
+body.christmas-theme:not(.premium-mode) .countdown-card,
+body.christmas-theme:not(.premium-mode) .resource-card,
+body.christmas-theme:not(.premium-mode) .subject-item,
+body.christmas-theme:not(.premium-mode) .code-card,
+body.christmas-theme:not(.premium-mode) .floating-chip,
+body.christmas-theme:not(.premium-mode) .community-upload-form,
+body.christmas-theme:not(.premium-mode) .resource-request-form,
+body.christmas-theme:not(.premium-mode) .saved-resources-list,
+body.christmas-theme:not(.premium-mode) .computer-lab-semester-card{
+  background:linear-gradient(145deg,#4a0a07,#2b0403)!important;
+  border-color:#a64b34!important;
+  color:#fff5ed!important;
+  box-shadow:0 10px 26px #13000066!important;
+}
+body.christmas-theme:not(.premium-mode) .semester-card:hover,
+body.christmas-theme:not(.premium-mode) .subject-item:hover,
+body.christmas-theme:not(.premium-mode) .computer-lab-semester-card:hover{
+  border-color:#e2aa55!important;
+  background:linear-gradient(145deg,#68100b,#390704)!important;
+}
+body.christmas-theme:not(.premium-mode) .semester-card strong,
+body.christmas-theme:not(.premium-mode) .semester-card .card-title,
+body.christmas-theme:not(.premium-mode) .computer-lab-semester-card b,
+body.christmas-theme:not(.premium-mode) .coding-academy-icon{
+  color:#ffdc83!important;
+}
+body.christmas-theme:not(.premium-mode) .computer-lab-semester-card{
+  border-color:#a64b34!important;
+}
+body.christmas-theme:not(.premium-mode) .site-footer{
+  background:#170302!important;border-top:1px solid #9f4b32!important;color:#e4c8bd!important;
+}
