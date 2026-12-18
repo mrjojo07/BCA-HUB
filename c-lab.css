@@ -325,3 +325,5 @@ body.premium-mode .lab-preview{display:none!important}
  .lab-preview-copy h3{font-size:15px}
  .lab-run-window>div{padding:9px;min-height:100px}
 }
+
+.lab-workspace[hidden],.lab-privacy-note[hidden],.lab-status[hidden]{display:none!important}
