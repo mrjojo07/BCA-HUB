@@ -1,6 +1,6 @@
-const CACHE_NAME = "bca-sync-mobile-v52";
+const CACHE_NAME = "bca-sync-mobile-v53";
 const APP_ROOT = new URL("./", self.location.href);
-const SHELL_FILES = ["./","index.html","style.css","welcome-auth.css","script.js","welcome-auth.js","question-dna.html","assets/bca-sync-logo.svg"];
+const SHELL_FILES = ["./","index.html","style.css","welcome-auth.css","script.js","welcome-auth.js","question-dna.html","offline.html","assets/bca-sync-logo.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -27,7 +27,7 @@ self.addEventListener("fetch", event => {
         if (response.ok) (await caches.open(CACHE_NAME)).put(request,response.clone());
         return response;
       } catch (_) {
-        return (await caches.match(request)) || (await caches.match(new URL("index.html",APP_ROOT).href)) || Response.error();
+        return (await caches.match(request)) || (await caches.match(new URL("offline.html",APP_ROOT).href)) || new Response("You are offline. Please reconnect and try again.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
       }
     })());
     return;
