@@ -36,6 +36,16 @@
           <button class="lab-btn lab-btn-run" id="runCodeButton" type="button">▶ Run</button>
         </div>
       </div>
+      <section class="lab-library" aria-label="Semester 2 C programming topics">
+        <button class="lab-library-toggle" id="semester2LibraryToggle" type="button" aria-expanded="false" aria-controls="semester2LibraryPanel">
+          <span><strong>Semester 2 – C Programming Topics</strong><small>Topic-wise example programs, explanations and code</small></span>
+          <span class="lab-library-toggle-arrow" aria-hidden="true">⌄</span>
+        </button>
+        <div class="lab-library-panel" id="semester2LibraryPanel" hidden>
+          <p class="lab-library-intro">Choose a module, then open any topic to view its example. Copy the code or load it directly into the main editor to run and practise.</p>
+          <div id="semester2TopicList"></div>
+        </div>
+      </section>
       <div class="lab-workarea">
         <section class="lab-editor-panel">
           <div class="lab-panel-heading"><span>EDITOR</span><small>C · GCC</small></div>
@@ -178,6 +188,468 @@ int main(void) {
       if (example) { editor.setValue(example); editor.focus(); $('programOutput').textContent = 'Example loaded. Add input if needed, then press Run.'; $('programOutput').className = 'lab-output'; }
       event.target.value = '';
     });
+    const semester2Modules = [
+      {name:'Module 1 · Introduction to C',topics:[
+        {title:'Basic structure, header file and output',desc:'A simple C program using main() and printf().',code:`#include <stdio.h>
+
+int main(void) {
+    printf("Hello, BCA SYNC!\\n");
+    return 0;
+}`},
+        {title:'Variables, data types and input',desc:'Read integer and decimal values using scanf().',code:`#include <stdio.h>
+
+int main(void) {
+    int age;
+    float mark;
+    printf("Enter age and mark: ");
+    scanf("%d %f", &age, &mark);
+    printf("Age = %d\\nMark = %.2f\\n", age, mark);
+    return 0;
+}`},
+        {title:'Operators and expression evaluation',desc:'Arithmetic operators and expression calculation.',code:`#include <stdio.h>
+
+int main(void) {
+    int a = 12, b = 5;
+    printf("Addition = %d\\n", a + b);
+    printf("Subtraction = %d\\n", a - b);
+    printf("Multiplication = %d\\n", a * b);
+    printf("Division = %d\\n", a / b);
+    printf("Remainder = %d\\n", a % b);
+    return 0;
+}`},
+        {title:'Temperature: Fahrenheit to Celsius',desc:'Use a formula with float values.',code:`#include <stdio.h>
+
+int main(void) {
+    float fahrenheit, celsius;
+    printf("Enter Fahrenheit: ");
+    scanf("%f", &fahrenheit);
+    celsius = (fahrenheit - 32) * 5.0f / 9.0f;
+    printf("Celsius = %.2f\\n", celsius);
+    return 0;
+}`},
+        {title:'Mathematical functions',desc:'Use functions from math.h. Compile with the standard C compiler.',code:`#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    double n = 25.0;
+    printf("Square root = %.2f\\n", sqrt(n));
+    printf("Power = %.2f\\n", pow(2.0, 3.0));
+    printf("Absolute value = %.2f\\n", fabs(-8.5));
+    return 0;
+}`}
+      ]},
+      {name:'Module 2 · Decision Making and Looping',topics:[
+        {title:'if and if-else: even or odd',desc:'Make a decision using the remainder operator.',code:`#include <stdio.h>
+
+int main(void) {
+    int n;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    if (n % 2 == 0)
+        printf("Even\\n");
+    else
+        printf("Odd\\n");
+    return 0;
+}`},
+        {title:'Nested if: largest of three numbers',desc:'Compare three values using nested conditions.',code:`#include <stdio.h>
+
+int main(void) {
+    int a, b, c, largest;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+    if (a >= b && a >= c) largest = a;
+    else if (b >= a && b >= c) largest = b;
+    else largest = c;
+    printf("Largest = %d\\n", largest);
+    return 0;
+}`},
+        {title:'switch: simple calculator',desc:'Select an arithmetic operation using switch.',code:`#include <stdio.h>
+
+int main(void) {
+    double a, b;
+    char op;
+    printf("Enter expression (e.g. 8 + 2): ");
+    scanf("%lf %c %lf", &a, &op, &b);
+    switch (op) {
+        case '+': printf("Result = %.2f\\n", a + b); break;
+        case '-': printf("Result = %.2f\\n", a - b); break;
+        case '*': printf("Result = %.2f\\n", a * b); break;
+        case '/':
+            if (b != 0) printf("Result = %.2f\\n", a / b);
+            else printf("Division by zero is not allowed.\\n");
+            break;
+        default: printf("Invalid operator\\n");
+    }
+    return 0;
+}`},
+        {title:'for loop: multiplication table',desc:'Repeat a statement using for loop.',code:`#include <stdio.h>
+
+int main(void) {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for (int i = 1; i <= 10; i++)
+        printf("%d x %d = %d\\n", n, i, n * i);
+    return 0;
+}`},
+        {title:'while loop: factorial',desc:'Calculate factorial using while loop.',code:`#include <stdio.h>
+
+int main(void) {
+    int n, i = 1;
+    unsigned long long fact = 1;
+    printf("Enter a non-negative number (0-20): ");
+    scanf("%d", &n);
+    if (n < 0 || n > 20) {
+        printf("Enter a value from 0 to 20.\\n");
+        return 1;
+    }
+    while (i <= n) fact *= i++;
+    printf("Factorial = %llu\\n", fact);
+    return 0;
+}`},
+        {title:'do-while, break and continue',desc:'Menu repetition and loop control statements.',code:`#include <stdio.h>
+
+int main(void) {
+    int n;
+    do {
+        printf("Enter a number (0 to stop): ");
+        scanf("%d", &n);
+        if (n == 0) break;
+        if (n < 0) continue;
+        printf("You entered %d\\n", n);
+    } while (1);
+    return 0;
+}`},
+        {title:'Fibonacci series',desc:'Generate a series using a loop.',code:`#include <stdio.h>
+
+int main(void) {
+    int n;
+    long long a = 0, b = 1;
+    printf("Number of terms (1-90): ");
+    scanf("%d", &n);
+    if (n < 1 || n > 90) return 1;
+    for (int i = 0; i < n; i++) {
+        printf("%lld ", a);
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    printf("\\n");
+    return 0;
+}`}
+      ]},
+      {name:'Module 3 · Arrays, Functions and Strings',topics:[
+        {title:'One-dimensional array: sum and average',desc:'Store marks in an array and calculate total and average.',code:`#include <stdio.h>
+
+int main(void) {
+    int marks[5], sum = 0;
+    for (int i = 0; i < 5; i++) {
+        printf("Enter mark %d: ", i + 1);
+        scanf("%d", &marks[i]);
+        sum += marks[i];
+    }
+    printf("Total = %d\\nAverage = %.2f\\n", sum, sum / 5.0);
+    return 0;
+}`},
+        {title:'Array sorting: ascending order',desc:'Arrange array elements using bubble sort.',code:`#include <stdio.h>
+
+int main(void) {
+    int a[5] = {5, 2, 4, 1, 3};
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4 - i; j++)
+            if (a[j] > a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            }
+    for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+    printf("\\n");
+    return 0;
+}`},
+        {title:'Two-dimensional array: matrix addition',desc:'Add two 2×2 matrices.',code:`#include <stdio.h>
+
+int main(void) {
+    int a[2][2] = {{1, 2}, {3, 4}};
+    int b[2][2] = {{5, 6}, {7, 8}};
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++)
+            printf("%d ", a[i][j] + b[i][j]);
+        printf("\\n");
+    }
+    return 0;
+}`},
+        {title:'User-defined function: add two numbers',desc:'Function declaration, call and return value.',code:`#include <stdio.h>
+
+int add(int x, int y) {
+    return x + y;
+}
+
+int main(void) {
+    int a = 12, b = 8;
+    printf("Sum = %d\\n", add(a, b));
+    return 0;
+}`},
+        {title:'Recursion: factorial',desc:'A function calling itself with a base condition.',code:`#include <stdio.h>
+
+unsigned long long factorial(int n) {
+    if (n <= 1) return 1;
+    return (unsigned long long)n * factorial(n - 1);
+}
+
+int main(void) {
+    int n;
+    printf("Enter a number (0-20): ");
+    scanf("%d", &n);
+    if (n < 0 || n > 20) return 1;
+    printf("Factorial = %llu\\n", factorial(n));
+    return 0;
+}`},
+        {title:'Strings: convert lowercase to uppercase',desc:'Read a word and convert its lowercase letters.',code:`#include <stdio.h>
+#include <ctype.h>
+
+int main(void) {
+    char word[100];
+    printf("Enter a word: ");
+    scanf("%99s", word);
+    for (int i = 0; word[i] != '\\0'; i++)
+        word[i] = (char)toupper((unsigned char)word[i]);
+    printf("Uppercase = %s\\n", word);
+    return 0;
+}`},
+        {title:'String handling: length and copy',desc:'Use common string functions from string.h.',code:`#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char first[100] = "BCA";
+    char second[100];
+    strcpy(second, first);
+    printf("Copied string = %s\\n", second);
+    printf("Length = %zu\\n", strlen(second));
+    return 0;
+}`}
+      ]},
+      {name:'Module 4 · Storage Classes, Structures, Unions and Pointers',topics:[
+        {title:'Storage class: static variable',desc:'A static local variable retains its value between calls.',code:`#include <stdio.h>
+
+void countCalls(void) {
+    static int count = 0;
+    count++;
+    printf("Function called %d times\\n", count);
+}
+
+int main(void) {
+    countCalls();
+    countCalls();
+    countCalls();
+    return 0;
+}`},
+        {title:'Structure: student details',desc:'Group different data types in a structure.',code:`#include <stdio.h>
+
+struct Student {
+    int roll;
+    char name[40];
+    float mark;
+};
+
+int main(void) {
+    struct Student s;
+    printf("Enter roll, name and mark: ");
+    scanf("%d %39s %f", &s.roll, s.name, &s.mark);
+    printf("Roll: %d\\nName: %s\\nMark: %.2f\\n", s.roll, s.name, s.mark);
+    return 0;
+}`},
+        {title:'Array of structures',desc:'Store and display details of multiple students.',code:`#include <stdio.h>
+
+struct Student { int roll; float mark; };
+
+int main(void) {
+    struct Student s[3] = {{1, 85.5f}, {2, 91.0f}, {3, 78.0f}};
+    for (int i = 0; i < 3; i++)
+        printf("Roll %d: %.1f\\n", s[i].roll, s[i].mark);
+    return 0;
+}`},
+        {title:'Union: shared memory members',desc:'A union shares memory among its members; use the member most recently assigned.',code:`#include <stdio.h>
+
+union Data {
+    int number;
+    float value;
+};
+
+int main(void) {
+    union Data d;
+    d.number = 25;
+    printf("Integer = %d\\n", d.number);
+    d.value = 7.5f;
+    printf("Float = %.1f\\n", d.value);
+    return 0;
+}`},
+        {title:'Pointers: address and value',desc:'Use a pointer to access a variable through its address.',code:`#include <stdio.h>
+
+int main(void) {
+    int number = 25;
+    int *ptr = &number;
+    printf("Value = %d\\n", *ptr);
+    printf("Address is stored in the pointer.\\n");
+    return 0;
+}`},
+        {title:'Pointers: swap two numbers',desc:'Pass addresses to a function and swap values.',code:`#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x = 10, y = 20;
+    swap(&x, &y);
+    printf("x = %d, y = %d\\n", x, y);
+    return 0;
+}`},
+        {title:'Dynamic memory allocation',desc:'Allocate and release an integer array using malloc() and free().',code:`#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    printf("How many numbers? ");
+    scanf("%d", &n);
+    if (n <= 0 || n > 1000) return 1;
+    int *a = malloc((size_t)n * sizeof *a);
+    if (a == NULL) {
+        printf("Memory allocation failed.\\n");
+        return 1;
+    }
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\\n");
+    free(a);
+    return 0;
+}`}
+      ]},
+      {name:'Module 5 · Problem Solving and Practical Programs',topics:[
+        {title:'Prime number check',desc:'Check whether a number is prime.',code:`#include <stdio.h>
+
+int main(void) {
+    int n, prime = 1;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    if (n < 2) prime = 0;
+    for (int i = 2; i <= n / i; i++)
+        if (n % i == 0) { prime = 0; break; }
+    printf(prime ? "Prime\\n" : "Not prime\\n");
+    return 0;
+}`},
+        {title:'Armstrong number',desc:'Check a three-digit Armstrong number.',code:`#include <stdio.h>
+
+int main(void) {
+    int n, original, sum = 0;
+    printf("Enter a three-digit number: ");
+    scanf("%d", &n);
+    original = n;
+    while (n > 0) {
+        int digit = n % 10;
+        sum += digit * digit * digit;
+        n /= 10;
+    }
+    printf(sum == original ? "Armstrong number\\n" : "Not an Armstrong number\\n");
+    return 0;
+}`},
+        {title:'Matrix transpose',desc:'Display rows as columns for a 2×3 matrix.',code:`#include <stdio.h>
+
+int main(void) {
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    for (int j = 0; j < 3; j++) {
+        for (int i = 0; i < 2; i++)
+            printf("%d ", a[i][j]);
+        printf("\\n");
+    }
+    return 0;
+}`},
+        {title:'Reverse a string using pointers',desc:'Reverse a string in place using two pointers.',code:`#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char text[100] = "COMPUTER";
+    char *left = text;
+    char *right = text + strlen(text) - 1;
+    while (left < right) {
+        char temp = *left;
+        *left++ = *right;
+        *right-- = temp;
+    }
+    printf("%s\\n", text);
+    return 0;
+}`},
+        {title:'Linear search in an array',desc:'Find a value and display its position.',code:`#include <stdio.h>
+
+int main(void) {
+    int a[] = {12, 25, 7, 31, 18};
+    int key = 31, found = -1;
+    for (int i = 0; i < 5; i++)
+        if (a[i] == key) { found = i; break; }
+    if (found >= 0) printf("Found at position %d\\n", found + 1);
+    else printf("Not found\\n");
+    return 0;
+}`}
+      ]}
+    ];
+
+    const topicList = $('semester2TopicList');
+    semester2Modules.forEach((module, moduleIndex) => {
+      const group = document.createElement('section');
+      group.className = 'lab-module-group';
+      const heading = document.createElement('h3');
+      heading.className = 'lab-module-title';
+      heading.textContent = module.name;
+      group.append(heading);
+      module.topics.forEach((topic, topicIndex) => {
+        const item = document.createElement('details');
+        item.className = 'lab-topic';
+        const summary = document.createElement('summary');
+        summary.innerHTML = '<span class="lab-topic-number"></span><span class="lab-topic-name"></span><span class="lab-topic-arrow" aria-hidden="true">⌄</span>';
+        summary.querySelector('.lab-topic-number').textContent = String(topicIndex + 1).padStart(2, '0');
+        summary.querySelector('.lab-topic-name').textContent = topic.title;
+        const body = document.createElement('div');
+        body.className = 'lab-topic-body';
+        const description = document.createElement('p');
+        description.className = 'lab-topic-description';
+        description.textContent = topic.desc;
+        const pre = document.createElement('pre');
+        pre.className = 'lab-topic-code';
+        pre.textContent = topic.code;
+        const actions = document.createElement('div');
+        actions.className = 'lab-topic-actions';
+        const copy = document.createElement('button');
+        copy.type = 'button'; copy.className = 'lab-btn'; copy.textContent = 'Copy code';
+        copy.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(topic.code); copy.textContent = 'Copied ✓'; }
+          catch { copy.textContent = 'Copy unavailable'; }
+          setTimeout(() => copy.textContent = 'Copy code', 1500);
+        });
+        const load = document.createElement('button');
+        load.type = 'button'; load.className = 'lab-btn lab-topic-load'; load.textContent = 'Load in editor ↗';
+        load.addEventListener('click', () => {
+          editor.setValue(topic.code);
+          editor.focus();
+          $('programOutput').textContent = 'Loaded: ' + topic.title + '. Add input if needed, then press Run.';
+          $('programOutput').className = 'lab-output';
+          $('outputStatus').textContent = 'Ready';
+          document.querySelector('.lab-workspace').scrollIntoView({behavior:'smooth', block:'start'});
+        });
+        actions.append(copy, load);
+        body.append(description, pre, actions);
+        item.append(summary, body);
+        group.append(item);
+      });
+      topicList.append(group);
+    });
+    const libraryToggle = $('semester2LibraryToggle');
+    const libraryPanel = $('semester2LibraryPanel');
+    libraryToggle.addEventListener('click', () => {
+      const opening = libraryPanel.hidden;
+      libraryPanel.hidden = !opening;
+      libraryToggle.setAttribute('aria-expanded', String(opening));
+      libraryToggle.querySelector('.lab-library-toggle-arrow').textContent = opening ? '⌃' : '⌄';
+    });
+
     $('fullscreenButton').addEventListener('click', async () => {
       const workspace = document.querySelector('.lab-workspace');
       try {
