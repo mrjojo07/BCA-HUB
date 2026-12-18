@@ -181,7 +181,7 @@ body:after{content:"";position:fixed;inset:auto 0 0;height:25vh;pointer-events:n
 <div class="segment" style="transform:rotate(157.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
 <div class="segment" style="transform:rotate(202.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Zm2.5 16h15"/></svg></i>Legend Title</div>
 <div class="segment" style="transform:rotate(247.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
-<div class="segment" style="transform:rotate(292.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Zm7 13 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></i>Gold Glow</div>
+<div class="segment" style="transform:rotate(292.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
 <div class="segment" style="transform:rotate(337.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
 </div><div class="bulbs" aria-hidden="true"></div></div><button class="hub" id="spinButton" type="button" aria-label="Spin the wheel"><span class="hub-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/></svg></span>SPIN</button></div>
 <aside class="luck-note">Good<br>Luck!</aside></div>
@@ -204,7 +204,7 @@ async function checkAccess(){
 }
 await checkAccess();
 const wheel=document.getElementById("wheel"),button=document.getElementById("spinButton"),status=document.getElementById("spinStatus");
-const labels=["Lucky Star Badge","Better Luck Next Time!","Mystery Gift","Better Luck Next Time!","Lucky Legend Title","Better Luck Next Time!","Golden Profile Effect","Better Luck Next Time!"];
+const labels=["Lucky Star Badge","Better Luck Next Time!","Mystery Gift","Better Luck Next Time!","Lucky Legend Title","Better Luck Next Time!","Better Luck Next Time!","Better Luck Next Time!"];
 document.getElementById("myRewardsButton")?.addEventListener("click",()=>{status.textContent="Your reward collection will be available when the reward system launches.";});
 let rotation=0,busy=false;
 button.addEventListener("click",()=>{
