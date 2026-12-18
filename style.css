@@ -3649,3 +3649,121 @@ body.christmas-theme main>.hero h1::before{
  transform:rotate(-17deg);pointer-events:none;z-index:10
 }
 body.christmas-theme main>.hero .christmas-santa-mascot{display:block!important;visibility:visible!important}
+
+
+/* Christmas Red theme takes priority over Premium Gold on every page. */
+body.christmas-theme,
+body.premium-mode.christmas-theme{
+  --premium-gold:#e45b68;--premium-gold-light:#ffd6a0;
+  background:radial-gradient(ellipse at 12% 0%,rgba(150,20,18,.24),transparent 34rem),radial-gradient(ellipse at 90% 30%,rgba(105,8,8,.18),transparent 32rem),#190302!important;
+  color:#fff5ed!important;
+}
+body.christmas-theme .site-header,
+body.christmas-theme .upload-notes-bar{
+  background:linear-gradient(110deg,#26070d,#650d1b 55%,#2b080f)!important;
+  border-color:#a83243!important;
+}
+body.christmas-theme main>.hero,
+body.christmas-theme .hero,
+body.christmas-theme .semester-section,
+body.christmas-theme .countdown-section,
+body.christmas-theme .community-upload-section,
+body.christmas-theme .saved-resources-section,
+body.christmas-theme .resource-request-section,
+body.christmas-theme .about-section,
+body.christmas-theme .coding-academy-card,
+body.christmas-theme .dashboard-panel,
+body.christmas-theme .dashboard-welcome,
+body.christmas-theme .dashboard-theme-section,
+body.christmas-theme .admin-nav,
+body.christmas-theme .admin-login,
+body.christmas-theme .admin-panel,
+body.christmas-theme .admin-card,
+body.christmas-theme .admin-section,
+body.christmas-theme .admin-timetable,
+body.christmas-theme .admin-form,
+body.christmas-theme .admin-bulk-guide,
+body.christmas-theme .admin-guide,
+body.christmas-theme .admin-request-card,
+body.christmas-theme #analyticsPanel{
+  background:linear-gradient(145deg,#410805,#260302 58%,#1d0302)!important;
+  border-color:#9f4b32!important;color:#fff5ed!important;
+  box-shadow:0 12px 32px #13000066!important;
+}
+body.christmas-theme .semester-card,
+body.christmas-theme .countdown-card,
+body.christmas-theme .resource-card,
+body.christmas-theme .subject-item,
+body.christmas-theme .saved-resources-list,
+body.christmas-theme .code-card,
+body.christmas-theme .floating-chip,
+body.christmas-theme .computer-lab-semester-card,
+body.christmas-theme .dashboard-stat,
+body.christmas-theme .dashboard-list-item,
+body.christmas-theme .analytics-stat,
+body.christmas-theme .analytics-columns>div,
+body.christmas-theme .dashboard-theme-card{
+  background:linear-gradient(145deg,#4a0a07,#2b0403)!important;
+  border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.christmas-theme h1,body.christmas-theme h2,
+body.christmas-theme h3,body.christmas-theme h4,
+body.christmas-theme .admin-title,
+body.christmas-theme .dashboard-welcome h1,
+body.christmas-theme .dashboard-student-name,
+body.christmas-theme .semester-card h3{color:#fff5ed!important}
+body.christmas-theme .brand b,
+body.christmas-theme .eyebrow,
+body.christmas-theme .section-heading h2 span,
+body.christmas-theme .about-section h2 span,
+body.christmas-theme .semester-card strong,
+body.christmas-theme .semester-card .card-title,
+body.christmas-theme .computer-lab-semester-card b,
+body.christmas-theme .dashboard-stat strong,
+body.christmas-theme .dashboard-score,
+body.christmas-theme .countdown-days{color:#ffdc83!important}
+body.christmas-theme p,
+body.christmas-theme .hero p,
+body.christmas-theme .hero-copy,
+body.christmas-theme .about-section p,
+body.christmas-theme .dashboard-theme-heading>p{color:#e4c8bd!important}
+body.christmas-theme input,
+body.christmas-theme select,
+body.christmas-theme textarea,
+body.christmas-theme .header-search,
+body.christmas-theme .notification-bell,
+body.christmas-theme .account-button{
+  background:#260504!important;border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.christmas-theme .nav-links,
+body.christmas-theme .nav-links .sidebar-link:hover,
+body.christmas-theme .nav-links .sidebar-link.active{
+  background:#260504!important;border-color:#a83243!important;color:#ffe9dc!important;
+}
+body.christmas-theme .button-gold,
+body.christmas-theme .header-upload-notes,
+body.christmas-theme .header-admin-button,
+body.christmas-theme .header-dashboard,
+body.christmas-theme .admin-action,
+body.christmas-theme .hero .button-gold{
+  background:linear-gradient(110deg,#a51d2d,#650d1b)!important;
+  border:1px solid #e45b68!important;color:#fff!important;
+}
+body.christmas-theme .header-old-theme-link,
+body.christmas-theme .header-premium-link{
+  background:linear-gradient(110deg,#a51d2d,#650d1b)!important;
+  border-color:#e45b68!important;color:#fff!important;
+}
+body.christmas-theme .site-footer{
+  background:#170302!important;border-top:1px solid #9f4b32!important;color:#e4c8bd!important;
+}
+body.christmas-theme .dashboard-theme-card.is-selected{
+  border-color:#ffd06c!important;box-shadow:0 0 0 3px #ffd06c22!important;
+}
+body.christmas-theme .theme-picker>summary{
+  background:linear-gradient(120deg,#9f1828,#5f0b18)!important;color:#fff4f2!important;border-color:#e45b68!important;
+}
+body.christmas-theme .theme-picker-menu{background:#25070b!important;border-color:#a83243!important}
+body.christmas-theme .theme-picker-menu button{color:#ffe9dc!important}
+body.christmas-theme .theme-picker-menu button:hover,
+body.christmas-theme .theme-picker-menu button.selected{background:linear-gradient(100deg,#78120d,#4b0805)!important;color:#fff!important}
