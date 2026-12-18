@@ -175,6 +175,23 @@ body:after{content:"";position:fixed;inset:auto 0 0;height:25vh;pointer-events:n
 .hub .hub-star svg{fill:#8b6428 !important;stroke:#fff2c8 !important}
 .hub:hover{filter:brightness(1.04) !important}
 
+
+/* Angled labels that follow each wheel slice while staying readable */
+.segment:nth-child(1){--text-angle:22.5deg}
+.segment:nth-child(2){--text-angle:67.5deg}
+.segment:nth-child(3){--text-angle:112.5deg}
+.segment:nth-child(4){--text-angle:157.5deg}
+.segment:nth-child(5){--text-angle:-157.5deg}
+.segment:nth-child(6){--text-angle:-112.5deg}
+.segment:nth-child(7){--text-angle:-67.5deg}
+.segment:nth-child(8){--text-angle:-22.5deg}
+@media(max-width:760px){
+  .segment{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28cqw) rotate(var(--text-angle))!important}
+}
+@media(min-width:761px){
+  .segment{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28cqw) rotate(var(--text-angle))!important}
+}
+
 </style>
 </head>
 <body>
