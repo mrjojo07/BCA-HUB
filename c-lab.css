@@ -108,3 +108,15 @@ body.premium-mode .lab-topic-load{border-color:#a9843f;background:#302411;color:
   .lab-topic-actions{justify-content:stretch}
   .lab-topic-actions .lab-btn{flex:1}
 }
+
+/* Keep the module list compact: open one module to see its topics */
+.lab-module-group{margin:8px 0 0;border:1px solid #26364a;border-radius:9px;overflow:hidden;background:#0b111b}
+.lab-module-group+.lab-module-group{margin-top:9px}
+.lab-module-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:13px 12px;border:0;border-left:3px solid #168cff;background:#111d2b;cursor:pointer;list-style:none}
+.lab-module-title::-webkit-details-marker{display:none}
+.lab-module-arrow{flex:0 0 auto;font-size:20px;font-weight:400;color:#8ebeff;transition:transform .18s}
+.lab-module-accordion[open]>.lab-module-title .lab-module-arrow{transform:rotate(180deg)}
+.lab-module-accordion>.lab-topic{margin:7px 9px}
+body.premium-mode .lab-module-group{border-color:#514124;background:#100e09}
+body.premium-mode .lab-module-title{border-left-color:#d9b45e;background:#1b170f;color:#f0dfb4}
+body.premium-mode .lab-module-arrow{color:#e7c36f}
