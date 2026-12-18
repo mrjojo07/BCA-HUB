@@ -111,10 +111,24 @@ body:after{content:"";position:fixed;inset:auto 0 0;height:25vh;pointer-events:n
  .segment i{font-size:clamp(16px,4vw,23px)!important}
 }
 
+
+/* Crisp vector icon treatment replaces platform-dependent emoji */
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand>svg{width:30px;height:30px;fill:#f4c34f;stroke:#f4c34f;stroke-width:1.2;filter:drop-shadow(0 2px 7px #ffbf3b66)}
+.segment .wheel-icon{display:grid;place-items:center;width:clamp(23px,3.3vw,39px);height:clamp(23px,3.3vw,39px);font-style:normal;filter:drop-shadow(0 3px 4px #0008)}
+.segment .wheel-icon svg{width:100%;height:100%;fill:#fff0b0;stroke:#fff8d9;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #fff3a7aa)}
+.segment:nth-child(2n) .wheel-icon svg{fill:#e8d6ff;stroke:#fff}
+.hub .hub-star{display:grid;place-items:center}
+.hub .hub-star svg{width:clamp(17px,2.5vw,29px);height:clamp(17px,2.5vw,29px);fill:#fff4b4;stroke:#fff9dc;stroke-width:1.2}
+.gift-icon svg,.rewards-button-icon svg{width:100%;height:100%;fill:none;stroke:#ffc94c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gift-icon{display:grid;place-items:center;width:42px;height:42px}
+.rewards-button-icon{display:inline-grid;vertical-align:middle;width:20px;height:20px}
+@media(max-width:760px){.brand>svg{width:24px;height:24px}.segment .wheel-icon{width:clamp(17px,4vw,25px);height:clamp(17px,4vw,25px)}.gift-icon{width:32px;height:32px}}
+
 </style>
 </head>
 <body>
-<header class="top"><a class="back" href="index.html" aria-label="Back to home">‹</a><a class="brand" href="index.html">🎓 BCA <b>SYNC</b></a><span class="member-pill">♛ &nbsp; Premium Member</span></header>
+<header class="top"><a class="back" href="index.html" aria-label="Back to home">‹</a><a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c4 3 8 3 12 0v-5M22 9v7"/></svg> BCA <b>SYNC</b></a><span class="member-pill">♛ &nbsp; Premium Member</span></header>
 <main class="main">
 <div class="eyebrow">✦ PREMIUM EXCLUSIVE · DAILY SURPRISE ✦</div>
 <h1 class="title">Lucky Spin</h1>
@@ -123,18 +137,18 @@ body:after{content:"";position:fixed;inset:auto 0 0;height:25vh;pointer-events:n
 <section class="wheel-card" id="wheelCard" hidden>
 <div class="game-layout"><aside class="daily-card"><span class="daily-star">★</span><strong>Daily Spin</strong><b>1 / 1</b><span>Available</span></aside>
 <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div class="wheel-rim"><div class="wheel" id="wheel" aria-label="Lucky Spin preview wheel">
-<div class="segment" style="transform:rotate(22.5deg)"><i>⭐</i>Lucky Star</div>
-<div class="segment" style="transform:rotate(67.5deg)"><i>😹</i>Better Luck</div>
-<div class="segment" style="transform:rotate(112.5deg)"><i>🎁</i>Mystery Gift</div>
-<div class="segment" style="transform:rotate(157.5deg)"><i>😹</i>Better Luck</div>
-<div class="segment" style="transform:rotate(202.5deg)"><i>👑</i>Legend Title</div>
-<div class="segment" style="transform:rotate(247.5deg)"><i>😹</i>Better Luck</div>
-<div class="segment" style="transform:rotate(292.5deg)"><i>✨</i>Gold Glow</div>
-<div class="segment" style="transform:rotate(337.5deg)"><i>😹</i>Better Luck</div>
-</div><div class="bulbs" aria-hidden="true"></div></div><button class="hub" id="spinButton" type="button" aria-label="Spin the wheel"><span>★</span>SPIN</button></div>
+<div class="segment" style="transform:rotate(22.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/></svg></i>Lucky Star</div>
+<div class="segment" style="transform:rotate(67.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
+<div class="segment" style="transform:rotate(112.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v4H2zM12 7v14M12 7H7.8C4 7 4 2.5 7 2.5 10 2.5 12 7 12 7Zm0 0h4.2c3.8 0 3.8-4.5.8-4.5C14 2.5 12 7 12 7Z"/></svg></i>Mystery Gift</div>
+<div class="segment" style="transform:rotate(157.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
+<div class="segment" style="transform:rotate(202.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Zm2.5 16h15"/></svg></i>Legend Title</div>
+<div class="segment" style="transform:rotate(247.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
+<div class="segment" style="transform:rotate(292.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Zm7 13 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></i>Gold Glow</div>
+<div class="segment" style="transform:rotate(337.5deg)"><i class="wheel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C5 12 4 8 6.5 5.5 9 3 12 5 12 9c0-4 3-6 5.5-3.5S19 12 12 12Zm0 0c0 7-4 8-6.5 5.5S5 12 9 12c-4 0-6-3-3.5-5.5S12 5 12 12Zm0 0c7 0 8 4 5.5 6.5S12 19 12 15c0 4-3 6-5.5 3.5S5 12 12 12Zm0 0V22"/></svg></i>Better Luck</div>
+</div><div class="bulbs" aria-hidden="true"></div></div><button class="hub" id="spinButton" type="button" aria-label="Spin the wheel"><span class="hub-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/></svg></span>SPIN</button></div>
 <aside class="luck-note">Good<br>Luck!</aside></div>
 <p class="status" id="spinStatus" role="status" aria-live="polite">Your lucky moment starts here.</p>
-<div class="rewards-bar"><div class="rewards-copy"><span class="gift-icon">🎁</span><div><strong>Rewards</strong><p>Badges&nbsp; • &nbsp;Titles&nbsp; • &nbsp;Profile Effects&nbsp; • &nbsp;Mystery Gifts</p></div></div><button class="my-rewards" type="button" id="myRewardsButton">🎁 &nbsp; My Rewards&nbsp; ›</button></div><p class="note">Visual preview only · Daily limits and reward claiming will be activated with the secure reward system.</p><span class="preview-tag">REWARD PREVIEW · NOT YET CLAIMABLE</span>
+<div class="rewards-bar"><div class="rewards-copy"><span class="gift-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v4H2zM12 7v14M12 7H7.8C4 7 4 2.5 7 2.5 10 2.5 12 7 12 7Zm0 0h4.2c3.8 0 3.8-4.5.8-4.5C14 2.5 12 7 12 7Z"/></svg></span><div><strong>Rewards</strong><p>Badges&nbsp; • &nbsp;Titles&nbsp; • &nbsp;Profile Effects&nbsp; • &nbsp;Mystery Gifts</p></div></div><button class="my-rewards" type="button" id="myRewardsButton"><span class="rewards-button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v4H2zM12 7v14M12 7H7.8C4 7 4 2.5 7 2.5 10 2.5 12 7 12 7Zm0 0h4.2c3.8 0 3.8-4.5.8-4.5C14 2.5 12 7 12 7Z"/></svg></span> &nbsp; My Rewards&nbsp; ›</button></div><p class="note">Visual preview only · Daily limits and reward claiming will be activated with the secure reward system.</p><span class="preview-tag">REWARD PREVIEW · NOT YET CLAIMABLE</span>
 </section>
 </main>
 <script type="module">
