@@ -14,7 +14,7 @@ function updateSidebarThemeLabel(){
 function applyBcaPremiumTheme(user){
   const meta=user?.app_metadata||{};
   const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
-  const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
+  const storedPremium=localStorage.getItem("bca-sync-theme-choice")==="gold"||sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const enabled=storedPremium&&(!user||hasAccess);
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
@@ -70,34 +70,32 @@ function applyBcaPremiumTheme(user){
   }
 })();
 const christmasThemeButton=document.getElementById("christmasThemeButton");
-function syncChristmasThemeButton(){
-  if(!christmasThemeButton) return;
-  const active=document.body.classList.contains("christmas-theme");
-  christmasThemeButton.setAttribute("aria-pressed",String(active));
-  christmasThemeButton.textContent=active?"🎄 Christmas ✓":"🎄 Christmas";
-}
-christmasThemeButton?.addEventListener("click",()=>{
-  const active=document.body.classList.toggle("christmas-theme");
-  try{localStorage.setItem("bca-sync-christmas-theme",active?"1":"0");}catch(error){}
-  syncChristmasThemeButton();
-});
-syncChristmasThemeButton();
+const goldThemeButton=document.getElementById("goldThemeButton");
 const oldThemeButton=document.getElementById("oldThemeButton");
-oldThemeButton?.addEventListener("click",()=>{
-  sessionStorage.removeItem("bca-sync-experience");
-  sessionStorage.removeItem("bca-sync-premium-transition");
-  localStorage.removeItem("bca-sync-experience");
-  (window.bcaPremiumTransitionTimers||[]).forEach(timer=>window.clearTimeout(timer));
-  window.bcaPremiumTransitionTimers=[];
-  document.body.classList.remove("premium-mode","premium-transitioning");
-  oldThemeButton.blur();
+function applyChosenTheme(theme){
+  document.body.classList.toggle("christmas-theme",theme==="christmas");
+  document.body.classList.toggle("premium-mode",theme==="gold");
+  try{
+    localStorage.setItem("bca-sync-theme-choice",theme);
+    localStorage.setItem("bca-sync-christmas-theme",theme==="christmas"?"1":"0");
+    if(theme==="gold") localStorage.setItem("bca-sync-experience","premium");
+    else localStorage.removeItem("bca-sync-experience");
+  }catch(error){}
+  if(christmasThemeButton){
+    christmasThemeButton.setAttribute("aria-pressed",String(theme==="christmas"));
+    christmasThemeButton.textContent=theme==="christmas"?"🎄 Christmas ✓":"🎄 Christmas";
+  }
+  if(goldThemeButton){
+    goldThemeButton.setAttribute("aria-pressed",String(theme==="gold"));
+    goldThemeButton.textContent=theme==="gold"?"♛ Premium Gold ✓":"♛ Premium Gold";
+  }
   updateSidebarThemeLabel();
-});
-document.querySelector(".sidebar-premium")?.addEventListener("click",(event)=>{
-  if(!document.body.classList.contains("premium-mode")) return;
-  event.preventDefault();
-  oldThemeButton?.click();
-});
+}
+const savedTheme=localStorage.getItem("bca-sync-theme-choice")||(localStorage.getItem("bca-sync-christmas-theme")==="1"?"christmas":((sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium")?"gold":"classic"));
+applyChosenTheme(savedTheme);
+christmasThemeButton?.addEventListener("click",()=>applyChosenTheme("christmas"));
+goldThemeButton?.addEventListener("click",()=>applyChosenTheme("gold"));
+oldThemeButton?.addEventListener("click",()=>applyChosenTheme("classic"));
 const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
