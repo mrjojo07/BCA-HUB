@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css?v=168">
-  <link rel="stylesheet" href="c-lab.css?v=3">
+  <link rel="stylesheet" href="c-lab.css?v=4">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
@@ -21,6 +21,26 @@
     <a class="lab-back" href="index.html">← Back to BCA SYNC</a>
   </header>
   <main class="lab-page-wrap">
+    <section class="lab-preview" id="labPreview" aria-label="Computer Lab preview" hidden>
+      <div class="lab-preview-head"><span class="lab-preview-kicker">PREMIUM LEARNING EXPERIENCE</span><h2>Explore what you can learn.</h2><p>Take a quick look at the tools and practical learning available in BCA SYNC Computer Lab Premium.</p></div>
+      <div class="lab-preview-stage">
+        <article class="lab-preview-slide is-active" data-slide="0">
+          <div class="lab-preview-visual lab-visual-code"><div class="lab-visual-top"><i></i><i></i><i></i><span>main.c</span></div><div class="lab-visual-codebody"><b>#include &lt;stdio.h&gt;</b><br><br><span>int main(void) {</span><br>&nbsp;&nbsp;printf(<em>"Hello, BCA SYNC!"</em>);<br>&nbsp;&nbsp;<span>return 0;</span><br>}</div><div class="lab-visual-caption">C PROGRAMMING WORKSPACE</div></div>
+          <div class="lab-preview-copy"><span>01 / LEARN</span><h3>Learn C Programming</h3><p>Understand C basics, variables, operators, conditions, loops, arrays, functions, strings, pointers and more through examples.</p></div>
+        </article>
+        <article class="lab-preview-slide" data-slide="1" hidden>
+          <div class="lab-preview-visual lab-visual-run"><div class="lab-visual-top"><i></i><i></i><i></i><span>Run program</span></div><div class="lab-run-window"><div><small>EDITOR</small><pre>int a = 12, b = 8;
+printf("%d", a + b);</pre></div><div class="lab-run-terminal"><small>OUTPUT / TERMINAL</small><strong>20</strong><span>✓ Program executed</span></div></div><div class="lab-visual-caption">WRITE · COMPILE · RUN · CHECK OUTPUT</div></div>
+          <div class="lab-preview-copy"><span>02 / PRACTISE</span><h3>Write, Run and Test Code</h3><p>Write your own program, provide input, compile it and check the output. Edit your code and try again to learn by practice.</p></div>
+        </article>
+        <article class="lab-preview-slide" data-slide="2" hidden>
+          <div class="lab-preview-visual lab-visual-modules"><div class="lab-module-preview-title">SEMESTER 2 · C PROGRAMMING</div><div class="lab-module-preview-row"><b>01</b><span>Introduction to C</span><i>⌄</i></div><div class="lab-module-preview-row"><b>02</b><span>Decision Making &amp; Looping</span><i>⌄</i></div><div class="lab-module-preview-row"><b>03</b><span>Arrays, Functions &amp; Strings</span><i>⌄</i></div><div class="lab-module-preview-row"><b>04</b><span>Structures, Unions &amp; Pointers</span><i>⌄</i></div><div class="lab-module-preview-row"><b>05</b><span>Problem Solving &amp; Practicals</span><i>⌄</i></div><div class="lab-visual-caption">TOPIC-WISE EXAMPLE PROGRAMS</div></div>
+          <div class="lab-preview-copy"><span>03 / MASTER</span><h3>Explore Semester 2 Topics</h3><p>Follow all five C programming modules with topic-wise example programs, explanations and practical problem-solving activities.</p></div>
+        </article>
+      </div>
+      <div class="lab-preview-controls"><button type="button" id="previewPrev" aria-label="Previous slide">←</button><div class="lab-preview-dots"><button type="button" class="is-active" data-go-slide="0" aria-label="Slide 1"></button><button type="button" data-go-slide="1" aria-label="Slide 2"></button><button type="button" data-go-slide="2" aria-label="Slide 3"></button></div><span id="previewCount">01 / 03</span><button type="button" id="previewNext" aria-label="Next slide">→</button></div>
+      <div class="lab-preview-premium-note"><strong>Unlock the full Computer Lab with Premium.</strong><span>Interactive C editor · Online compiler · Topic-wise code library</span></div>
+    </section>
     <section class="lab-intro">
       <div><div class="lab-kicker">BCA SYNC · PRACTICAL LEARNING</div><h1>Computer Lab</h1><p>Learn C programming with examples, write your own code, provide input, compile it and inspect the real output — all in one workspace.</p></div>
       <div class="lab-status"><span class="lab-status-dot" id="compilerDot"></span><span id="compilerStatus">Connecting to C compiler…</span></div>
@@ -682,9 +702,36 @@ int main(void) {
     });
     const premiumTopicLibrary = $('premiumTopicLibrary');
     const standardLabIntro = $('standardLabIntro');
+    const labPreview = $('labPreview');
+    const labIntroText = document.querySelector('.lab-intro > div > p');
+    const labStatus = document.querySelector('.lab-status');
+    const labWorkspace = document.querySelector('.lab-workspace');
+    const labPrivacyNote = document.querySelector('.lab-privacy-note');
     const premiumLabEnabled = document.body.classList.contains('premium-mode');
     premiumTopicLibrary.hidden = !premiumLabEnabled;
-    standardLabIntro.hidden = premiumLabEnabled;
+    standardLabIntro.hidden = true;
+    labPreview.hidden = premiumLabEnabled;
+    labWorkspace.hidden = !premiumLabEnabled;
+    if (labPrivacyNote) labPrivacyNote.hidden = !premiumLabEnabled;
+    if (labStatus) labStatus.hidden = !premiumLabEnabled;
+    if (labIntroText) labIntroText.textContent = premiumLabEnabled
+      ? 'Learn C programming with examples, write your own code, provide input, compile it and inspect the real output — all in one workspace.'
+      : 'Discover the C programming lessons, practical tools and topic-wise learning available with BCA SYNC Premium.';
+    if (!premiumLabEnabled) {
+      let activeSlide = 0;
+      const slides = [...document.querySelectorAll('.lab-preview-slide')];
+      const dots = [...document.querySelectorAll('[data-go-slide]')];
+      const showSlide = index => {
+        activeSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => { slide.hidden = i !== activeSlide; slide.classList.toggle('is-active', i === activeSlide); });
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeSlide));
+        $('previewCount').textContent = String(activeSlide + 1).padStart(2, '0') + ' / 03';
+      };
+      $('previewPrev').addEventListener('click', () => showSlide(activeSlide - 1));
+      $('previewNext').addEventListener('click', () => showSlide(activeSlide + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+      showSlide(0);
+    }
 
     const libraryToggle = $('semester2LibraryToggle');
     const libraryPanel = $('semester2LibraryPanel');
