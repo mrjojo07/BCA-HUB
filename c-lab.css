@@ -337,3 +337,19 @@ body.premium-mode .lab-preview{display:none!important}
   word-spacing:normal;
   font-kerning:normal;
 }
+
+
+/* Ensure the preview headline remains readable on mobile browsers */
+.c-lab-page .lab-preview-head h2{
+  font-family:"DM Sans",sans-serif!important;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:0!important;
+  word-spacing:0.08em!important;
+  font-stretch:normal!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+}
+@media(max-width:600px){
+  .c-lab-page .lab-preview-head h2{font-size:20px;line-height:1.4!important;}
+}
