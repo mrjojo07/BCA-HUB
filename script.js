@@ -46,7 +46,7 @@ function applyBcaPremiumTheme(user){
     window.bcaPremiumTransitionTimers=[];
     const beginTimer=window.setTimeout(()=>{
       if(!document.body.isConnected) return;
-      document.body.classList.add("premium-transitioning","premium-mode","christmas-theme");
+      document.body.classList.add("premium-transitioning","premium-mode");
       const finishTimer=window.setTimeout(()=>{
         document.body.classList.remove("premium-transitioning");
         window.bcaPremiumTransitionTimers=[];
@@ -57,7 +57,7 @@ function applyBcaPremiumTheme(user){
     window.bcaPremiumTransitionTimers.push(beginTimer);
   }else{
     document.body.classList.toggle("premium-mode",enabled);
-    document.body.classList.toggle("christmas-theme",enabled||christmasSelected);
+    document.body.classList.toggle("christmas-theme",christmasSelected);
     document.body.classList.remove("premium-transitioning");
     updateSidebarThemeLabel();
   }
