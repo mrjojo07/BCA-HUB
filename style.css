@@ -3151,3 +3151,17 @@ body.premium-mode .site-footer .footer-links a{
   .site-footer .footer-links{gap:10px 16px!important}
   .site-footer .footer-links a{font-size:11px!important}
 }
+
+
+/* Keep the sticky site header above the Upload Notes / Admin action row while scrolling. */
+.site-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:500!important;
+  isolation:isolate;
+}
+.upload-notes-bar{
+  position:relative!important;
+  z-index:1!important;
+  isolation:isolate;
+}
