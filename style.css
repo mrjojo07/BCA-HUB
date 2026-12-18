@@ -3223,3 +3223,18 @@ body:not(.premium-mode) .computer-lab-semester-card:hover{
   box-shadow:0 12px 32px #c39a4525!important;
   transform:translateY(-2px);
 }
+
+
+/* BCA SYNC Lucky Spin home promotion */
+.lucky-spin-promo-section{width:min(1160px,calc(100% - 40px));margin:0 auto 38px}
+.lucky-spin-promo-card{position:relative;display:flex;align-items:center;gap:24px;padding:clamp(22px,4vw,34px);overflow:hidden;border:1px solid #d5ad5b66;border-radius:24px;background:radial-gradient(circle at 12% 50%,#5d431c55,transparent 34%),linear-gradient(115deg,#171b28,#0b1220 70%);box-shadow:0 16px 42px #0005}
+.lucky-spin-promo-art{width:112px;height:112px;flex:0 0 112px;display:grid;place-items:center;position:relative;border:1px solid #d9b65b66;border-radius:28px;background:linear-gradient(145deg,#332710,#17130b);color:#f3d58b}
+.lucky-spin-mini-wheel{font-size:55px;filter:drop-shadow(0 6px 12px #0008);animation:luckySpinFloat 3s ease-in-out infinite}
+.lucky-spin-promo-art>span{position:absolute;color:#ffe7a7;font-size:19px}.lucky-spin-promo-art>span:first-child{top:10px;left:13px}.lucky-spin-promo-art>span:last-child{right:12px;bottom:10px}
+.lucky-spin-promo-copy{flex:1;min-width:0}.lucky-spin-promo-copy .eyebrow{color:#e4c478;font-size:10px;letter-spacing:1.8px;font-weight:800}.lucky-spin-promo-copy h2{margin:8px 0;font:700 clamp(25px,4vw,34px)/1.15 "Space Grotesk",sans-serif;color:#fff}.lucky-spin-promo-copy h2 span{color:#f0cf7b}.lucky-spin-promo-copy p{margin:0;color:#c2cad7;font-size:13px;line-height:1.6}.lucky-spin-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.lucky-spin-tags span{padding:6px 9px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff09;color:#e8dfca;font-size:10px;font-weight:700}.lucky-spin-open{flex:0 0 auto;white-space:nowrap}
+body:not(.premium-mode) .lucky-spin-promo-card{border-color:#6ca7e855;background:radial-gradient(circle at 12% 50%,#1d5a9450,transparent 34%),linear-gradient(115deg,#101e32,#0b1422 70%)}
+body:not(.premium-mode) .lucky-spin-promo-copy .eyebrow{color:#9bcaff}
+body:not(.premium-mode) .lucky-spin-promo-copy h2 span{color:#8fc4ff}
+body:not(.premium-mode) .lucky-spin-tags span{color:#d6e8fb}
+@keyframes luckySpinFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-5px) rotate(7deg)}}
+@media(max-width:700px){.lucky-spin-promo-section{width:calc(100% - 28px);margin-bottom:26px}.lucky-spin-promo-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:18px;border-radius:20px}.lucky-spin-promo-art{width:76px;height:76px;flex-basis:76px;border-radius:19px}.lucky-spin-mini-wheel{font-size:39px}.lucky-spin-promo-copy .eyebrow{font-size:9px;letter-spacing:1px}.lucky-spin-promo-copy h2{font-size:24px}.lucky-spin-promo-copy p{font-size:12px}.lucky-spin-tags{gap:5px}.lucky-spin-tags span{font-size:9px;padding:5px 7px}.lucky-spin-open{grid-column:1/-1;width:100%;text-align:center}}
