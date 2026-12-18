@@ -2,17 +2,25 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase = createClient("https://efbkhmfekfujbwfdpfhk.supabase.co", "sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH");
 
 function switchToClassicBlue(){
+  // Persist Classic explicitly so the asynchronous auth/theme restore cannot re-enable Gold.
   try{
-    ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme"].forEach(key=>{
+    localStorage.setItem("bca-sync-experience","classic");
+    sessionStorage.setItem("bca-sync-experience","classic");
+    ["bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{
       localStorage.removeItem(key);
       sessionStorage.removeItem(key);
     });
-    sessionStorage.removeItem("bca-sync-premium-transition");
   }catch(error){}
   document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
-  window.location.reload();
+  updateSidebarThemeLabel();
 }
-document.getElementById("classicThemeButton")?.addEventListener("click",switchToClassicBlue);
+document.addEventListener("click",event=>{
+  const button=event.target instanceof Element ? event.target.closest("#classicThemeButton") : null;
+  if(!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  switchToClassicBlue();
+},true);
 
 function updateSidebarThemeLabel(){
   const link=document.querySelector(".sidebar-premium");
