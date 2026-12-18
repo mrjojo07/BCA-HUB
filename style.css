@@ -3446,8 +3446,9 @@ body.premium-mode .header-actions .header-old-theme-link{display:inline-flex!imp
 @media(max-width:420px){.header-old-theme-link{padding:8px 7px;font-size:9px}}
 
 
-/* Final theme switch controls: plain Classic label; remove the circular crown shortcut. */
-.header-actions .header-premium-link{display:none!important}
+/* Final theme switch controls: show the gold Premium pill in Classic; show Classic control in Gold. */
+body:not(.premium-mode) .header-actions .header-premium-link{display:inline-flex!important}
+body.premium-mode .header-actions .header-premium-link{display:none!important}
 body.premium-mode .header-actions .header-old-theme-link{display:inline-flex!important}
 body.premium-mode .header-actions .header-old-theme-link,
 body.premium-mode .header-actions .header-old-theme-link:hover{
