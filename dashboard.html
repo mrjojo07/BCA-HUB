@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=55">
-  <script type="module" src="dashboard.js?v=15"></script>
+  <link rel="stylesheet" href="style.css?v=56">
+  <script type="module" src="dashboard.js?v=16"></script>
 
 </head>
 <body class="dashboard-page">
@@ -25,6 +25,14 @@
       <div class="dashboard-welcome">
         <div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome</h1><h2 id="studentName" class="dashboard-student-name">Student</h2><p id="studentEmail"></p></div>
       </div>
+      <section class="dashboard-theme-section" aria-labelledby="dashboardThemeTitle">
+        <div class="dashboard-theme-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="dashboardThemeTitle">Choose your theme</h2></div><p>Select the look you want to use across BCA SYNC.</p></div>
+        <div class="dashboard-theme-grid">
+          <button class="dashboard-theme-card" type="button" data-dashboard-theme="classic" aria-pressed="false"><span class="dashboard-theme-preview preview-classic" aria-hidden="true"><span class="preview-top"><i></i><b>BCA SYNC</b><em></em></span><span class="preview-hero"><b>Learn. Practice.<br>Succeed.</b><i></i></span><span class="preview-mini-cards"><i></i><i></i><i></i></span></span><span class="dashboard-theme-card-copy"><strong>Classic Theme</strong><small>Clean blue study experience</small></span><span class="dashboard-theme-selected">Selected</span></button>
+          <button class="dashboard-theme-card" type="button" data-dashboard-theme="christmas" aria-pressed="false"><span class="dashboard-theme-preview preview-christmas" aria-hidden="true"><span class="preview-top"><i></i><b>BCA SYNC</b><em></em></span><span class="preview-hero"><b>Learn. Practice.<br>Succeed.</b><i></i></span><span class="preview-mini-cards"><i></i><i></i><i></i></span><span class="preview-snow">✦　❄</span></span><span class="dashboard-theme-card-copy"><strong>Christmas Theme</strong><small>Festive red homepage style</small></span><span class="dashboard-theme-selected">Selected</span></button>
+          <button class="dashboard-theme-card" type="button" data-dashboard-theme="gold" aria-pressed="false"><span class="dashboard-theme-preview preview-gold" aria-hidden="true"><span class="preview-top"><i></i><b>BCA SYNC</b><em></em></span><span class="preview-hero"><b>Learn. Practice.<br>Succeed.</b><i></i></span><span class="preview-mini-cards"><i></i><i></i><i></i></span></span><span class="dashboard-theme-card-copy"><strong>Gold Theme</strong><small>Premium black and gold style</small></span><span class="dashboard-theme-selected">Selected</span></button>
+        </div>
+      </section>
       <div class="dashboard-stat-grid">
         <article class="dashboard-stat"><span>LEARNING TASKS DONE</span><strong id="progressCount">0</strong><small>Completed items</small></article>
         <article class="dashboard-stat"><span>QUIZ ATTEMPTS</span><strong id="quizCount">0</strong><small>Recorded attempts</small></article>
