@@ -3444,3 +3444,14 @@ body.premium-mode .header-actions .header-old-theme-link{display:inline-flex!imp
 .header-old-theme-link:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:760px){.header-old-theme-link{padding:8px 9px;font-size:10px;gap:4px}}
 @media(max-width:420px){.header-old-theme-link{padding:8px 7px;font-size:9px}}
+
+
+/* Final theme switch controls: plain Classic label; remove the circular crown shortcut. */
+.header-actions .header-premium-link{display:none!important}
+body.premium-mode .header-actions .header-old-theme-link{display:inline-flex!important}
+body.premium-mode .header-actions .header-old-theme-link,
+body.premium-mode .header-actions .header-old-theme-link:hover{
+  background:linear-gradient(110deg,#0b5ca8,#087fe8)!important;
+  color:#fff!important;border:1px solid #55aaff!important;border-radius:24px!important;
+}
+.header-old-theme-link span{font-size:inherit}
