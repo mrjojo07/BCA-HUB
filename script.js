@@ -87,7 +87,7 @@ document.querySelector(".sidebar-premium")?.addEventListener("click",(event)=>{
   event.preventDefault();
   oldThemeButton?.click();
 });
-const menuToggle = document.getElementById("menuToggle");
+const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
 window.addEventListener("pageshow", event => {
