@@ -55,13 +55,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 <section class="wheel-card" id="wheelCard" hidden>
 <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div class="wheel-rim"><div class="wheel" id="wheel" aria-label="Lucky Spin preview wheel">
 <div class="segment" style="transform:rotate(22.5deg)"><i>⭐</i>Lucky Star</div>
-<div class="segment" style="transform:rotate(67.5deg)"><i>✨</i>Gold Glow</div>
+<div class="segment" style="transform:rotate(67.5deg)"><i>😹</i>Better Luck</div>
 <div class="segment" style="transform:rotate(112.5deg)"><i>🎁</i>Mystery Gift</div>
-<div class="segment" style="transform:rotate(157.5deg)"><i>❄️</i>Winter Badge</div>
-<div class="segment" style="transform:rotate(202.5deg)"><i>👑</i>Lucky Legend</div>
-<div class="segment" style="transform:rotate(247.5deg)"><i>💠</i>Neon Effect</div>
-<div class="segment" style="transform:rotate(292.5deg)"><i>🎊</i>Surprise</div>
-<div class="segment" style="transform:rotate(337.5deg)"><i>🏆</i>Champion</div>
+<div class="segment" style="transform:rotate(157.5deg)"><i>😹</i>Better Luck</div>
+<div class="segment" style="transform:rotate(202.5deg)"><i>👑</i>Legend Title</div>
+<div class="segment" style="transform:rotate(247.5deg)"><i>😹</i>Better Luck</div>
+<div class="segment" style="transform:rotate(292.5deg)"><i>✨</i>Gold Glow</div>
+<div class="segment" style="transform:rotate(337.5deg)"><i>😹</i>Better Luck</div>
 </div><div class="bulbs" aria-hidden="true"></div></div><div class="hub">BCA<br>SYNC</div></div>
 <button class="spin" id="spinButton" type="button">SPIN THE WHEEL</button>
 <p class="status" id="spinStatus" role="status" aria-live="polite">Your lucky moment starts here.</p>
@@ -84,7 +84,7 @@ async function checkAccess(){
 }
 await checkAccess();
 const wheel=document.getElementById("wheel"),button=document.getElementById("spinButton"),status=document.getElementById("spinStatus");
-const labels=["Lucky Star Badge","Gold Glow Effect","Mystery Gift","Winter Badge","Lucky Legend Title","Neon Profile Effect","Surprise Collectible","Champion Badge"];
+const labels=["Lucky Star Badge","Better Luck Next Time!","Mystery Gift","Better Luck Next Time!","Lucky Legend Title","Better Luck Next Time!","Golden Profile Effect","Better Luck Next Time!"];
 let rotation=0,busy=false;
 button.addEventListener("click",()=>{
  if(busy)return;
