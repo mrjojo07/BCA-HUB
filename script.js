@@ -3,12 +3,14 @@ const supabase = createClient("https://efbkhmfekfujbwfdpfhk.supabase.co", "sb_pu
 
 function switchToClassicBlue(){
   try{
-    sessionStorage.removeItem("bca-sync-experience");
-    localStorage.removeItem("bca-sync-experience");
+    ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme"].forEach(key=>{
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+    });
     sessionStorage.removeItem("bca-sync-premium-transition");
   }catch(error){}
-  document.body.classList.remove("premium-mode","premium-transitioning");
-  updateSidebarThemeLabel();
+  document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
+  window.location.reload();
 }
 document.getElementById("classicThemeButton")?.addEventListener("click",switchToClassicBlue);
 
