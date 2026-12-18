@@ -3403,3 +3403,36 @@ body.christmas-theme:not(.premium-mode) .site-footer{border-top:1px solid #9f4b3
 @media(max-width:650px){
   .header-actions .header-premium-link{width:36px!important;height:36px!important;min-width:36px!important}
 }
+
+
+/* Classic theme Premium shortcut: restore the original gold pill button (not a blue circle). */
+.header-actions .header-premium-link,
+.header-premium-link{
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  padding:11px 19px!important;
+  border:1px solid #e4c574!important;
+  border-radius:24px!important;
+  background:linear-gradient(110deg,#f2d98e 0%,#bd913c 100%)!important;
+  color:#241a08!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  box-shadow:0 0 18px #d9a52b35!important;
+  white-space:nowrap!important;
+}
+.header-actions .header-premium-link .premium-spark,
+.header-premium-link .premium-spark{color:#6f4d0c!important;font-size:17px!important}
+@media(max-width:760px){
+  .header-actions .header-premium-link{padding:8px 10px!important;font-size:10px!important;gap:4px!important}
+  .header-actions .header-premium-link .premium-spark{font-size:14px!important}
+}
+@media(max-width:420px){
+  .header-actions .header-premium-link{padding:8px 7px!important;font-size:9px!important}
+}
