@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css?v=168">
-  <link rel="stylesheet" href="c-lab.css?v=2">
+  <link rel="stylesheet" href="c-lab.css?v=3">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
@@ -36,7 +36,22 @@
           <button class="lab-btn lab-btn-run" id="runCodeButton" type="button">▶ Run</button>
         </div>
       </div>
-      <section class="lab-library" aria-label="Semester 2 C programming topics">
+      <section class="lab-standard-intro" id="standardLabIntro" aria-label="Computer Lab introduction" hidden>
+        <div class="lab-standard-intro-heading">
+          <span class="lab-intro-icon" aria-hidden="true">&lt;/&gt;</span>
+          <div><h2>What you can do in Computer Lab</h2><p>Learn the basics of C programming through your own practice.</p></div>
+        </div>
+        <div class="lab-intro-feature-grid">
+          <article><span>01</span><strong>Write C Programs</strong><p>Use the coding editor to type and edit your own C programs.</p></article>
+          <article><span>02</span><strong>Learn Basic Concepts</strong><p>Practise variables, data types, operators, conditions, loops and functions.</p></article>
+          <article><span>03</span><strong>Give Input</strong><p>Enter values in the Standard Input area for programs that use scanf().</p></article>
+          <article><span>04</span><strong>Run &amp; View Output</strong><p>Compile your code and check the result or error in the Output panel.</p></article>
+          <article><span>05</span><strong>Try Sample Programs</strong><p>Use the sample selector to load beginner-friendly example programs.</p></article>
+          <article><span>06</span><strong>Build Problem-Solving Skills</strong><p>Change the code, test different inputs and understand how programs work.</p></article>
+        </div>
+        <p class="lab-standard-note">Tip: Start with “Hello World”, then try adding two numbers and using a loop. The Semester 2 topic-wise code library is available in Premium.</p>
+      </section>
+      <section class="lab-library" id="premiumTopicLibrary" aria-label="Semester 2 C programming topics" hidden>
         <button class="lab-library-toggle" id="semester2LibraryToggle" type="button" aria-expanded="false" aria-controls="semester2LibraryPanel">
           <span><strong>Semester 2 – C Programming Topics</strong><small>Topic-wise example programs, explanations and code</small></span>
           <span class="lab-library-toggle-arrow" aria-hidden="true">⌄</span>
@@ -665,6 +680,12 @@ int main(void) {
       });
       topicList.append(group);
     });
+    const premiumTopicLibrary = $('premiumTopicLibrary');
+    const standardLabIntro = $('standardLabIntro');
+    const premiumLabEnabled = document.body.classList.contains('premium-mode');
+    premiumTopicLibrary.hidden = !premiumLabEnabled;
+    standardLabIntro.hidden = premiumLabEnabled;
+
     const libraryToggle = $('semester2LibraryToggle');
     const libraryPanel = $('semester2LibraryPanel');
     libraryToggle.addEventListener('click', () => {
