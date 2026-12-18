@@ -24,17 +24,16 @@
   <link rel="stylesheet" href="welcome-auth.css?v=14">
   <script>try{if(sessionStorage.getItem("bcaSyncNewUserWelcome")==="1"){document.documentElement.classList.add("show-new-user-welcome");document.documentElement.dataset.welcomeName=sessionStorage.getItem("bcaSyncWelcomeName")||"Student";sessionStorage.removeItem("bcaSyncNewUserWelcome");sessionStorage.removeItem("bcaSyncWelcomeName");}}catch(e){}</script>
   <style>html.show-new-user-welcome .header-actions,html.show-new-user-welcome .header-search,html.show-new-user-welcome #brandMenuToggle,html.show-new-user-welcome .nav-links{display:none!important}html.show-new-user-welcome,html.show-new-user-welcome body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}html.show-new-user-welcome body{position:fixed;inset:0;width:100%}</style>
-  <script type="module" src="script.js?v=107"></script>
+  <script type="module" src="script.js?v=108"></script>
   <style>
   </style>
 </head>
 <body>
   <script>
     try {
-      if (localStorage.getItem("bca-sync-christmas-theme") === "1") document.body.classList.add("christmas-theme");
-      if (sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium") {
-        document.body.classList.add("premium-mode");
-      }
+      const selectedTheme = localStorage.getItem("bca-sync-theme-choice") || (localStorage.getItem("bca-sync-christmas-theme") === "1" ? "christmas" : ((sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium") ? "gold" : "classic"));
+      document.body.classList.toggle("christmas-theme", selectedTheme === "christmas");
+      document.body.classList.toggle("premium-mode", selectedTheme === "gold");
     } catch (error) {}
   </script>
   <header class="site-header">
