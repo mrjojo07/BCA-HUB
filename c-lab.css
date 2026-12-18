@@ -274,3 +274,54 @@ body.premium-mode .lab-standard-intro{display:none!important}
   .lab-intro-feature-grid article{padding:10px 11px}
   .lab-standard-intro-heading h2{font-size:14px}
 }
+
+/* Three-slide Premium preview shown to standard-theme visitors */
+.lab-preview{width:100%;margin:16px 0 24px;padding:18px;border:1px solid #34445a;border-radius:16px;background:linear-gradient(145deg,#111d2b,#090f19);box-shadow:0 16px 36px #0004}
+.lab-preview[hidden]{display:none!important}
+.lab-preview-head{margin-bottom:16px}
+.lab-preview-kicker{color:#79bfff;font-size:9px;font-weight:900;letter-spacing:2px}
+.lab-preview-head h2{margin:7px 0 5px;color:#f1f6fd;font-size:22px;line-height:1.25}
+.lab-preview-head p{margin:0;color:#a6b6ca;font-size:12px;line-height:1.6}
+.lab-preview-stage{min-width:0}
+.lab-preview-slide[hidden]{display:none!important}
+.lab-preview-visual{position:relative;min-height:220px;padding:14px;border:1px solid #354760;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 80% 0%,#203d5d,#0b1421 70%)}
+.lab-visual-top{display:flex;align-items:center;gap:6px;height:26px;padding-bottom:10px;border-bottom:1px solid #2b3d53}
+.lab-visual-top i{width:8px;height:8px;border-radius:50%;background:#e66e72}
+.lab-visual-top i:nth-child(2){background:#e8bd5b}.lab-visual-top i:nth-child(3){background:#58c58c}
+.lab-visual-top span{margin-left:auto;color:#a9bdd4;font-size:10px}
+.lab-visual-codebody{padding:19px 8px;color:#b7c8dc;font:12px/1.8 ui-monospace,monospace}
+.lab-visual-codebody b{color:#f0ca78}.lab-visual-codebody em{color:#a9d88a;font-style:normal}
+.lab-visual-caption{position:absolute;right:12px;bottom:10px;color:#83a4c7;font-size:8px;font-weight:900;letter-spacing:1.4px}
+.lab-run-window{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:14px}
+.lab-run-window>div{min-width:0;min-height:112px;padding:12px;border:1px solid #31465e;border-radius:8px;background:#101b29}
+.lab-run-window small{display:block;color:#8fa9c6;font-size:8px;font-weight:900;letter-spacing:1px}
+.lab-run-window pre{margin:13px 0 0;color:#e5c77f;font:10px/1.7 ui-monospace,monospace;white-space:pre-wrap}
+.lab-run-terminal{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lab-run-terminal strong{color:#91dfa9;font:700 27px ui-monospace,monospace}
+.lab-run-terminal span{color:#8ed8a3;font-size:9px}
+.lab-module-preview-title{margin:2px 0 9px;color:#f0cb7d;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.lab-module-preview-row{display:flex;align-items:center;gap:9px;min-height:29px;padding:5px 8px;border-bottom:1px solid #29384b;color:#dce8f5;font-size:10px}
+.lab-module-preview-row b{color:#75baff;font-size:9px}
+.lab-module-preview-row span{flex:1}
+.lab-module-preview-row i{color:#83a4c7;font-size:14px;font-style:normal}
+.lab-preview-copy{padding:14px 2px 4px}
+.lab-preview-copy>span{color:#75baff;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.lab-preview-copy h3{margin:6px 0;color:#f0f5fb;font-size:17px}
+.lab-preview-copy p{margin:0;color:#a7b7cb;font-size:11px;line-height:1.65}
+.lab-preview-controls{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #29384b}
+.lab-preview-controls>button{display:grid;place-items:center;width:35px;height:35px;border:1px solid #3b526c;border-radius:9px;background:#142338;color:#dcecff;font-size:17px;cursor:pointer}
+.lab-preview-controls>span{margin-left:auto;color:#8fa8c3;font-size:10px;font-variant-numeric:tabular-nums}
+.lab-preview-dots{display:flex;align-items:center;gap:7px}
+.lab-preview-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#52657b;cursor:pointer}
+.lab-preview-dots button.is-active{width:21px;border-radius:8px;background:#77bfff}
+.lab-preview-premium-note{display:grid;gap:5px;margin-top:14px;padding:12px;border:1px solid #66532f;border-radius:9px;background:linear-gradient(110deg,#261d0e,#17130c)}
+.lab-preview-premium-note strong{color:#f1d48a;font-size:11px}
+.lab-preview-premium-note span{color:#c7b78f;font-size:10px;line-height:1.5}
+body.premium-mode .lab-preview{display:none!important}
+@media(max-width:600px){
+ .lab-preview{margin:12px 0 20px;padding:13px;border-radius:13px}
+ .lab-preview-head h2{font-size:19px}
+ .lab-preview-visual{min-height:205px;padding:11px}
+ .lab-preview-copy h3{font-size:15px}
+ .lab-run-window>div{padding:9px;min-height:100px}
+}
