@@ -120,12 +120,14 @@ async function loadDashboard() {
   }
   // Apply the saved theme immediately from the restored session metadata.
   // Do not wait for the extra network getUser() request, which caused an Old Theme flash on refresh.
-  if (localStorage.getItem("bca-sync-christmas-theme") === "1") document.body.classList.add("christmas-theme");
+  const chosenTheme = localStorage.getItem("bca-sync-theme-choice") || (localStorage.getItem("bca-sync-christmas-theme") === "1" ? "christmas" : "classic");
+  document.body.classList.toggle("christmas-theme", chosenTheme === "christmas");
+  document.body.classList.toggle("premium-mode", chosenTheme === "gold");
   const sessionUser = sessionData.session.user;
   const trustedMeta = sessionUser.app_metadata || {};
   const hasPremiumAccess = trustedMeta.role === "admin" || trustedMeta.admin === true || trustedMeta.premium === true || trustedMeta.premium_access === true;
   const premiumSelected = sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
-  document.body.classList.toggle("premium-mode", hasPremiumAccess && premiumSelected);
+  document.body.classList.toggle("premium-mode", chosenTheme === "gold" || (hasPremiumAccess && premiumSelected));
   const { data: userData, error: userError } = await supabase.auth.getUser();
   const user = userData?.user;
   if (userError || !user) {
