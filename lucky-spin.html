@@ -125,6 +125,33 @@ body:after{content:"";position:fixed;inset:auto 0 0;height:25vh;pointer-events:n
 .rewards-button-icon{display:inline-grid;vertical-align:middle;width:20px;height:20px}
 @media(max-width:760px){.brand>svg{width:24px;height:24px}.segment .wheel-icon{width:clamp(17px,4vw,25px);height:clamp(17px,4vw,25px)}.gift-icon{width:32px;height:32px}}
 
+
+/* Align icon and label as one compact unit inside each wheel slice */
+.wheel-wrap{container-type:inline-size}
+.segment{
+  left:50%!important;top:50%!important;
+  width:clamp(78px,28cqw,112px)!important;
+  min-height:0!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:0 3px!important;
+  text-align:center!important;white-space:normal!important;
+  line-height:1.08!important;font-size:clamp(8px,2.4cqw,12px)!important;
+  font-weight:800!important;letter-spacing:0!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+  transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28cqw) rotate(calc(-1 * var(--angle)))!important;
+}
+.segment .wheel-icon{
+  width:clamp(18px,5.5cqw,27px)!important;
+  height:clamp(18px,5.5cqw,27px)!important;
+  flex:0 0 auto!important;margin:0!important;
+}
+.segment .wheel-icon svg{display:block;width:100%;height:100%}
+@media(max-width:760px){
+ .segment{width:clamp(72px,28cqw,98px)!important;font-size:clamp(7px,2.8cqw,10px)!important;gap:3px!important;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28cqw) rotate(calc(-1 * var(--angle)))!important}
+ .segment .wheel-icon{width:clamp(16px,5.2cqw,22px)!important;height:clamp(16px,5.2cqw,22px)!important}
+}
+
 </style>
 </head>
 <body>
