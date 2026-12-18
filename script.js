@@ -69,33 +69,16 @@ function applyBcaPremiumTheme(user){
     console.warn("Could not restore auth session; subject navigation was restored independently.",error);
   }
 })();
-const themePicker=document.getElementById("themePicker");
-const themePickerCurrent=document.getElementById("themePickerCurrent");
-const themeChoiceButtons=themePicker?.querySelectorAll("[data-theme-choice]")||[];
-const themeLabels={christmas:"🎄 Christmas",gold:"♛ Premium Gold",classic:"🔵 Classic"};
-function applyChosenTheme(theme){
-  document.body.classList.toggle("christmas-theme",theme==="christmas");
-  document.body.classList.toggle("premium-mode",theme==="gold");
-  try{
-    localStorage.setItem("bca-sync-theme-choice",theme);
-    localStorage.setItem("bca-sync-christmas-theme",theme==="christmas"?"1":"0");
-    if(theme==="gold") localStorage.setItem("bca-sync-experience","premium");
-    else localStorage.removeItem("bca-sync-experience");
-  }catch(error){}
-  if(themePickerCurrent) themePickerCurrent.innerHTML=themeLabels[theme]+' <span aria-hidden="true">⌄</span>';
-  themeChoiceButtons.forEach(button=>{
-    const selected=button.dataset.themeChoice===theme;
-    button.setAttribute("aria-pressed",String(selected));
-    button.classList.toggle("selected",selected);
-  });
-  updateSidebarThemeLabel();
-}
-const savedTheme=localStorage.getItem("bca-sync-theme-choice")||(localStorage.getItem("bca-sync-christmas-theme")==="1"?"christmas":((sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium")?"gold":"classic"));
-applyChosenTheme(savedTheme);
-themeChoiceButtons.forEach(button=>button.addEventListener("click",()=>{
-  applyChosenTheme(button.dataset.themeChoice);
-  if(themePicker) themePicker.open=false;
-}));
+// The site currently uses the original Classic theme only.
+try {
+  localStorage.removeItem("bca-sync-theme-choice");
+  localStorage.removeItem("bca-sync-christmas-theme");
+  localStorage.removeItem("bca-sync-experience");
+  sessionStorage.removeItem("bca-sync-experience");
+  sessionStorage.removeItem("bca-sync-premium-transition");
+} catch(error) {}
+document.body.classList.remove("christmas-theme","premium-mode","premium-transitioning");
+updateSidebarThemeLabel();
 const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
