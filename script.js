@@ -5,8 +5,8 @@ function updateSidebarThemeLabel(){
   const link=document.querySelector(".sidebar-premium");
   if(!link) return;
   const premium=document.body.classList.contains("premium-mode");
-  link.innerHTML=premium?"🔵 &nbsp; Old Theme":"♛ &nbsp; Premium";
-  link.setAttribute("aria-label",premium?"Switch to Old Theme":"Open BCA SYNC Premium");
+  link.innerHTML=premium?"🔵 &nbsp; Classic Theme":"♛ &nbsp; Premium";
+  link.setAttribute("aria-label",premium?"Switch to Classic Theme":"Open BCA SYNC Premium");
 }
 
 // Premium theme requires an explicit Premium-button choice in this tab,
