@@ -144,21 +144,31 @@ int main(void) {
         try {
           response = await fetch('https://wandbox.org/api/compile.json', {
             method:'POST', mode:'cors', headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({compiler:compiler.name, code:source, stdin, save:false}),
+            body:JSON.stringify({
+              compiler:compiler.name,
+              code:source,
+              stdin,
+              save:false,
+              ...( /#include\\s*[<"]math\\.h[>"]/.test(source) ? {"compiler-option-raw":"-lm"} : {})
+            }),
             signal:controller.signal
           });
         } finally { clearTimeout(timeout); }
         if (!response.ok) throw new Error('Compiler service returned HTTP ' + response.status + '.');
         const result = await response.json();
-        const compilerOutput = result.compiler_output || '';
+        const compilerOutput = result.compiler_output || result.compiler_error || '';
         const programOutput = result.program_output || '';
         const programError = result.program_error || '';
+        const compilerStatus = result.status === undefined || result.status === null ? '' : String(result.status);
         const sections = [];
         if (compilerOutput.trim()) sections.push('COMPILER\n' + compilerOutput.trim());
         if (programOutput.trim()) sections.push('OUTPUT\n' + programOutput.trimEnd());
         if (programError.trim()) sections.push('RUNTIME ERROR\n' + programError.trim());
-        if (!sections.length) sections.push(result.status === '0' || result.status === 0 ? 'Program finished successfully with no output.' : 'No output was returned by the compiler.');
-        const failed = Boolean(compilerOutput.trim() || programError.trim() || (result.status && String(result.status) !== '0'));
+        if (!sections.length) {
+          if (compilerStatus === '0') sections.push('Program finished successfully with no output.');
+          else sections.push('The compiler did not return output. Check the code and try again.');
+        }
+        const failed = Boolean(compilerOutput.trim() || programError.trim() || (compilerStatus && compilerStatus !== '0'));
         $('programOutput').textContent = sections.join('\n\n').slice(0,10000);
         $('programOutput').classList.add(failed ? 'is-error' : 'is-success');
         $('executionTime').textContent = (performance.now() - started).toFixed(0) + ' ms';
