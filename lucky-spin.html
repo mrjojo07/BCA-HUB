@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>BCA SYNC | Lucky Spin</title>
+<link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#23395a 0%,#0b1424 48%,#050911 100%);color:#f7f8fc;font-family:"DM Sans",sans-serif;padding:0 16px 48px}.top{width:min(100%,1000px);margin:auto;padding:20px 0;display:flex;justify-content:space-between;align-items:center}.brand{font:700 19px "Space Grotesk";color:#fff;text-decoration:none}.brand b{color:#e8c777}.back{color:#e8d59e;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #b9934e66;border-radius:10px;padding:10px 13px}.main{width:min(100%,760px);margin:24px auto 0;text-align:center}.eyebrow{color:#e4c478;font-size:10px;font-weight:800;letter-spacing:2.6px}.title{font:700 clamp(38px,8vw,58px)/1.05 "Space Grotesk";margin:12px 0 10px;background:linear-gradient(100deg,#fff1c4,#e8c36d,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}.intro{max-width:480px;margin:0 auto;color:#b9c5d7;font-size:14px;line-height:1.7}.wheel-card{margin:30px auto 0;padding:26px 18px 22px;border:1px solid #d3ae5b55;border-radius:28px;background:linear-gradient(145deg,#172237eF,#090f1b);box-shadow:0 22px 65px #0008}.wheel-wrap{position:relative;width:min(78vw,360px);aspect-ratio:1;margin:0 auto 20px;display:grid;place-items:center}.wheel{position:relative;width:100%;height:100%;border:9px solid #d6b45e;border-radius:50%;background:conic-gradient(#1b4770 0deg 45deg,#b17b2c 45deg 90deg,#583c79 90deg 135deg,#276b60 135deg 180deg,#8a4a62 180deg 225deg,#355c8d 225deg 270deg,#8c682e 270deg 315deg,#34435f 315deg 360deg);box-shadow:inset 0 0 0 3px #fff3,0 0 0 5px #503b1c,0 12px 28px #0009;transition:transform 5s cubic-bezier(.12,.72,.08,1);overflow:hidden}.wheel:after{content:"";position:absolute;inset:10px;border:1px solid #fff5;border-radius:50%;pointer-events:none}.segment{position:absolute;left:50%;top:50%;width:43%;height:22px;transform-origin:0 50%;display:flex;align-items:center;gap:7px;color:#fff;font-size:clamp(9px,2.5vw,11px);font-weight:800;text-shadow:0 1px 3px #000;white-space:nowrap}.segment i{font-style:normal;font-size:17px}.hub{position:absolute;z-index:3;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:5px solid #f2d98f;background:linear-gradient(145deg,#f4dc94,#a8782d);color:#211708;font:800 13px "Space Grotesk";box-shadow:0 4px 15px #0008}.pointer{position:absolute;z-index:4;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:32px solid #fff0c0;filter:drop-shadow(0 3px 3px #0009)}.spin{border:1px solid #f5df9c;border-radius:13px;padding:15px 35px;background:linear-gradient(110deg,#f2d98e,#bd913c);color:#1b1508;font-size:14px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 9px 25px #d8b45b30}.spin:disabled{opacity:.6;cursor:not-allowed}.status{min-height:24px;margin:16px 0 0;color:#e8d59e;font-size:13px;font-weight:700}.note{margin:12px auto 0;max-width:500px;color:#8fa1ba;font-size:11px;line-height:1.6}.lock{display:none;margin:32px auto;padding:26px;border:1px solid #d3ae5b55;border-radius:22px;background:#101a2b}.lock h2{margin:0 0 8px;color:#f1d58d}.lock p{color:#b8c4d5;font-size:13px;line-height:1.6}.lock a{display:inline-block;margin-top:8px;padding:11px 17px;border-radius:10px;background:#d9b65f;color:#171208;text-decoration:none;font-weight:800;font-size:13px}.preview-tag{display:inline-block;margin-top:16px;padding:6px 10px;border:1px solid #ffffff20;border-radius:999px;color:#9eabc0;font-size:10px}
+@media(max-width:480px){.main{margin-top:14px}.wheel-card{padding:22px 10px;border-radius:22px}.hub{width:62px;height:62px;font-size:11px}.segment{font-size:8px}.segment i{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">BCA <b>SYNC</b></a><a class="back" href="index.html">← Home</a></header>
+<main class="main">
+<div class="eyebrow">PREMIUM EXCLUSIVE · DAILY SURPRISE</div>
+<h1 class="title">Lucky Spin</h1>
+<p class="intro">A little surprise could be waiting for you. Spin the wheel and explore the rewards coming to BCA SYNC.</p>
+<section class="lock" id="accessLock" aria-live="polite"><h2 id="lockTitle">Premium access required</h2><p id="lockMessage">Sign in with an eligible Premium account to access Lucky Spin.</p><a href="premium.html">Explore Premium</a></section>
+<section class="wheel-card" id="wheelCard" hidden>
+<div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><div class="wheel" id="wheel" aria-label="Lucky Spin preview wheel">
+<div class="segment" style="transform:rotate(22.5deg)"><i>⭐</i>Lucky Star</div>
+<div class="segment" style="transform:rotate(67.5deg)"><i>✨</i>Gold Glow</div>
+<div class="segment" style="transform:rotate(112.5deg)"><i>🎁</i>Mystery Gift</div>
+<div class="segment" style="transform:rotate(157.5deg)"><i>❄️</i>Winter Badge</div>
+<div class="segment" style="transform:rotate(202.5deg)"><i>👑</i>Lucky Legend</div>
+<div class="segment" style="transform:rotate(247.5deg)"><i>💠</i>Neon Effect</div>
+<div class="segment" style="transform:rotate(292.5deg)"><i>🎊</i>Surprise</div>
+<div class="segment" style="transform:rotate(337.5deg)"><i>🏆</i>Champion</div>
+</div><div class="hub">BCA<br>SYNC</div></div>
+<button class="spin" id="spinButton" type="button">SPIN THE WHEEL</button>
+<p class="status" id="spinStatus" role="status" aria-live="polite">Wheel preview is ready!</p>
+<p class="note">This is the first visual preview. Daily spin limits, reward claiming, and saved collections will be activated with the secure reward system in the next stage.</p>
+<span class="preview-tag">REWARD PREVIEW · NOT YET CLAIMABLE</span>
+</section>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
+const supabase=createClient("https://efbkhmfekfujbwfdpfhk.supabase.co","sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH");
+const lock=document.getElementById("accessLock"),card=document.getElementById("wheelCard"),lockTitle=document.getElementById("lockTitle"),lockMessage=document.getElementById("lockMessage");
+async function checkAccess(){
+ const {data:{session},error}=await supabase.auth.getSession();
+ if(error){lockTitle.textContent="Could not verify access";lockMessage.textContent="Please refresh the page and try again.";lock.style.display="block";return;}
+ if(!session?.user){lockTitle.textContent="Login required";lockMessage.textContent="Sign in with your BCA SYNC account. Premium access is required for Lucky Spin.";lock.querySelector("a").href="login.html?mode=login";lock.querySelector("a").textContent="Log in";lock.style.display="block";return;}
+ const meta=session.user.app_metadata||{};
+ let allowed=meta.premium===true||meta.premium_access===true||meta.role==="admin"||meta.admin===true;
+ if(!allowed){lockTitle.textContent="Premium access required";lockMessage.textContent="Lucky Spin is reserved for Premium members. Your current account does not have Premium access.";lock.querySelector("a").href="premium.html";lock.querySelector("a").textContent="Explore Premium";lock.style.display="block";return;}
+ card.hidden=false;
+}
+await checkAccess();
+const wheel=document.getElementById("wheel"),button=document.getElementById("spinButton"),status=document.getElementById("spinStatus");
+const labels=["Lucky Star Badge","Gold Glow Effect","Mystery Gift","Winter Badge","Lucky Legend Title","Neon Profile Effect","Surprise Collectible","Champion Badge"];
+let rotation=0,busy=false;
+button.addEventListener("click",()=>{
+ if(busy)return;
+ busy=true;button.disabled=true;status.textContent="Spinning…";
+ const index=Math.floor(Math.random()*labels.length);
+ const center=(index+.5)*45;
+ const target=(360-center+360)%360;
+ rotation+=360*6+target;
+ wheel.style.transform="rotate("+rotation+"deg)";
+ const finish=()=>{status.textContent="Preview result: "+labels[index]+". Rewards will be claimable in the next update.";button.disabled=false;busy=false;};
+ wheel.addEventListener("transitionend",finish,{once:true});
+});
+</script>
+</body>
+</html>
