@@ -36,7 +36,9 @@ function applyBcaPremiumTheme(user){
   const meta=user?.app_metadata||{};
   const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
+  const selectedTheme=localStorage.getItem("bca-sync-theme-choice")||"";
   const enabled=Boolean(user)&&storedPremium&&hasAccess;
+  const christmasSelected=Boolean(user)&&selectedTheme==="christmas";
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
     sessionStorage.removeItem("bca-sync-premium-transition");
@@ -55,7 +57,7 @@ function applyBcaPremiumTheme(user){
     window.bcaPremiumTransitionTimers.push(beginTimer);
   }else{
     document.body.classList.toggle("premium-mode",enabled);
-    document.body.classList.toggle("christmas-theme",enabled);
+    document.body.classList.toggle("christmas-theme",enabled||christmasSelected);
     document.body.classList.remove("premium-transitioning");
     updateSidebarThemeLabel();
   }
