@@ -196,6 +196,19 @@ function showCategories(name) {
   loadSubjectProgress(name);
   subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
 }
+// Capture subject selection before any nested/global click handlers can swallow it.
+document.addEventListener("click", event => {
+  const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+  const subjectButton = target?.closest("#subjectBrowser .subject-item[data-subject-index]");
+  if (!subjectButton) return;
+  const index = Number(subjectButton.dataset.subjectIndex);
+  const selected = (semesterSubjects[currentSemester] || [])[index];
+  if (!selected) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  showCategories(selected);
+}, true);
+
 function showNotesModules() {
   const heading = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · NOTES</div><h3>'+currentSubject+'</h3></div><button class="browser-close" data-back="subject" type="button">← Back to subject</button></div>';
   const modules = '<div class="subject-list">'+Array.from({length:4}, (_, i) => i + 1).map(number => '<button type="button" class="subject-item" data-module="'+number+'"><span class="subject-number">'+String(number).padStart(2,"0")+'</span><strong>Module '+number+'</strong><span class="subject-arrow">↗</span></button>').join('')+'</div>';
