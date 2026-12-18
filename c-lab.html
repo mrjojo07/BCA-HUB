@@ -646,6 +646,16 @@ int main(void) {
           $('programOutput').textContent = 'Loaded: ' + topic.title + '. Add input if needed, then press Run.';
           $('programOutput').className = 'lab-output';
           $('outputStatus').textContent = 'Ready';
+
+          // Close the topic, its module, and the complete topic library
+          // before returning the student to the main coding workspace.
+          item.open = false;
+          group.open = false;
+          libraryPanel.hidden = true;
+          libraryToggle.setAttribute('aria-expanded', 'false');
+          libraryToggle.querySelector('.lab-library-toggle-arrow').textContent = '⌄';
+
+          // Move directly to the editor so the loaded code is immediately visible.
           document.querySelector('.lab-workspace').scrollIntoView({behavior:'smooth', block:'start'});
         });
         actions.append(copy, load);
