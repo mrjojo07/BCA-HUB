@@ -3349,3 +3349,11 @@ body.christmas-theme .upload-notes-bar{
  background:linear-gradient(110deg,#30070f,#6f1020,#30070f)!important;
  border-color:#a83243!important;
 }
+
+/* Premium Gold theme selector state. */
+body #goldThemeButton{
+  color:#21180a!important;background:linear-gradient(110deg,#f2d98e,#bd913c)!important;
+  border:1px solid #e4c574!important;box-shadow:0 4px 16px #c39a4530!important;
+}
+body #goldThemeButton[aria-pressed="true"]{outline:2px solid #f4df9a!important;outline-offset:2px}
+body #christmasThemeButton[aria-pressed="true"]{outline:2px solid #ffd6a0!important;outline-offset:2px}
