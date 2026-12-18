@@ -171,32 +171,38 @@
       communityModuleWrap.hidden = communityCategory.value !== "notes";
     });
     const examBox = document.getElementById("examCountdownList");
-    if (examBox) {
+    const examSection = document.getElementById("examCountdown");
+    if (examBox && examSection) {
+      // Keep the homepage clean until an admin publishes at least one timetable entry.
+      examSection.hidden = true;
       try {
         const { data: exams, error } = await supabase.from("exam_timetable")
           .select("title,exam_date").order("exam_date", { ascending: true });
         if (error) throw error;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
         examBox.replaceChildren();
-        (exams || []).forEach(exam => {
-          const d = new Date(exam.exam_date + "T00:00:00");
-          const daysLeft = Math.ceil((d - today) / 86400000);
-          const card = document.createElement("article");
-          card.className = "countdown-card";
-          const title = document.createElement("h3");
-          title.textContent = exam.title;
-          const date = document.createElement("p");
-          date.textContent = d.toLocaleDateString();
-          const days = document.createElement("strong");
-          days.className = "countdown-days";
-          days.textContent = daysLeft < 0 ? "Exam completed" : daysLeft === 0 ? "Exam is today" : daysLeft + " days left";
-          card.append(date, title, days);
-          examBox.append(card);
-        });
-        if (!examBox.children.length) examBox.textContent = "No upcoming exams have been added yet.";
+        const publishedExams = exams || [];
+        if (publishedExams.length) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          publishedExams.forEach(exam => {
+            const d = new Date(exam.exam_date + "T00:00:00");
+            const daysLeft = Math.ceil((d - today) / 86400000);
+            const card = document.createElement("article");
+            card.className = "countdown-card";
+            const title = document.createElement("h3");
+            title.textContent = exam.title;
+            const date = document.createElement("p");
+            date.textContent = d.toLocaleDateString();
+            const days = document.createElement("strong");
+            days.className = "countdown-days";
+            days.textContent = daysLeft < 0 ? "Exam completed" : daysLeft === 0 ? "Exam is today" : daysLeft + " days left";
+            card.append(date, title, days);
+            examBox.append(card);
+          });
+          examSection.hidden = false;
+        }
       } catch (error) {
-        examBox.textContent = "Exam timetable is currently unavailable.";
+        examSection.hidden = true;
         console.error("Exam timetable load error:", error);
       }
     }
@@ -360,7 +366,7 @@
         <p id="communityUploadStatus" class="community-upload-status" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <section class="countdown-section" id="examCountdown"><div class="section-heading"><div><div class="eyebrow">STAY EXAM-READY</div><h2>Exam <span>countdown.</span></h2></div></div><div id="examCountdownList" class="countdown-list">No exam timetable published yet.</div></section>
+    <section class="countdown-section" id="examCountdown" hidden><div class="section-heading"><div><div class="eyebrow">STAY EXAM-READY</div><h2>Exam <span>countdown.</span></h2></div></div><div id="examCountdownList" class="countdown-list"></div></section>
     <section class="saved-resources-section" id="savedResourcesSection" hidden>
       <div class="saved-panel-heading"><div><div class="eyebrow">YOUR PERSONAL LIBRARY</div><h2>My <span>Saved Resources.</span></h2></div><button type="button" class="saved-panel-close" id="closeSavedResources" aria-label="Close saved resources">×</button></div>
       <div class="saved-resources-list" id="savedResourcesList"></div>
