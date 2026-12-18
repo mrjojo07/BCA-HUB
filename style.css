@@ -3238,3 +3238,11 @@ body:not(.premium-mode) .lucky-spin-promo-copy h2 span{color:#8fc4ff}
 body:not(.premium-mode) .lucky-spin-tags span{color:#d6e8fb}
 @keyframes luckySpinFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-5px) rotate(7deg)}}
 @media(max-width:700px){.lucky-spin-promo-section{width:calc(100% - 28px);margin-bottom:26px}.lucky-spin-promo-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:18px;border-radius:20px}.lucky-spin-promo-art{width:76px;height:76px;flex-basis:76px;border-radius:19px}.lucky-spin-mini-wheel{font-size:39px}.lucky-spin-promo-copy .eyebrow{font-size:9px;letter-spacing:1px}.lucky-spin-promo-copy h2{font-size:24px}.lucky-spin-promo-copy p{font-size:12px}.lucky-spin-tags{gap:5px}.lucky-spin-tags span{font-size:9px;padding:5px 7px}.lucky-spin-open{grid-column:1/-1;width:100%;text-align:center}}
+
+
+/* Compact Lucky Spin shortcut centered between Upload Notes and Admin. */
+.upload-notes-bar{position:relative!important;}
+.upload-notes-bar .header-lucky-spin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d5ae5b;background:radial-gradient(circle at 35% 25%,#fff0b8,#d9ae52 58%,#91621e);color:#241707;text-decoration:none;font-size:22px;line-height:1;box-shadow:0 4px 15px #d5ae5b35,inset 0 1px 2px #fff9;transition:transform .2s,filter .2s;z-index:2;}
+.upload-notes-bar .header-lucky-spin:hover{transform:translate(-50%,-50%) scale(1.08);filter:brightness(1.08);}
+.upload-notes-bar .header-lucky-spin:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+@media(max-width:420px){.upload-notes-bar .header-lucky-spin{width:36px;height:36px;font-size:20px;}}
