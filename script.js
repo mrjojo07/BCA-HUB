@@ -69,9 +69,10 @@ function applyBcaPremiumTheme(user){
     console.warn("Could not restore auth session; subject navigation was restored independently.",error);
   }
 })();
-const christmasThemeButton=document.getElementById("christmasThemeButton");
-const goldThemeButton=document.getElementById("goldThemeButton");
-const oldThemeButton=document.getElementById("oldThemeButton");
+const themePicker=document.getElementById("themePicker");
+const themePickerCurrent=document.getElementById("themePickerCurrent");
+const themeChoiceButtons=themePicker?.querySelectorAll("[data-theme-choice]")||[];
+const themeLabels={christmas:"🎄 Christmas",gold:"♛ Premium Gold",classic:"🔵 Classic"};
 function applyChosenTheme(theme){
   document.body.classList.toggle("christmas-theme",theme==="christmas");
   document.body.classList.toggle("premium-mode",theme==="gold");
@@ -81,21 +82,20 @@ function applyChosenTheme(theme){
     if(theme==="gold") localStorage.setItem("bca-sync-experience","premium");
     else localStorage.removeItem("bca-sync-experience");
   }catch(error){}
-  if(christmasThemeButton){
-    christmasThemeButton.setAttribute("aria-pressed",String(theme==="christmas"));
-    christmasThemeButton.textContent=theme==="christmas"?"🎄 Christmas ✓":"🎄 Christmas";
-  }
-  if(goldThemeButton){
-    goldThemeButton.setAttribute("aria-pressed",String(theme==="gold"));
-    goldThemeButton.textContent=theme==="gold"?"♛ Premium Gold ✓":"♛ Premium Gold";
-  }
+  if(themePickerCurrent) themePickerCurrent.innerHTML=themeLabels[theme]+' <span aria-hidden="true">⌄</span>';
+  themeChoiceButtons.forEach(button=>{
+    const selected=button.dataset.themeChoice===theme;
+    button.setAttribute("aria-pressed",String(selected));
+    button.classList.toggle("selected",selected);
+  });
   updateSidebarThemeLabel();
 }
 const savedTheme=localStorage.getItem("bca-sync-theme-choice")||(localStorage.getItem("bca-sync-christmas-theme")==="1"?"christmas":((sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium")?"gold":"classic"));
 applyChosenTheme(savedTheme);
-christmasThemeButton?.addEventListener("click",()=>applyChosenTheme("christmas"));
-goldThemeButton?.addEventListener("click",()=>applyChosenTheme("gold"));
-oldThemeButton?.addEventListener("click",()=>applyChosenTheme("classic"));
+themeChoiceButtons.forEach(button=>button.addEventListener("click",()=>{
+  applyChosenTheme(button.dataset.themeChoice);
+  if(themePicker) themePicker.open=false;
+}));
 const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
