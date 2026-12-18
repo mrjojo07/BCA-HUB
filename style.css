@@ -3223,3 +3223,114 @@ body:not(.premium-mode) .computer-lab-semester-card:hover{
   box-shadow:0 12px 32px #c39a4525!important;
   transform:translateY(-2px);
 }
+
+
+/* Christmas theme palette — extend the same deep-red look to Dashboard, Admin and sidebar. */
+body.premium-mode.dashboard-page{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(150,20,18,.24),transparent 34rem),
+    radial-gradient(ellipse at 92% 24%,rgba(105,8,8,.18),transparent 31rem),
+    #190302!important;
+  color:#fff5ed!important;
+}
+body.premium-mode.dashboard-page .site-header{
+  background:linear-gradient(100deg,#260300 0%,#4b0805 48%,#240200 100%)!important;
+  border-bottom:1px solid #d9a83e!important;
+}
+body.premium-mode.dashboard-page .brand b{color:#ffd65b!important}
+body.premium-mode.dashboard-page .dashboard-welcome{
+  background:linear-gradient(115deg,#570b08 0%,#3b0604 58%,#260302 100%)!important;
+  border-color:#b77c36!important;
+}
+body.premium-mode.dashboard-page .dashboard-stat,
+body.premium-mode.dashboard-page .dashboard-panel{
+  background:linear-gradient(145deg,#410805,#260302)!important;
+  border-color:#9f4b32!important;
+  color:#fff5ed!important;
+}
+body.premium-mode.dashboard-page .dashboard-stat strong,
+body.premium-mode.dashboard-page .dashboard-panel h2{color:#fff7ef!important}
+body.premium-mode.dashboard-page .dashboard-stat>span,
+body.premium-mode.dashboard-page .dashboard-stat small,
+body.premium-mode.dashboard-page .dashboard-empty,
+body.premium-mode.dashboard-page .dashboard-footnote{color:#e4c8bd!important}
+body.premium-mode.dashboard-page .dashboard-page a,
+body.premium-mode.dashboard-page .dashboard-panel-heading>a,
+body.premium-mode.dashboard-page .dashboard-open-link{color:#ffdc83!important}
+body.premium-mode.dashboard-page .dashboard-progress-ring{border-color:#c58a45!important}
+body.premium-mode.dashboard-page .dashboard-nav .dashboard-website-link{
+  background:linear-gradient(110deg,#8f100d,#c52a20)!important;
+  border-color:#e4a34d!important;color:#fff!important;box-shadow:0 0 16px #a91e1744!important;
+  animation:none!important;
+}
+body.premium-mode.dashboard-page .dashboard-nav #dashboardLogout{
+  background:#390704!important;border-color:#a64b34!important;color:#fff0e4!important;
+}
+body.premium-mode.admin-page{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(150,20,18,.2),transparent 34rem),
+    #190302!important;color:#fff5ed!important;
+}
+body.premium-mode.admin-page .site-header{
+  background:linear-gradient(100deg,#260300 0%,#4b0805 48%,#240200 100%)!important;
+  border-bottom:1px solid #d9a83e!important;
+  box-shadow:0 8px 30px #17000099!important;
+}
+body.premium-mode.admin-page .admin-main{color:#fff5ed!important}
+body.premium-mode.admin-page .admin-card,
+body.premium-mode.admin-page .admin-guide,
+body.premium-mode.admin-page .admin-login,
+body.premium-mode.admin-page .admin-form,
+body.premium-mode.admin-page .admin-nav,
+body.premium-mode.admin-page .admin-bulk-guide,
+body.premium-mode.admin-page .admin-request-card{
+  background:linear-gradient(145deg,#410805,#260302)!important;
+  border-color:#9f4b32!important;color:#fff5ed!important;
+}
+body.premium-mode.admin-page .admin-nav a{
+  background:#350603!important;border-color:#9f4b32!important;color:#ffe7d8!important;
+}
+body.premium-mode.admin-page .admin-nav a:hover,
+body.premium-mode.admin-page .admin-nav a:focus-visible{
+  background:#68100b!important;border-color:#e2aa55!important;color:#fff!important;
+}
+body.premium-mode.admin-page .admin-card-icon{
+  background:#64100b!important;color:#ffdc83!important;
+}
+body.premium-mode.admin-page .admin-card strong,
+body.premium-mode.admin-page .admin-guide h2,
+body.premium-mode.admin-page .admin-bulk-step strong{color:#fff5ed!important}
+body.premium-mode.admin-page .admin-title span,
+body.premium-mode.admin-page .admin-home-link{color:#ffdc83!important}
+body.premium-mode.admin-page .admin-action{
+  background:linear-gradient(110deg,#9d1711,#d43a2d)!important;
+  border:1px solid #e4a34d!important;color:#fff!important;
+}
+body.premium-mode.admin-page .admin-back,
+body.premium-mode.admin-page .admin-back-button{
+  color:#ffe4d5!important;border-color:#9f4b32!important;
+}
+body.premium-mode.admin-page input,
+body.premium-mode.admin-page select,
+body.premium-mode.admin-page textarea{
+  background:#1e0302!important;border-color:#874033!important;color:#fff5ed!important;
+}
+body.premium-mode .nav-links{
+  background:linear-gradient(180deg,#3b0604 0%,#210302 100%)!important;
+  border-color:#a64230!important;box-shadow:0 18px 42px #13000088!important;
+}
+body.premium-mode .nav-links .sidebar-brand{
+  border-bottom:1px solid #9f4b32!important;
+}
+body.premium-mode .nav-links .sidebar-link{
+  color:#ffe9dc!important;border-color:transparent!important;
+}
+body.premium-mode .nav-links .sidebar-link:hover,
+body.premium-mode .nav-links .sidebar-link.active{
+  background:linear-gradient(100deg,#78120d,#4b0805)!important;
+  border-color:#c17a43!important;color:#fff!important;
+}
+body.premium-mode .nav-links .sidebar-premium{color:#ffdc83!important}
+body.premium-mode .nav-links .sidebar-link.sidebar-premium:hover{
+  background:linear-gradient(100deg,#78120d,#4b0805)!important;
+}
