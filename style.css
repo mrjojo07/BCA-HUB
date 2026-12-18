@@ -3165,3 +3165,17 @@ body.premium-mode .site-footer .footer-links a{
   z-index:1!important;
   isolation:isolate;
 }
+
+
+/* Final stacking fix: the Upload Notes/Admin strip must always stay below the sticky header, including Premium mode. */
+body.premium-mode .site-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:500!important;
+  isolation:isolate!important;
+}
+body.premium-mode .upload-notes-bar{
+  position:relative!important;
+  z-index:1!important;
+  isolation:isolate!important;
+}
