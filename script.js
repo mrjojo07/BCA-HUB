@@ -69,16 +69,6 @@ function applyBcaPremiumTheme(user){
     console.warn("Could not restore auth session; subject navigation was restored independently.",error);
   }
 })();
-// The site currently uses the original Classic theme only.
-try {
-  localStorage.removeItem("bca-sync-theme-choice");
-  localStorage.removeItem("bca-sync-christmas-theme");
-  localStorage.removeItem("bca-sync-experience");
-  sessionStorage.removeItem("bca-sync-experience");
-  sessionStorage.removeItem("bca-sync-premium-transition");
-} catch(error) {}
-document.body.classList.remove("christmas-theme","premium-mode","premium-transitioning");
-updateSidebarThemeLabel();
 const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
