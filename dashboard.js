@@ -120,6 +120,7 @@ async function loadDashboard() {
   }
   // Apply the saved theme immediately from the restored session metadata.
   // Do not wait for the extra network getUser() request, which caused an Old Theme flash on refresh.
+  if (localStorage.getItem("bca-sync-christmas-theme") === "1") document.body.classList.add("christmas-theme");
   const sessionUser = sessionData.session.user;
   const trustedMeta = sessionUser.app_metadata || {};
   const hasPremiumAccess = trustedMeta.role === "admin" || trustedMeta.admin === true || trustedMeta.premium === true || trustedMeta.premium_access === true;
