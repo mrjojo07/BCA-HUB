@@ -69,6 +69,19 @@ function applyBcaPremiumTheme(user){
     console.warn("Could not restore auth session; subject navigation was restored independently.",error);
   }
 })();
+const christmasThemeButton=document.getElementById("christmasThemeButton");
+function syncChristmasThemeButton(){
+  if(!christmasThemeButton) return;
+  const active=document.body.classList.contains("christmas-theme");
+  christmasThemeButton.setAttribute("aria-pressed",String(active));
+  christmasThemeButton.textContent=active?"🎄 Christmas ✓":"🎄 Christmas";
+}
+christmasThemeButton?.addEventListener("click",()=>{
+  const active=document.body.classList.toggle("christmas-theme");
+  try{localStorage.setItem("bca-sync-christmas-theme",active?"1":"0");}catch(error){}
+  syncChristmasThemeButton();
+});
+syncChristmasThemeButton();
 const oldThemeButton=document.getElementById("oldThemeButton");
 oldThemeButton?.addEventListener("click",()=>{
   sessionStorage.removeItem("bca-sync-experience");
