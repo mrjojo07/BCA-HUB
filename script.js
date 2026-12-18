@@ -175,6 +175,16 @@ function showSemester(number) {
   } else {
     subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+number+'</div><h3>Choose your subject</h3></div><button class="browser-close" type="button">Close ×</button></div><div class="subject-list">'+subjects.map((name,index)=>'<button type="button" class="subject-item" data-subject-index="'+index+'"><span class="subject-number">'+String(index+1).padStart(2,"0")+'</span><strong>'+name+'</strong><span class="subject-arrow">↗</span></button>').join("")+'</div>';
   }
+  // Bind subject taps directly after rendering. This keeps navigation reliable
+  // on mobile browsers and avoids relying only on delegated click handling.
+  subjectBrowser.querySelectorAll(".subject-item[data-subject-index]").forEach(item => {
+    item.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const selected = (semesterSubjects[currentSemester] || [])[Number(item.dataset.subjectIndex)];
+      if (selected) showCategories(selected);
+    });
+  });
   subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showCategories(name) {
