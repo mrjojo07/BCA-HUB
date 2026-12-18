@@ -327,3 +327,13 @@ body.premium-mode .lab-preview{display:none!important}
 }
 
 .lab-workspace[hidden],.lab-privacy-note[hidden],.lab-status[hidden]{display:none!important}
+
+
+/* Fix inherited tight heading tracking inside the standard-theme preview */
+.c-lab-page .lab-preview-head h2,
+.c-lab-page .lab-preview-copy h3,
+.c-lab-page .lab-preview p{
+  letter-spacing:normal!important;
+  word-spacing:normal;
+  font-kerning:normal;
+}
