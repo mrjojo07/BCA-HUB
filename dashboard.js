@@ -125,6 +125,33 @@ async function loadDashboard() {
   const hasPremiumAccess = trustedMeta.role === "admin" || trustedMeta.admin === true || trustedMeta.premium === true || trustedMeta.premium_access === true;
   const premiumSelected = sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
   document.body.classList.toggle("premium-mode", hasPremiumAccess && premiumSelected);
+  const themePanel = $("premiumThemePanel");
+  if (themePanel && hasPremiumAccess) {
+    themePanel.hidden = false;
+    const allowedThemes = ["gold", "ocean", "emerald", "purple"];
+    const savedTheme = localStorage.getItem("bca-premium-color-theme");
+    const selectedTheme = allowedThemes.includes(savedTheme) ? savedTheme : "gold";
+    document.body.dataset.premiumPalette = selectedTheme;
+    document.querySelectorAll("[data-premium-theme]").forEach((button) => {
+      const active = button.dataset.premiumTheme === selectedTheme;
+      button.classList.toggle("is-selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    themePanel.querySelectorAll("[data-premium-theme]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const theme = button.dataset.premiumTheme;
+        if (!allowedThemes.includes(theme)) return;
+        localStorage.setItem("bca-premium-color-theme", theme);
+        document.body.dataset.premiumPalette = theme;
+        themePanel.querySelectorAll("[data-premium-theme]").forEach((option) => {
+          const active = option === button;
+          option.classList.toggle("is-selected", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
+        $("premiumThemeStatus").textContent = button.querySelector("strong").textContent + " applied. Your choice is saved on this device.";
+      });
+    });
+  }
 
   const { data: userData, error: userError } = await supabase.auth.getUser();
   const user = userData?.user;
