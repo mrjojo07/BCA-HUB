@@ -122,6 +122,7 @@ async function checkAccess(){
 await checkAccess();
 const wheel=document.getElementById("wheel"),button=document.getElementById("spinButton"),status=document.getElementById("spinStatus");
 const labels=["Lucky Star Badge","Better Luck Next Time!","Mystery Gift","Better Luck Next Time!","Lucky Legend Title","Better Luck Next Time!","Golden Profile Effect","Better Luck Next Time!"];
+document.getElementById("myRewardsButton")?.addEventListener("click",()=>{status.textContent="Your reward collection will be available when the reward system launches.";});
 let rotation=0,busy=false;
 button.addEventListener("click",()=>{
  if(busy)return;
