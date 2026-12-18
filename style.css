@@ -3436,3 +3436,11 @@ body.christmas-theme:not(.premium-mode) .site-footer{border-top:1px solid #9f4b3
 @media(max-width:420px){
   .header-actions .header-premium-link{padding:8px 7px!important;font-size:9px!important}
 }
+
+
+/* Classic Blue return control shown only while Premium Gold is active. */
+.header-old-theme-link{display:none;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border:1px solid #2d83d5;border-radius:24px;background:linear-gradient(110deg,#0b5ca8,#087fe8);color:#fff!important;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 0 16px rgba(16,125,225,.25)}
+body.premium-mode .header-actions .header-old-theme-link{display:inline-flex!important;background:linear-gradient(110deg,#0b5ca8,#087fe8)!important;color:#fff!important;border-color:#55aaff!important}
+.header-old-theme-link:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@media(max-width:760px){.header-old-theme-link{padding:8px 9px;font-size:10px;gap:4px}}
+@media(max-width:420px){.header-old-theme-link{padding:8px 7px;font-size:9px}}
