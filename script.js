@@ -14,7 +14,7 @@ function updateSidebarThemeLabel(){
 function applyBcaPremiumTheme(user){
   const meta=user?.app_metadata||{};
   const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
-  const storedPremium=localStorage.getItem("bca-sync-theme-choice")==="gold"||sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
+  const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const enabled=storedPremium&&(!user||hasAccess);
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
