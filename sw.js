@@ -1,4 +1,4 @@
-const CACHE_NAME = "bca-sync-mobile-v54";
+const CACHE_NAME = "bca-sync-mobile-v55";
 const APP_ROOT = new URL("./", self.location.href);
 const SHELL_FILES = ["./","index.html","style.css","welcome-auth.css","script.js","welcome-auth.js","question-dna.html","offline.html","assets/bca-sync-logo.svg"];
 self.addEventListener("install", event => {
