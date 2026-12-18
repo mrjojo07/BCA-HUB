@@ -17,7 +17,11 @@ function applyBcaPremiumTheme(user){
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   // Keep the already-selected visual theme during the brief auth-session restore
   // on refresh; a signed-in non-admin is still switched back to the standard theme.
-  const enabled=storedPremium&&(!user||hasAccess);\n  const paletteMeta=user?.app_metadata||{};\n  const canUsePremiumPalette=paletteMeta.role==="admin"||paletteMeta.admin===true||paletteMeta.premium===true||paletteMeta.premium_access===true;\n  const savedPalette=localStorage.getItem("bca-premium-color-theme")||"gold";\n  document.body.dataset.premiumPalette=canUsePremiumPalette&&["gold","ocean","emerald","purple"].includes(savedPalette)?savedPalette:"gold";
+  const enabled=storedPremium&&(!user||hasAccess);
+  const paletteMeta=user?.app_metadata||{};
+  const canUsePremiumPalette=paletteMeta.role==="admin"||paletteMeta.admin===true||paletteMeta.premium===true||paletteMeta.premium_access===true;
+  const savedPalette=localStorage.getItem("bca-premium-color-theme")||"gold";
+  document.body.dataset.premiumPalette=canUsePremiumPalette&&["gold","ocean","emerald","purple"].includes(savedPalette)?savedPalette:"gold";
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
     sessionStorage.removeItem("bca-sync-premium-transition");
