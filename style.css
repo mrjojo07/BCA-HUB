@@ -3198,3 +3198,28 @@ body:not(.premium-mode) .coding-academy-card{border-color:rgba(69,139,220,.28);b
 body:not(.premium-mode) .coding-academy-icon{border-color:rgba(94,164,237,.35);background:rgba(69,139,220,.12);color:#8fc4ff}
 body:not(.premium-mode) .coding-academy-copy h2 span{color:#8fc4ff}
 @media(max-width:700px){.coding-academy-section{width:calc(100% - 28px);margin-bottom:26px}.coding-academy-card{align-items:flex-start;flex-wrap:wrap;gap:15px;padding:20px;border-radius:20px}.coding-academy-icon{flex-basis:56px;width:56px;height:56px;border-radius:16px;font-size:21px}.coding-academy-copy{flex-basis:calc(100% - 72px)}.coding-academy-copy p{font-size:13px}.coding-academy-link{width:100%;justify-content:center}}
+
+
+/* Old-theme Computer Lab card: use the same premium gold card treatment */
+body:not(.premium-mode) .computer-lab-semester-card{
+  border:1px solid #b9944577!important;
+  background:linear-gradient(145deg,#211c12,#100e0a)!important;
+  box-shadow:0 10px 28px #0007!important;
+  color:#f5f0e4!important;
+}
+body:not(.premium-mode) .computer-lab-semester-card>span,
+body:not(.premium-mode) .computer-lab-semester-card>i{
+  color:#e8c66f!important;
+}
+body:not(.premium-mode) .computer-lab-semester-card b{
+  color:#f4df9a!important;
+}
+body:not(.premium-mode) .computer-lab-semester-card small{
+  color:#d6c9a9!important;
+}
+body:not(.premium-mode) .computer-lab-semester-card:hover{
+  border-color:#f0d58b!important;
+  background:linear-gradient(145deg,#2a2213,#151108)!important;
+  box-shadow:0 12px 32px #c39a4525!important;
+  transform:translateY(-2px);
+}
