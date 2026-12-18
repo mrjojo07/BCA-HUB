@@ -3388,3 +3388,18 @@ body.christmas-theme:not(.premium-mode) .site-footer{border-top:1px solid #9f4b3
 /* Single available appearance: Classic. */
 .theme-picker-classic{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #294568;border-radius:10px;background:linear-gradient(120deg,#102944,#0b1b30);color:#d7e9ff;font-size:12px;font-weight:800;white-space:nowrap}
 @media(max-width:650px){.theme-picker-classic{padding:8px 9px;font-size:10px}}
+
+/* Classic theme: compact blue Premium shortcut at the right side of the header. */
+.header-actions .header-premium-link{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #438bd5!important;border-radius:50%!important;
+  background:radial-gradient(circle at 30% 25%,#398fe8,#12509a 72%,#0b3265)!important;
+  color:#fff!important;box-shadow:0 4px 14px #1264b944!important;
+  text-decoration:none!important;font-size:19px!important;line-height:1!important;
+}
+.header-actions .header-premium-link .premium-spark{font-size:19px!important;color:#fff!important;line-height:1!important}
+.header-actions .header-premium-link:hover{transform:translateY(-1px);filter:brightness(1.12)}
+@media(max-width:650px){
+  .header-actions .header-premium-link{width:36px!important;height:36px!important;min-width:36px!important}
+}
