@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Practice C programming with the BCA SYNC online coding lab. Write, compile and run C programs.">
+  <title>C Programming Lab | BCA SYNC</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=168">
+  <link rel="stylesheet" href="c-lab.css?v=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+</head>
+<body class="c-lab-page">
+  <script>try{if(sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium")document.body.classList.add("premium-mode")}catch(e){}</script>
+  <header class="lab-topbar">
+    <a class="lab-brand" href="index.html" aria-label="BCA SYNC home"><img src="assets/bca-sync-logo.svg?v=3" alt=""><span>BCA <b>SYNC</b></span></a>
+    <span class="lab-topbar-meta">SEMESTER 02 / PROGRAMMING LAB</span>
+    <a class="lab-back" href="index.html">← Back to BCA SYNC</a>
+  </header>
+  <main class="lab-page-wrap">
+    <section class="lab-intro">
+      <div><div class="lab-kicker">BCA SYNC · PRACTICAL LEARNING</div><h1>C Programming Lab</h1><p>Write your C program, provide input, compile it and inspect the real output — all in one workspace.</p></div>
+      <div class="lab-status"><span class="lab-status-dot" id="compilerDot"></span><span id="compilerStatus">Connecting to C compiler…</span></div>
+    </section>
+    <section class="lab-workspace" aria-label="C programming editor">
+      <div class="lab-windowbar">
+        <div class="lab-window-left"><span class="lab-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="lab-file-tab"><span>C</span> main.c</div></div>
+        <div class="lab-window-actions">
+          <select class="lab-select" id="exampleSelect" aria-label="Load a sample C program"><option value="">Choose example…</option><option value="hello">Hello World</option><option value="sum">Add two numbers</option><option value="loop">For loop</option><option value="factorial">Factorial</option></select>
+          <button class="lab-btn" id="copyCodeButton" type="button">Copy code</button>
+          <button class="lab-btn" id="resetCodeButton" type="button">Reset</button>
+          <button class="lab-btn" id="fullscreenButton" type="button">⛶ Full screen</button>
+          <button class="lab-btn lab-btn-run" id="runCodeButton" type="button">▶ Run</button>
+        </div>
+      </div>
+      <div class="lab-workarea">
+        <section class="lab-editor-panel">
+          <div class="lab-panel-heading"><span>EDITOR</span><small>C · GCC</small></div>
+          <div class="lab-editor-shell"><textarea id="codeEditor" spellcheck="false">#include <stdio.h>
+
+int main(void) {
+    int number;
+
+    printf("Enter a number: ");
+    if (scanf("%d", &number) != 1) {
+        printf("Please enter a valid number.\n");
+        return 1;
+    }
+
+    printf("You entered: %d\n", number);
+    return 0;
+}</textarea></div>
+        </section>
+        <aside class="lab-side-panel">
+          <section class="lab-io-block">
+            <div class="lab-panel-heading"><span>STANDARD INPUT</span><small>stdin</small></div>
+            <textarea class="lab-stdin" id="programInput" spellcheck="false" aria-label="Program input">7</textarea>
+            <div class="lab-run-hint">Enter values here for programs that use <kbd>scanf()</kbd>.</div>
+          </section>
+          <section class="lab-io-block">
+            <div class="lab-panel-heading"><span>OUTPUT / TERMINAL</span><small id="outputStatus">Ready</small></div>
+            <pre class="lab-output" id="programOutput" aria-live="polite">Your program output will appear here.\n\nPress Run to compile and execute your C program.</pre>
+            <div class="lab-console-footer"><span id="executionTime">No run yet</span><span>Console</span></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <p class="lab-privacy-note"><span aria-hidden="true">ⓘ</span><span><strong>Code privacy:</strong> When you press Run, your source code and input are sent to the external Wandbox compiler service to compile and execute. Do not include passwords or personal information in your code or input.</span></p>
+    <div class="lab-footer">BCA SYNC · Learn. Practice. Succeed.</div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const starterCode = $('codeEditor').value;
+    const examples = {
+      hello: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, BCA SYNC!\\n");\n    return 0;\n}',
+      sum: '#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    printf("Enter two numbers: ");\n    scanf("%d %d", &a, &b);\n    printf("Sum = %d\\n", a + b);\n    return 0;\n}',
+      loop: '#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 10; i++) {\n        printf("%d\\n", i);\n    }\n    return 0;\n}',
+      factorial: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    unsigned long long fact = 1;\n    printf("Enter a number: ");\n    scanf("%d", &n);\n    for (int i = 1; i <= n; i++) fact *= i;\n    printf("Factorial = %llu\\n", fact);\n    return 0;\n}'
+    };
+    const editor = window.CodeMirror ? CodeMirror.fromTextArea($('codeEditor'), {
+      mode: 'text/x-csrc', theme: 'material-darker', lineNumbers: true,
+      indentUnit: 4, tabSize: 4, indentWithTabs: false, lineWrapping: false,
+      autofocus: false, extraKeys: {'Tab': cm => cm.replaceSelection('    '), 'Ctrl-Enter': () => runCode(), 'Cmd-Enter': () => runCode()}
+    }) : null;
+    if (!editor) {
+      $('compilerStatus').textContent = 'Editor library could not load';
+      $('programOutput').textContent = 'The code editor could not load. Please refresh the page or check your connection.';
+      return;
+    }
+    let selectedCompiler = null;
+    let busy = false;
+    const setStatus = (message, state='idle') => {
+      $('compilerStatus').textContent = message;
+      $('compilerDot').style.background = state === 'ready' ? '#54c982' : state === 'error' ? '#e36b6b' : '#e0ad45';
+      $('outputStatus').textContent = state === 'ready' ? 'Ready' : state === 'error' ? 'Error' : state === 'running' ? 'Running…' : 'Ready';
+    };
+    const compilerPromise = fetch('https://wandbox.org/api/list.json')
+      .then(response => { if (!response.ok) throw new Error('Compiler service is unavailable.'); return response.json(); })
+      .then(list => {
+        const compiler = list.find(item => String(item.language || '').toLowerCase() === 'c' && /^gcc/i.test(item.name || ''));
+        if (!compiler) throw new Error('A C compiler is not currently listed.');
+        selectedCompiler = compiler.name;
+        setStatus('C compiler ready', 'ready');
+        return compiler;
+      })
+      .catch(error => { setStatus('Compiler unavailable', 'error'); $('programOutput').textContent = error.message + '\nPlease try again later.'; throw error; });
+    compilerPromise.catch(() => {});
+    async function runCode() {
+      if (busy) return;
+      const source = editor.getValue();
+      const stdin = $('programInput').value;
+      if (!source.trim()) { $('programOutput').textContent = 'Write a C program before running it.'; return; }
+      if (source.length > 20000 || stdin.length > 5000) { $('programOutput').textContent = 'Please keep code under 20,000 characters and input under 5,000 characters.'; return; }
+      busy = true;
+      const runButton = $('runCodeButton');
+      runButton.disabled = true;
+      runButton.textContent = 'Running…';
+      $('programOutput').className = 'lab-output';
+      $('programOutput').textContent = 'Connecting to compiler…';
+      $('executionTime').textContent = 'Compiling';
+      setStatus('Compiling your program…', 'running');
+      const started = performance.now();
+      try {
+        const compiler = selectedCompiler ? {name:selectedCompiler} : await compilerPromise;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 25000);
+        let response;
+        try {
+          response = await fetch('https://wandbox.org/api/compile.json', {
+            method:'POST', mode:'cors', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({compiler:compiler.name, code:source, stdin, save:false}),
+            signal:controller.signal
+          });
+        } finally { clearTimeout(timeout); }
+        if (!response.ok) throw new Error('Compiler service returned HTTP ' + response.status + '.');
+        const result = await response.json();
+        const compilerOutput = result.compiler_output || '';
+        const programOutput = result.program_output || '';
+        const programError = result.program_error || '';
+        const sections = [];
+        if (compilerOutput.trim()) sections.push('COMPILER\n' + compilerOutput.trim());
+        if (programOutput.trim()) sections.push('OUTPUT\n' + programOutput.trimEnd());
+        if (programError.trim()) sections.push('RUNTIME ERROR\n' + programError.trim());
+        if (!sections.length) sections.push(result.status === '0' || result.status === 0 ? 'Program finished successfully with no output.' : 'No output was returned by the compiler.');
+        const failed = Boolean(compilerOutput.trim() || programError.trim() || (result.status && String(result.status) !== '0'));
+        $('programOutput').textContent = sections.join('\n\n').slice(0,10000);
+        $('programOutput').classList.add(failed ? 'is-error' : 'is-success');
+        $('executionTime').textContent = (performance.now() - started).toFixed(0) + ' ms';
+        $('outputStatus').textContent = failed ? 'Finished with errors' : 'Finished';
+        setStatus(failed ? 'Check the compiler output' : 'Program executed', failed ? 'error' : 'ready');
+      } catch (error) {
+        const message = error.name === 'AbortError' ? 'Execution timed out. Please try a shorter program.' : (error.message || 'Could not connect to the compiler.');
+        $('programOutput').textContent = message + '\n\nYour code is still in the editor. You can try again.';
+        $('programOutput').classList.add('is-error');
+        $('executionTime').textContent = 'Run failed';
+        setStatus('Execution failed', 'error');
+      } finally {
+        busy = false;
+        runButton.disabled = false;
+        runButton.textContent = '▶ Run';
+      }
+    }
+    $('runCodeButton').addEventListener('click', runCode);
+    $('resetCodeButton').addEventListener('click', () => { editor.setValue(starterCode); $('programInput').value = '7'; $('programOutput').textContent = 'Code reset. Press Run to execute your program.'; $('programOutput').className = 'lab-output'; $('executionTime').textContent = 'No run yet'; });
+    $('copyCodeButton').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(editor.getValue()); $('copyCodeButton').textContent = 'Copied ✓'; }
+      catch { $('copyCodeButton').textContent = 'Select code to copy'; }
+      setTimeout(() => $('copyCodeButton').textContent = 'Copy code', 1600);
+    });
+    $('exampleSelect').addEventListener('change', event => {
+      const example = examples[event.target.value];
+      if (example) { editor.setValue(example); editor.focus(); $('programOutput').textContent = 'Example loaded. Add input if needed, then press Run.'; $('programOutput').className = 'lab-output'; }
+      event.target.value = '';
+    });
+    $('fullscreenButton').addEventListener('click', async () => {
+      const workspace = document.querySelector('.lab-workspace');
+      try {
+        if (!document.fullscreenElement) await workspace.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch { $('fullscreenButton').textContent = 'Fullscreen unavailable'; }
+    });
+    document.addEventListener('fullscreenchange', () => $('fullscreenButton').textContent = document.fullscreenElement ? '⛶ Exit full screen' : '⛶ Full screen');
+    editor.on('change', () => { if ($('outputStatus').textContent !== 'Running…') $('outputStatus').textContent = 'Modified'; });
+    window.addEventListener('resize', () => editor.refresh());
+  })();
+  </script>
+</body>
+</html>
