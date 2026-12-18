@@ -73,7 +73,7 @@
     const adminPanelTopButton=document.getElementById("adminPanelTopButton");
     const setAdminMenuVisible=(user)=>{
       const meta=user?.app_metadata||{};
-      const isAdmin=meta.role==="admin"||meta.admin===true;
+      const isAdmin=user?.email?.trim().toLowerCase()==="adnancc007@gmail.com"&&(meta.role==="admin"||meta.admin===true);
       if(adminPanelMenu) adminPanelMenu.hidden=!isAdmin;
       if(adminPanelTopButton) adminPanelTopButton.hidden=!isAdmin;
     };
