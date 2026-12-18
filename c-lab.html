@@ -594,11 +594,15 @@ int main(void) {
 
     const topicList = $('semester2TopicList');
     semester2Modules.forEach((module, moduleIndex) => {
-      const group = document.createElement('section');
-      group.className = 'lab-module-group';
-      const heading = document.createElement('h3');
+      const group = document.createElement('details');
+      group.className = 'lab-module-group lab-module-accordion';
+      const heading = document.createElement('summary');
       heading.className = 'lab-module-title';
       heading.textContent = module.name;
+      const moduleArrow = document.createElement('span');
+      moduleArrow.className = 'lab-module-arrow';
+      moduleArrow.textContent = '⌄';
+      heading.append(moduleArrow);
       group.append(heading);
       module.topics.forEach((topic, topicIndex) => {
         const item = document.createElement('details');
