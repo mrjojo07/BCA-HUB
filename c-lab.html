@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css?v=168">
-  <link rel="stylesheet" href="c-lab.css?v=4">
+  <link rel="stylesheet" href="c-lab.css?v=5">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
@@ -727,10 +727,26 @@ int main(void) {
         dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeSlide));
         $('previewCount').textContent = String(activeSlide + 1).padStart(2, '0') + ' / 03';
       };
-      $('previewPrev').addEventListener('click', () => showSlide(activeSlide - 1));
-      $('previewNext').addEventListener('click', () => showSlide(activeSlide + 1));
-      dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+      let previewAutoTimer = null;
+      const stopPreviewAuto = () => {
+        if (previewAutoTimer !== null) {
+          clearInterval(previewAutoTimer);
+          previewAutoTimer = null;
+        }
+      };
+      const startPreviewAuto = () => {
+        stopPreviewAuto();
+        previewAutoTimer = setInterval(() => showSlide(activeSlide + 1), 4500);
+      };
+      $('previewPrev').addEventListener('click', () => { showSlide(activeSlide - 1); startPreviewAuto(); });
+      $('previewNext').addEventListener('click', () => { showSlide(activeSlide + 1); startPreviewAuto(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startPreviewAuto(); }));
+      labPreview.addEventListener('mouseenter', stopPreviewAuto);
+      labPreview.addEventListener('mouseleave', startPreviewAuto);
+      labPreview.addEventListener('focusin', stopPreviewAuto);
+      labPreview.addEventListener('focusout', startPreviewAuto);
       showSlide(0);
+      startPreviewAuto();
     }
 
     const libraryToggle = $('semester2LibraryToggle');
