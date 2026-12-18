@@ -36,15 +36,15 @@ function applyBcaPremiumTheme(user){
   const meta=user?.app_metadata||{};
   const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
-  const enabled=storedPremium&&(!user||hasAccess);
+  const enabled=Boolean(user)&&storedPremium&&hasAccess;
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
     sessionStorage.removeItem("bca-sync-premium-transition");
-    document.body.classList.remove("premium-mode","premium-transitioning");
+    document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
     window.bcaPremiumTransitionTimers=[];
     const beginTimer=window.setTimeout(()=>{
       if(!document.body.isConnected) return;
-      document.body.classList.add("premium-transitioning","premium-mode");
+      document.body.classList.add("premium-transitioning","premium-mode","christmas-theme");
       const finishTimer=window.setTimeout(()=>{
         document.body.classList.remove("premium-transitioning");
         window.bcaPremiumTransitionTimers=[];
@@ -55,6 +55,7 @@ function applyBcaPremiumTheme(user){
     window.bcaPremiumTransitionTimers.push(beginTimer);
   }else{
     document.body.classList.toggle("premium-mode",enabled);
+    document.body.classList.toggle("christmas-theme",enabled);
     document.body.classList.remove("premium-transitioning");
     updateSidebarThemeLabel();
   }
@@ -84,7 +85,13 @@ function applyBcaPremiumTheme(user){
   try{
     const {data:{session}}=await supabase.auth.getSession();
     applyBcaPremiumTheme(session?.user||null);
-    supabase.auth.onAuthStateChange((_event,nextSession)=>applyBcaPremiumTheme(nextSession?.user||null));
+    supabase.auth.onAuthStateChange((event,nextSession)=>{
+      if(event==="SIGNED_OUT"){
+        ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
+        document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
+      }
+      applyBcaPremiumTheme(nextSession?.user||null);
+    });
   }catch(error){
     applyBcaPremiumTheme(null);
     console.warn("Could not restore auth session; subject navigation was restored independently.",error);
@@ -1060,73 +1067,6 @@ siteSearchForm?.addEventListener("submit",async event=>{
   }
 });
 
-  const link=document.querySelector(".sidebar-premium");
-  if(!link) return;
-  const premium=document.body.classList.contains("premium-mode");
-  link.innerHTML=premium?"🔵 &nbsp; Classic Theme":"♛ &nbsp; Premium";
-  link.setAttribute("aria-label",premium?"Switch to Classic Theme":"Open BCA SYNC Premium");
-}
-
-// Premium theme requires an explicit Premium-button choice in this tab,
-// plus trusted access from Supabase app_metadata.
-function applyBcaPremiumTheme(user){
-  const meta=user?.app_metadata||{};
-  const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
-  const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
-  const enabled=storedPremium&&(!user||hasAccess);
-  const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
-  if(shouldAnimate){
-    sessionStorage.removeItem("bca-sync-premium-transition");
-    document.body.classList.remove("premium-mode","premium-transitioning");
-    window.bcaPremiumTransitionTimers=[];
-    const beginTimer=window.setTimeout(()=>{
-      if(!document.body.isConnected) return;
-      document.body.classList.add("premium-transitioning","premium-mode");
-      const finishTimer=window.setTimeout(()=>{
-        document.body.classList.remove("premium-transitioning");
-        window.bcaPremiumTransitionTimers=[];
-      },2300);
-      window.bcaPremiumTransitionTimers.push(finishTimer);
-      updateSidebarThemeLabel();
-    },450);
-    window.bcaPremiumTransitionTimers.push(beginTimer);
-  }else{
-    document.body.classList.toggle("premium-mode",enabled);
-    document.body.classList.remove("premium-transitioning");
-    updateSidebarThemeLabel();
-  }
-}
-(async()=>{
-  // Restore the selected subject immediately; do not wait for Supabase session lookup.
-  await Promise.resolve();
-  const returnParams=new URLSearchParams(window.location.search);
-  const savedReturnSlug=sessionStorage.getItem("bca-sync-return-subject")||"";
-  const savedReturnSemester=Number(sessionStorage.getItem("bca-sync-return-semester")||1);
-  const returnSlug=returnParams.get("returnSubject")||savedReturnSlug;
-  const returnSemester=Number(returnParams.get("returnSemester")||savedReturnSemester||1);
-  if(returnSlug){
-    const subjects=semesterSubjects[returnSemester]||[];
-    const normalizedSlug=String(returnSlug).toLowerCase().trim();
-    const match=subjects.find(name=>subjectSlug(name)===normalizedSlug);
-    if(match){
-      currentSemester=returnSemester;
-      showCategories(match);
-      subjectBrowser.hidden=false;
-      requestAnimationFrame(()=>subjectBrowser.scrollIntoView({behavior:"auto",block:"start"}));
-      sessionStorage.removeItem("bca-sync-return-subject");
-      sessionStorage.removeItem("bca-sync-return-semester");
-      history.replaceState(null,"",window.location.pathname+window.location.hash);
-    }
-  }
-  try{
-    const {data:{session}}=await supabase.auth.getSession();
-    applyBcaPremiumTheme(session?.user||null);
-    supabase.auth.onAuthStateChange((_event,nextSession)=>applyBcaPremiumTheme(nextSession?.user||null));
-  }catch(error){
-    applyBcaPremiumTheme(null);
-    console.warn("Could not restore auth session; subject navigation was restored independently.",error);
-  }
-})();
 const menuToggle = document.getElementById("brandMenuToggle");
 
 // If the browser restores this page from its back-forward cache, reload it cleanly.
