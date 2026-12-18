@@ -3078,3 +3078,15 @@ iframe{max-width:100%}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Mobile fix: prevent exam countdown and nested cards from creating page-wide horizontal scroll. */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:clip!important;background-color:#05080e!important;}
+  body{min-width:0!important;}
+  #examCountdown.countdown-section{width:calc(100% - 24px)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;overflow:hidden!important;}
+  #examCountdown .section-heading,#examCountdown .countdown-list,#examCountdown .countdown-card{min-width:0!important;max-width:100%;}
+  #examCountdown .countdown-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #examCountdown .countdown-card{overflow-wrap:anywhere;}
+}
+@media(max-width:360px){#examCountdown .countdown-list{grid-template-columns:minmax(0,1fr)!important;}}
