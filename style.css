@@ -4455,10 +4455,10 @@ body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
 }
 
 
-/* Final cap alignment: center the cap over the actual first-letter L. */
+/* Final cap alignment: lower the cap so it rests directly on the first-letter L. */
 body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
   left:-.22em!important;
-  top:-.64em!important;
+  top:-.25em!important;
   width:.92em!important;
   height:.72em!important;
 }
