@@ -4154,3 +4154,48 @@ body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
     width:76px!important;min-width:76px!important;
   }
 }
+
+
+/* Final requested placement: Upload Notes at far left, Admin at far right,
+   directly below the main header, in one full-width row. */
+body.premium-mode.christmas-theme .upload-notes-bar{
+  box-sizing:border-box!important;
+  display:flex!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:8px 0 0!important;
+  padding:7px 22px!important;
+  gap:12px!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  border-radius:0!important;
+}
+body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes{
+  margin:0 auto 0 0!important;
+  flex:0 0 165px!important;
+  width:165px!important;
+  min-width:165px!important;
+}
+body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+  margin:0 0 0 auto!important;
+  flex:0 0 82px!important;
+  width:82px!important;
+  min-width:82px!important;
+}
+@media(max-width:420px){
+  body.premium-mode.christmas-theme .upload-notes-bar{
+    width:100%!important;
+    max-width:100%!important;
+    padding:7px 14px!important;
+    justify-content:space-between!important;
+  }
+  body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes{
+    flex-basis:165px!important;width:165px!important;min-width:165px!important;
+  }
+  body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+    flex-basis:82px!important;width:82px!important;min-width:82px!important;
+  }
+}
