@@ -4350,3 +4350,46 @@ body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
   visibility:hidden!important;
   animation:none!important;
 }
+
+
+/* Explicit stationary snow overlay for the Premium Christmas homepage.
+   Kept as a real element so it cannot be hidden by other hero pseudo-element rules. */
+body.premium-mode.christmas-theme main>.hero{
+  position:relative!important;
+  isolation:isolate!important;
+}
+body.premium-mode.christmas-theme main>.hero>.premium-static-snow{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  opacity:.78!important;
+  background-image:
+    radial-gradient(circle at 13px 19px,#fff 0 1.35px,transparent 2.1px),
+    radial-gradient(circle at 72px 58px,#fff 0 1.25px,transparent 2px),
+    radial-gradient(circle at 128px 24px,#fff 0 1.45px,transparent 2.2px),
+    radial-gradient(circle at 43px 112px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 169px 94px,#fff 0 1.3px,transparent 2px),
+    radial-gradient(circle at 97px 153px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 207px 42px,#fff 0 1.35px,transparent 2.1px),
+    radial-gradient(circle at 226px 139px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 31px 181px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 189px 177px,#fff 0 1.25px,transparent 2px);
+  background-size:250px 205px!important;
+  background-repeat:repeat!important;
+  animation:none!important;
+  transform:none!important;
+}
+body.premium-mode.christmas-theme main>.hero>.hero-content,
+body.premium-mode.christmas-theme main>.hero>.christmas-santa-mascot,
+body.premium-mode.christmas-theme main>.hero>.hero-art{
+  position:relative!important;
+  z-index:2!important;
+}
+body.premium-mode.christmas-theme #premiumSnowfall,
+body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
+  display:none!important;
+  visibility:hidden!important;
+  animation:none!important;
+}
