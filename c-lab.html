@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="style.css?v=126">
-  <link rel="stylesheet" href="c-lab.css?v=6">
+  <link rel="stylesheet" href="c-lab.css?v=7">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
@@ -53,7 +53,6 @@ printf("%d", a + b);</pre></div><div class="lab-run-terminal"><small>OUTPUT / TE
           <button class="lab-btn" id="copyCodeButton" type="button">Copy code</button>
           <button class="lab-btn" id="resetCodeButton" type="button">Reset</button>
           <button class="lab-btn" id="fullscreenButton" type="button">⛶ Full screen</button>
-          <button class="lab-btn lab-btn-run" id="runCodeButton" type="button">▶ Run</button>
         </div>
       </div>
       <section class="lab-standard-intro" id="standardLabIntro" aria-label="Computer Lab introduction" hidden>
@@ -98,6 +97,9 @@ int main(void) {
     printf("You entered: %d\n", number);
     return 0;
 }</textarea></div>
+          <div class="lab-editor-actions">
+            <button class="lab-btn lab-btn-run" id="runCodeButton" type="button">▶ Run</button>
+          </div>
         </section>
         <aside class="lab-side-panel">
           <section class="lab-io-block">
