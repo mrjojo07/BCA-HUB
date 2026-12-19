@@ -4066,8 +4066,8 @@ body:not(.premium-mode) #premiumSnowfall{display:none!important;visibility:hidde
     min-height:44px!important;padding:10px 14px!important;font-size:12px!important;
   }
   body.premium-mode.christmas-theme main>.hero{
-    display:block!important;min-height:930px!important;
-    padding:78px 22px 150px!important;
+    display:block!important;min-height:0!important;
+    padding:64px 22px 68px!important;
   }
   body.premium-mode.christmas-theme main>.hero .hero-content{max-width:100%!important}
   body.premium-mode.christmas-theme main>.hero h1{
@@ -4080,7 +4080,7 @@ body:not(.premium-mode) #premiumSnowfall{display:none!important;visibility:hidde
   body.premium-mode.christmas-theme main>.hero .hero-actions{gap:12px!important;margin-top:30px!important}
   body.premium-mode.christmas-theme main>.hero .button-gold{padding:15px 17px!important}
   body.premium-mode.christmas-theme main>.hero .text-link{padding:13px 15px!important}
-  body.premium-mode.christmas-theme main>.hero .hero-note{margin-top:54px!important;font-size:12px!important}
+  body.premium-mode.christmas-theme main>.hero .hero-note{margin-top:28px!important;margin-bottom:0!important;font-size:12px!important}
   body.premium-mode.christmas-theme main>.hero .christmas-santa-mascot{
     width:clamp(150px,43vw,210px)!important;right:-12px!important;top:31%!important;
   }
