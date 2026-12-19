@@ -8,13 +8,13 @@
   <title>Computer Lab | BCA SYNC</title>
   <link rel="icon" type="image/svg+xml" href="assets/bca-sync-logo.svg?v=3">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=168">
+  <link rel="stylesheet" href="style.css?v=169">
   <link rel="stylesheet" href="c-lab.css?v=6">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
 <body class="c-lab-page">
-  <script>try{if(sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium")document.body.classList.add("premium-mode")}catch(e){}</script>
+  <script>try{const premiumThemeActive=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";document.body.classList.toggle("premium-mode",premiumThemeActive);document.body.classList.toggle("christmas-theme",premiumThemeActive||localStorage.getItem("bca-sync-theme-choice")==="christmas")}catch(e){}</script>
   <header class="lab-topbar">
     <a class="lab-brand" href="index.html" aria-label="BCA SYNC home"><img src="assets/bca-sync-logo.svg?v=3" alt=""><span>BCA <b>SYNC</b></span></a>
     <span class="lab-topbar-meta">BCA SYNC / COMPUTER LAB</span>
