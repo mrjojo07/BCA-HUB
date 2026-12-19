@@ -4099,6 +4099,9 @@ body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
   animation:none!important;
 }
 body.premium-mode.christmas-theme main>.hero::before{
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
   animation:none!important;
-  background-attachment:initial!important;
+  background:none!important;
 }
