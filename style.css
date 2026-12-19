@@ -4416,3 +4416,31 @@ body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
   visibility:hidden!important;
   animation:none!important;
 }
+
+
+/* Precisely anchor the Santa cap to the first letter L of "Learn". */
+body.premium-mode.christmas-theme main>.hero h1::before{
+  content:none!important;
+  display:none!important;
+}
+body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor{
+  position:relative!important;
+  display:inline-block!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:none!important;
+}
+body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:-.18em!important;
+  top:-.57em!important;
+  width:.78em!important;
+  height:.62em!important;
+  background:url("assets/santa-cap-exact.svg?v=2") center/contain no-repeat!important;
+  transform:rotate(-17deg)!important;
+  filter:drop-shadow(0 2px 3px #0008)!important;
+  pointer-events:none!important;
+  z-index:100!important;
+}
