@@ -4455,10 +4455,10 @@ body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
 }
 
 
-/* Align the Santa cap brim directly with the top of the first L. */
+/* Move the cap DOWN so its white brim meets the top of the first L. */
 body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
-  left:-.18em!important;
-  top:-.70em!important;
+  left:-.10em!important;
+  top:-.18em!important;
   width:.92em!important;
   height:.72em!important;
 }
