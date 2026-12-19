@@ -4444,3 +4444,12 @@ body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
   pointer-events:none!important;
   z-index:100!important;
 }
+
+
+/* Fine alignment: lower the cap so it sits immediately above the L. */
+body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
+  left:-.12em!important;
+  top:-.40em!important;
+  width:.78em!important;
+  height:.62em!important;
+}
