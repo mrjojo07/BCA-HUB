@@ -4309,3 +4309,44 @@ body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
   visibility:hidden!important;
   animation:none!important;
 }
+
+
+/* Visible reference snow: stationary white dots, never falling flakes. */
+body.premium-mode.christmas-theme main>.hero{
+  position:relative!important;
+  isolation:isolate!important;
+}
+body.premium-mode.christmas-theme main>.hero::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  opacity:.82!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  background-image:
+    radial-gradient(circle at 12px 18px,#fff 0 1.4px,transparent 2px),
+    radial-gradient(circle at 74px 62px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 133px 27px,#fff 0 1.5px,transparent 2.2px),
+    radial-gradient(circle at 42px 119px,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 165px 101px,#fff 0 1.3px,transparent 2px),
+    radial-gradient(circle at 98px 158px,#fff 0 1.1px,transparent 2px),
+    radial-gradient(circle at 207px 45px,#fff 0 1.4px,transparent 2px),
+    radial-gradient(circle at 231px 143px,#fff 0 1.2px,transparent 2px);
+  background-size:250px 190px!important;
+  background-repeat:repeat!important;
+  animation:none!important;
+  transform:none!important;
+}
+body.premium-mode.christmas-theme main>.hero .hero-content,
+body.premium-mode.christmas-theme main>.hero .hero-art{
+  position:relative!important;
+  z-index:3!important;
+}
+body.premium-mode.christmas-theme #premiumSnowfall,
+body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
+  display:none!important;
+  visibility:hidden!important;
+  animation:none!important;
+}
