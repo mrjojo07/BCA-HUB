@@ -202,9 +202,7 @@ function showSemester(number) {
 function showCategories(name) {
   subjectBrowser.hidden = false;
   currentSubject = name;
-  const quizCard = currentSemester === 2
-    ? '<button type="button" class="material-type" data-material="flashcards"><span>▣</span><h4>Flashcards</h4><p>Revise key concepts with tap-to-reveal study cards.</p><small>Start learning ↗</small></button>'
-    : '<button type="button" class="material-type" data-material="mcq"><span>✓</span><h4>MCQ Quiz</h4><p>Take a 10-question random quiz from 30 important questions.</p><small>Start quiz ↗</small></button>';
+  const quizCard = '<button type="button" class="material-type" data-material="mcq"><span>✓</span><h4>MCQ Quiz</h4><p>Take a 10-question random quiz from 30 important questions.</p><small>Start quiz ↗</small></button>';
   const codingLabCard = ''; // Computer Lab is a separate homepage section.
   const questionDnaCard = '';
   subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · SUBJECT</div><h3>'+name+'</h3></div><button class="browser-close" data-back="subjects" type="button">← Subjects</button></div><div class="material-grid"><button type="button" class="material-type" data-material="notes"><span>▤</span><h4>Notes</h4><p>Module-wise study notes (Modules 1–4).</p><small>Choose module ↗</small></button><button type="button" class="material-type" data-material="important-questions"><span>✦</span><h4>Important Questions</h4><p>Key questions for revision and exam preparation.</p><small>Open category ↗</small></button><button type="button" class="material-type" data-material="previous-year-questions"><span>▧</span><h4>Previous Year Questions</h4><p>Previous examination question papers.</p><small>Open category ↗</small></button>'+quizCard+codingLabCard+questionDnaCard+'</div>'+progressTrackerMarkup(name);
@@ -224,74 +222,6 @@ document.addEventListener("click", event => {
   showCategories(selected);
 }, true);
 
-const semesterTwoFlashcardSets = {
-  "Fundamentals of Programming (C Language)": [
-    ["What is an algorithm?","A finite, step-by-step method for solving a problem."],
-    ["What is a flowchart?","A diagram that represents an algorithm using standard symbols."],
-    ["What does a compiler do?","Translates source code into machine or object code."],
-    ["What is a variable in C?","A named memory location used to store a value."],
-    ["What is the purpose of main() in C?","It is the entry point where program execution begins."],
-    ["What is an array?","A collection of same-type elements stored in contiguous locations."],
-    ["What does a loop do?","Repeats a block of statements while a condition is satisfied."]
-  ],
-  "Statistical Foundation for Computer Applications": [
-    ["What is statistics?","The science of collecting, organizing, analysing and interpreting data."],
-    ["What is the arithmetic mean?","The sum of observations divided by the number of observations."],
-    ["What is the median?","The middle value when observations are arranged in order."],
-    ["What is the mode?","The value that occurs most frequently."],
-    ["What is range?","The difference between the maximum and minimum values."],
-    ["What is probability?","A numerical measure of the likelihood of an event."],
-    ["What is standard deviation?","A measure of how spread out values are around the mean."]
-  ],
-  "Numerical Methods and Optimization Techniques": [
-    ["What is a numerical method?","A technique for obtaining approximate solutions to mathematical problems."],
-    ["What is an error in numerical computation?","The difference between an approximate value and the true value."],
-    ["What is the bisection method?","A root-finding method that repeatedly halves a sign-changing interval."],
-    ["What is interpolation?","Estimating a value within the range of known data points."],
-    ["What is extrapolation?","Estimating a value outside the range of known data points."],
-    ["What is optimization?","Finding the best feasible solution under given constraints."],
-    ["What is an objective function?","The function to be maximized or minimized in an optimization problem."]
-  ],
-  "Data Analysis using Spreadsheet": [
-    ["What is a spreadsheet?","A grid of cells used to organize, calculate and analyse data."],
-    ["What is a cell reference?","The address of a cell, such as A1."],
-    ["What does SUM() do?","Adds the numbers in the specified cells or range."],
-    ["What does AVERAGE() calculate?","The arithmetic mean of the selected numeric values."],
-    ["What is a relative cell reference?","A reference that changes when a formula is copied."],
-    ["What is a chart used for?","Displaying data visually to reveal patterns and comparisons."],
-    ["What is sorting?","Arranging data in a chosen order, such as ascending or descending."]
-  ],
-  "English": [
-    ["What is a summary?","A brief statement of the main ideas of a text."],
-    ["What is a formal email?","A professional message written with a clear purpose and polite tone."],
-    ["What is skimming?","Reading quickly to understand the general idea of a text."],
-    ["What is scanning?","Reading quickly to locate a specific piece of information."],
-    ["What is paraphrasing?","Expressing an idea in different words without changing its meaning."],
-    ["What is a thesis statement?","A sentence that presents the central claim of a piece of writing."],
-    ["What is proofreading?","Checking writing for grammar, spelling, punctuation and formatting errors."]
-  ]
-};
-function startSemesterTwoFlashcards() {
-  const cards = semesterTwoFlashcardSets[currentSubject] || [];
-  if (!cards.length) {
-    subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER 2 · FLASHCARDS</div><h3>Flashcards</h3></div><button class="browser-close" data-back="subject" type="button">← Back to subject</button></div><p class="browser-empty">Flashcards for this subject are being prepared.</p>';
-    return;
-  }
-  let order = cards.map((_, index) => index);
-  let position = 0;
-  let revealed = false;
-  const render = () => {
-    const card = cards[order[position]];
-    subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER 2 · FLASHCARDS</div><h3>'+currentSubject+'</h3></div><button class="browser-close" data-back="subject" type="button">← Back to subject</button></div><div class="flashcard-study"><p class="flashcard-count">Card '+(position+1)+' of '+order.length+'</p><button type="button" class="flashcard-face" aria-label="Tap to reveal answer"><span class="flashcard-side">'+(revealed?'ANSWER':'QUESTION')+'</span><strong>'+(revealed?card[1]:card[0])+'</strong><small>Tap card to '+(revealed?'show question':'reveal answer')+'</small></button><div class="flashcard-controls"><button type="button" class="flashcard-prev" '+(position===0?'disabled':'')+'>← Previous</button><button type="button" class="flashcard-next" '+(position===order.length-1?'disabled':'')+'>Next →</button><button type="button" class="flashcard-shuffle">Shuffle</button></div></div>';
-    subjectBrowser.querySelector(".flashcard-face")?.addEventListener("click",()=>{revealed=!revealed;render();});
-    subjectBrowser.querySelector(".flashcard-prev")?.addEventListener("click",()=>{if(position>0){position--;revealed=false;render();}});
-    subjectBrowser.querySelector(".flashcard-next")?.addEventListener("click",()=>{if(position<order.length-1){position++;revealed=false;render();}});
-    subjectBrowser.querySelector(".flashcard-shuffle")?.addEventListener("click",()=>{order=order.slice().sort(()=>Math.random()-.5);position=0;revealed=false;render();});
-  };
-  render();
-  subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
 function showNotesModules() {
   const heading = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · NOTES</div><h3>'+currentSubject+'</h3></div><button class="browser-close" data-back="subject" type="button">← Back to subject</button></div>';
   const modules = '<div class="subject-list">'+Array.from({length:4}, (_, i) => i + 1).map(number => '<button type="button" class="subject-item" data-module="'+number+'"><span class="subject-number">'+String(number).padStart(2,"0")+'</span><strong>Module '+number+'</strong><span class="subject-arrow">↗</span></button>').join('')+'</div>';
@@ -307,7 +237,6 @@ async function showMaterials(category, moduleNumber = 0) {
     }
   }
   if (category === "mcq") { startMcqQuiz(); return; }
-  if (category === "flashcards") { startSemesterTwoFlashcards(); return; }
   const labels = {"notes":"Notes","important-questions":"Important Questions","previous-year-questions":"Previous Year Questions","answer-key":"Answer Key","mcq":"MCQ"};
   const backTarget = category === "notes" && moduleNumber ? "modules" : "subject";
   const backLabel = backTarget === "modules" ? "← Back to modules" : "← Back to subject";
