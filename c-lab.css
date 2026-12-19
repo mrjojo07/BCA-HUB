@@ -353,3 +353,27 @@ body.premium-mode .lab-preview{display:none!important}
 @media(max-width:600px){
   .c-lab-page .lab-preview-head h2{font-size:20px;line-height:1.4!important;}
 }
+
+
+/* Place the primary Run action directly beneath the code editor, aligned right. */
+.lab-editor-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:10px 14px;
+  border-top:1px solid #263449;
+  background:#0e1724;
+}
+.lab-editor-actions .lab-btn-run{
+  min-width:104px;
+  min-height:38px;
+  font-size:12px;
+}
+body.premium-mode .lab-editor-actions{
+  border-color:#4b3b20;
+  background:#19150e;
+}
+@media(max-width:600px){
+  .lab-editor-actions{padding:9px 10px}
+  .lab-editor-actions .lab-btn-run{min-height:36px;min-width:96px}
+}
