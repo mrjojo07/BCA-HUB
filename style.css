@@ -4382,10 +4382,33 @@ body.premium-mode.christmas-theme main>.hero>.premium-static-snow{
   transform:none!important;
 }
 body.premium-mode.christmas-theme main>.hero>.hero-content,
-body.premium-mode.christmas-theme main>.hero>.christmas-santa-mascot,
 body.premium-mode.christmas-theme main>.hero>.hero-art{
   position:relative!important;
   z-index:2!important;
+}
+/* Santa must stay absolutely positioned at the right edge, never add page height. */
+body.premium-mode.christmas-theme main>.hero>.christmas-santa-mascot{
+  position:absolute!important;
+  display:block!important;
+  visibility:visible!important;
+  width:clamp(150px,43vw,210px)!important;
+  height:auto!important;
+  right:-12px!important;
+  top:31%!important;
+  z-index:3!important;
+  pointer-events:none!important;
+}
+/* Sparse, tiny stationary dots matching the reference screenshot. */
+body.premium-mode.christmas-theme main>.hero>.premium-static-snow{
+  opacity:.72!important;
+  background-image:
+    radial-gradient(circle at 18px 25px,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle at 112px 73px,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle at 246px 34px,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle at 64px 181px,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle at 204px 218px,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle at 289px 139px,#fff 0 1px,transparent 1.7px);
+  background-size:320px 270px!important;
 }
 body.premium-mode.christmas-theme #premiumSnowfall,
 body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
