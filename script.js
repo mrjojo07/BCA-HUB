@@ -38,7 +38,7 @@ function applyBcaPremiumTheme(user){
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const selectedTheme=localStorage.getItem("bca-sync-theme-choice")||"";
   const enabled=Boolean(user)&&storedPremium&&hasAccess;
-  const christmasSelected=Boolean(user)&&selectedTheme==="christmas";
+  const christmasSelected=enabled; // Premium always uses the approved red-and-gold Christmas appearance.
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
     sessionStorage.removeItem("bca-sync-premium-transition");
