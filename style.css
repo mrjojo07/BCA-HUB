@@ -4453,3 +4453,12 @@ body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
   width:.78em!important;
   height:.62em!important;
 }
+
+
+/* Final cap alignment: center the cap over the actual first-letter L. */
+body.premium-mode.christmas-theme main>.hero h1 .christmas-cap-anchor::before{
+  left:-.22em!important;
+  top:-.64em!important;
+  width:.92em!important;
+  height:.72em!important;
+}
