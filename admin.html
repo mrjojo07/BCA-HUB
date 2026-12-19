@@ -19,8 +19,9 @@
 <body class="admin-page">
   <script>
     const chosenTheme = localStorage.getItem("bca-sync-theme-choice") || (localStorage.getItem("bca-sync-christmas-theme") === "1" ? "christmas" : "classic");
-    document.body.classList.toggle("christmas-theme", chosenTheme === "christmas");
-    document.body.classList.toggle("premium-mode", chosenTheme === "gold" || sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium");
+    const premiumThemeActive = chosenTheme === "gold" || sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
+    document.body.classList.toggle("premium-mode", premiumThemeActive);
+    document.body.classList.toggle("christmas-theme", premiumThemeActive || chosenTheme === "christmas");
   </script>  <header class="site-header">
     <a class="brand" href="index.html"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt="" aria-hidden="true"><span>BCA <b>SYNC</b></span></a>
     <nav style="display:flex;gap:16px;align-items:center"><a class="admin-back" href="index.html">← Back to website</a></nav>
