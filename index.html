@@ -29,6 +29,7 @@
   </style>
 </head>
 <body>
+<script>/* Apply the saved theme before the home page paints to prevent a Classic flash on refresh. */try{if(localStorage.getItem("bca-sync-experience")==="premium"||sessionStorage.getItem("bca-sync-experience")==="premium"){document.body.classList.add("premium-mode","christmas-theme");}}catch(e){}</script>
 <header class="site-header">
     <a class="brand" id="brandMenuToggle" href="#" aria-label="Open BCA SYNC menu" aria-expanded="false" aria-controls="navLinks"><img class="brand-mark brand-logo" src="assets/bca-sync-logo.svg?v=3" alt="" aria-hidden="true"><span>BCA <b>SYNC</b></span></a>
     <form class="header-search" id="siteSearchForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="siteSearchInput" type="search" placeholder="Search notes, subjects..." aria-label="Search BCA SYNC"><button type="submit" aria-label="Search">Search</button></form>
