@@ -4295,3 +4295,17 @@ body.premium-mode:not(.christmas-theme) #premiumSnowfall{
     top:400px!important;height:calc(100dvh - 400px)!important;
   }
 }
+
+
+/* Match the supplied reference: keep only the small, stationary white dots.
+   No falling flakes or moving snowfall layer. */
+body.premium-mode.christmas-theme main>.hero::before{
+  animation:none!important;
+  transform:none!important;
+}
+body.premium-mode.christmas-theme #premiumSnowfall,
+body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
+  display:none!important;
+  visibility:hidden!important;
+  animation:none!important;
+}
