@@ -4199,3 +4199,30 @@ body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
     flex-basis:82px!important;width:82px!important;min-width:82px!important;
   }
 }
+
+
+/* Restore the original compact button dimensions; keep left/right placement. */
+body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes,
+body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+  box-sizing:border-box!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:36px!important;
+  max-height:none!important;
+  padding:8px 13px!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  border-radius:9px!important;
+}
+@media(max-width:420px){
+  body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes,
+  body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+    min-height:36px!important;
+    padding:8px 10px!important;
+    font-size:10px!important;
+  }
+}
