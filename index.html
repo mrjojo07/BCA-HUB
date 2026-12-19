@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://efbkhmfekfujbwfdpfhk.supabase.co">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=127">
+  <link rel="stylesheet" href="style.css?v=128">
   <link rel="stylesheet" href="welcome-auth.css?v=14">
   <script>try{if(sessionStorage.getItem("bcaSyncNewUserWelcome")==="1"){document.documentElement.classList.add("show-new-user-welcome");document.documentElement.dataset.welcomeName=sessionStorage.getItem("bcaSyncWelcomeName")||"Student";sessionStorage.removeItem("bcaSyncNewUserWelcome");sessionStorage.removeItem("bcaSyncWelcomeName");}}catch(e){}</script>
   <style>html.show-new-user-welcome .header-actions,html.show-new-user-welcome .header-search,html.show-new-user-welcome #brandMenuToggle,html.show-new-user-welcome .nav-links{display:none!important}html.show-new-user-welcome,html.show-new-user-welcome body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}html.show-new-user-welcome body{position:fixed;inset:0;width:100%}</style>
@@ -68,13 +68,26 @@
     const adminPanelTopButton=document.getElementById("adminPanelTopButton");
     const setAdminMenuVisible=(user)=>{
       const meta=user?.app_metadata||{};
-      const isAdmin=user?.email?.trim().toLowerCase()==="adnancc007@gmail.com"&&(meta.role==="admin"||meta.admin===true);
-      if(adminPanelMenu) adminPanelMenu.hidden=!isAdmin;
-      if(adminPanelTopButton) adminPanelTopButton.hidden=!isAdmin;
+      // Only the approved administrator account with the server-side admin flag may see Admin.
+      const isAdmin=Boolean(user?.id)&&user?.email?.trim().toLowerCase()==="adnancc007@gmail.com"&&(meta.role==="admin"||meta.admin===true);
+      [adminPanelMenu,adminPanelTopButton].forEach((item)=>{
+        if(!item) return;
+        item.hidden=!isAdmin;
+        item.setAttribute("aria-hidden",String(!isAdmin));
+        if(!isAdmin) item.style.setProperty("display","none","important");
+        else item.style.removeProperty("display");
+      });
     };
-    // Read the locally cached session first to avoid waiting for a network user lookup.
-    supabase.auth.getSession().then(({data:{session}})=>setAdminMenuVisible(session?.user||null));
+    // Start hidden, then reveal only after confirming the active Supabase session.
+    setAdminMenuVisible(null);
+    const refreshAdminVisibility=async()=>{
+      const {data:{session}}=await supabase.auth.getSession();
+      setAdminMenuVisible(session?.user||null);
+    };
+    refreshAdminVisibility();
     supabase.auth.onAuthStateChange((_event,session)=>{setAdminMenuVisible(session?.user||null);});
+    window.addEventListener("pageshow",refreshAdminVisibility);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden) refreshAdminVisibility();});
 
     // Use a random, anonymous browser ID so repeat visits can be counted without fingerprinting.
     const getAnalyticsVisitorId = () => {
