@@ -46,7 +46,7 @@ function applyBcaPremiumTheme(user){
     window.bcaPremiumTransitionTimers=[];
     const beginTimer=window.setTimeout(()=>{
       if(!document.body.isConnected) return;
-      document.body.classList.add("premium-transitioning","premium-mode");
+      document.body.classList.add("premium-transitioning","premium-mode","christmas-theme");
       const finishTimer=window.setTimeout(()=>{
         document.body.classList.remove("premium-transitioning");
         window.bcaPremiumTransitionTimers=[];
