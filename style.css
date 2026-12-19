@@ -2547,7 +2547,7 @@ body.sidebar-scroll-locked{overflow:hidden!important;}
 body.premium-mode .sidebar-backdrop{background:rgba(15,2,1,.52)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 
 /* Restore the earlier clean premium background: remove snowfall entirely */
-#premiumSnowfall,body.premium-mode #premiumSnowfall{display:none!important;visibility:hidden!important;}
+/* Snowfall is enabled only in the active Premium Christmas theme; see final theme overrides. */
 
 
 /* Fix Premium homepage blank gap: keep the closed sidebar out of normal document flow. */
@@ -3813,3 +3813,286 @@ body.christmas-theme .site-footer{background:#160302!important;border-color:#a83
 @keyframes christmas-snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 180px,0 230px,0 200px,0 240px,0 170px}}
 @media(max-width:650px){body.christmas-theme .hero-art:before{top:-16px!important;right:2%!important;font-size:100px!important}body.christmas-theme .hero-art:after{right:5%!important;bottom:0!important;font-size:46px!important}body.christmas-theme .hero{padding-top:52px!important}body.christmas-theme .hero-content{position:relative!important;z-index:2!important}}
 @media(prefers-reduced-motion:reduce){body.christmas-theme .hero{animation:none!important}}
+
+
+
+/* FINAL PREMIUM CHRISTMAS RESTORE — match the approved red/gold reference. */
+body.premium-mode.christmas-theme{
+  --premium-gold:#ffd36a!important;
+  --premium-gold-light:#ffe4a0!important;
+  background:radial-gradient(ellipse at 50% 0%,#65120d 0%,#310805 44%,#100302 100%)!important;
+  color:#fff8e9!important;
+}
+body.premium-mode.christmas-theme .site-header{
+  position:sticky!important;top:0!important;z-index:30!important;
+  background:linear-gradient(100deg,#180402,#390905 55%,#180402)!important;
+  border-bottom:1px solid #a93a1e!important;
+  box-shadow:0 8px 28px #0009!important;
+}
+body.premium-mode.christmas-theme .site-header::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;top:0!important;height:9px!important;
+  pointer-events:none!important;z-index:4!important;
+  background:repeating-linear-gradient(90deg,#f9ce53 0 5px,transparent 5px 32px,#e64d2b 32px 37px,transparent 37px 64px)!important;
+  filter:drop-shadow(0 0 5px #ffc94c)!important;opacity:.95!important;
+}
+body.premium-mode.christmas-theme #brandMenuToggle{position:relative!important;overflow:visible!important}
+body.premium-mode.christmas-theme #brandMenuToggle::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:-3px!important;top:-16px!important;width:39px!important;height:32px!important;
+  background:url("assets/santa-hat.svg") center/contain no-repeat!important;
+  transform:rotate(-17deg)!important;filter:drop-shadow(0 2px 3px #0008)!important;
+  pointer-events:none!important;z-index:8!important;
+}
+body.premium-mode.christmas-theme .brand b{color:#ffcf55!important}
+body.premium-mode.christmas-theme .header-search,
+body.premium-mode.christmas-theme .notification-bell,
+body.premium-mode.christmas-theme .account-button{
+  background:#260504!important;border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.premium-mode.christmas-theme .header-search svg{stroke:#e5bd7c!important}
+body.premium-mode.christmas-theme .header-search input{color:#fff5ed!important}
+body.premium-mode.christmas-theme .header-search input::placeholder{color:#d2b5a7!important}
+body.premium-mode.christmas-theme .header-actions .header-old-theme-link,
+body.premium-mode.christmas-theme .header-actions .header-old-theme-link:hover{
+  display:inline-flex!important;background:linear-gradient(110deg,#ffe17b,#d89224)!important;
+  color:#271000!important;border:1px solid #ffc84c!important;border-radius:24px!important;
+  box-shadow:0 0 16px #f8ad3540!important;
+}
+
+/* Compact, right-aligned Upload Notes/Admin strip from the reference screen. */
+body.premium-mode.christmas-theme .upload-notes-bar{
+  display:flex!important;width:max-content!important;max-width:calc(100% - 28px)!important;
+  margin:8px max(6vw,24px) 0 auto!important;padding:7px!important;
+  gap:8px!important;justify-content:flex-end!important;align-items:center!important;
+  border:1px solid #a83243!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#26070d,#650d1b 55%,#2b080f)!important;
+  box-shadow:0 8px 24px #0005!important;
+}
+body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes,
+body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:48px!important;padding:12px 18px!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#ffe17b,#d89224)!important;
+  border:1px solid #ffc84c!important;color:#271000!important;
+  font-size:13px!important;font-weight:800!important;box-shadow:0 0 16px #f8ad3540!important;
+}
+body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes:hover,
+body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button:hover{filter:brightness(1.08)!important}
+
+/* Deep red hero, animated snow-speckled background, Santa and tilted cap. */
+body.premium-mode.christmas-theme main>.hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:610px!important;display:grid!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(220px,.75fr)!important;
+  align-items:center!important;padding:68px max(6vw,25px) 90px!important;
+  border:1px solid #a82a1b!important;
+  background:
+    radial-gradient(ellipse at 77% 44%,#a51b0c88 0%,transparent 34%),
+    radial-gradient(ellipse at 40% 80%,#7e130a99 0%,transparent 48%),
+    linear-gradient(135deg,#310300 0%,#610800 48%,#260200 100%)!important;
+}
+body.premium-mode.christmas-theme main>.hero::before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:1!important;pointer-events:none!important;opacity:.8!important;
+  background:
+    radial-gradient(circle at 7% 17%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 26% 35%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 58% 18%,#fff 0 1.5px,transparent 3px),
+    radial-gradient(circle at 76% 65%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 37% 77%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 89% 22%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 16% 88%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 64% 91%,#fff 0 1px,transparent 2px);
+  background-size:180px 170px,230px 210px,260px 190px,210px 240px,190px 220px,240px 180px,220px 190px,200px 210px;
+  animation:premiumReferenceSnow 18s linear infinite!important;
+}
+body.premium-mode.christmas-theme main>.hero::after{content:none!important;display:none!important}
+body.premium-mode.christmas-theme main>.hero .hero-content{
+  position:relative!important;z-index:5!important;max-width:680px!important;
+  opacity:1!important;visibility:visible!important;
+}
+body.premium-mode.christmas-theme main>.hero .eyebrow{
+  color:#ffe17a!important;font-size:12px!important;letter-spacing:2.2px!important;
+}
+body.premium-mode.christmas-theme main>.hero .eyebrow-dot{
+  background:#ffe17a!important;box-shadow:0 0 12px #ffe17a!important;
+}
+body.premium-mode.christmas-theme main>.hero h1{
+  position:relative!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:clamp(45px,6vw,76px)!important;line-height:1.02!important;
+  letter-spacing:-2px!important;margin:27px 0 19px!important;
+}
+body.premium-mode.christmas-theme main>.hero h1::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:-8px!important;top:-23px!important;width:42px!important;height:34px!important;
+  background:url("assets/santa-hat.svg") center/contain no-repeat!important;
+  transform:rotate(-17deg)!important;filter:drop-shadow(0 2px 3px #0008)!important;
+  pointer-events:none!important;z-index:10!important;
+}
+body.premium-mode.christmas-theme main>.hero h1 span{
+  color:#ffd45b!important;-webkit-text-fill-color:#ffd45b!important;
+  text-shadow:0 2px 22px #ffb52c35!important;
+}
+body.premium-mode.christmas-theme main>.hero .hero-copy{
+  max-width:500px!important;color:#fff0df!important;
+  font-size:clamp(14px,1.6vw,17px)!important;line-height:1.65!important;
+}
+body.premium-mode.christmas-theme main>.hero .hero-actions{gap:14px!important;flex-wrap:wrap!important}
+body.premium-mode.christmas-theme main>.hero .button-gold{
+  background:linear-gradient(110deg,#ffe477,#f2b832)!important;color:#2b1100!important;
+  border:1px solid #fff0a4!important;border-radius:11px!important;
+  box-shadow:0 5px 20px #ffb52c44!important;
+}
+body.premium-mode.christmas-theme main>.hero .text-link{
+  background:#350400!important;color:#ffe28a!important;-webkit-text-fill-color:#ffe28a!important;
+  border:1px solid #e7b83d!important;border-radius:11px!important;
+}
+body.premium-mode.christmas-theme main>.hero .hero-note{
+  color:#ffe3a0!important;margin-top:30px!important;font-size:12px!important;
+}
+body.premium-mode.christmas-theme main>.hero .note-icon{color:#ffdf73!important}
+body.premium-mode.christmas-theme main>.hero .hero-art{
+  opacity:0!important;visibility:hidden!important;display:none!important;
+}
+body.premium-mode.christmas-theme main>.hero .christmas-santa-mascot{
+  position:absolute!important;display:block!important;visibility:visible!important;
+  width:clamp(165px,28vw,270px)!important;height:auto!important;
+  right:-8px!important;top:29%!important;z-index:4!important;
+  pointer-events:none!important;filter:drop-shadow(0 8px 16px rgba(0,0,0,.28))!important;
+}
+body.premium-mode.christmas-theme .hero-glow{background:#f4a51b28!important;filter:blur(55px)!important}
+
+/* Coordinated red/gold appearance for the rest of the site. */
+body.premium-mode.christmas-theme main>.semester-section,
+body.premium-mode.christmas-theme .countdown-section,
+body.premium-mode.christmas-theme .community-upload-section,
+body.premium-mode.christmas-theme .saved-resources-section,
+body.premium-mode.christmas-theme .resource-request-section,
+body.premium-mode.christmas-theme .about-section,
+body.premium-mode.christmas-theme .coding-academy-card{
+  background:linear-gradient(145deg,#410805,#260302 58%,#1d0302)!important;
+  border-color:#9f4b32!important;color:#fff5ed!important;
+}
+body.premium-mode.christmas-theme .semester-card,
+body.premium-mode.christmas-theme .countdown-card,
+body.premium-mode.christmas-theme .resource-card,
+body.premium-mode.christmas-theme .subject-item,
+body.premium-mode.christmas-theme .material-type,
+body.premium-mode.christmas-theme .computer-lab-semester-card,
+body.premium-mode.christmas-theme .dashboard-stat,
+body.premium-mode.christmas-theme .dashboard-panel,
+body.premium-mode.christmas-theme .admin-card,
+body.premium-mode.christmas-theme .admin-section,
+body.premium-mode.christmas-theme .admin-form,
+body.premium-mode.christmas-theme .admin-login,
+body.premium-mode.christmas-theme .admin-guide,
+body.premium-mode.christmas-theme .admin-timetable,
+body.premium-mode.christmas-theme .admin-bulk-guide,
+body.premium-mode.christmas-theme .admin-request-card,
+body.premium-mode.christmas-theme #analyticsPanel{
+  background:linear-gradient(145deg,#4a0a07,#2b0403)!important;
+  border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.premium-mode.christmas-theme main h1,
+body.premium-mode.christmas-theme main h2,
+body.premium-mode.christmas-theme main h3,
+body.premium-mode.christmas-theme main h4,
+body.premium-mode.christmas-theme .admin-title,
+body.premium-mode.christmas-theme .dashboard-welcome h1{color:#fff5ed!important}
+body.premium-mode.christmas-theme .brand b,
+body.premium-mode.christmas-theme .eyebrow,
+body.premium-mode.christmas-theme .section-heading h2 span,
+body.premium-mode.christmas-theme .about-section h2 span,
+body.premium-mode.christmas-theme .semester-card strong,
+body.premium-mode.christmas-theme .semester-card>span,
+body.premium-mode.christmas-theme .semester-card i,
+body.premium-mode.christmas-theme .dashboard-stat strong,
+body.premium-mode.christmas-theme .dashboard-score,
+body.premium-mode.christmas-theme .countdown-days{color:#ffdc83!important}
+body.premium-mode.christmas-theme p,
+body.premium-mode.christmas-theme .hero-copy,
+body.premium-mode.christmas-theme .about-section p,
+body.premium-mode.christmas-theme .admin-intro,
+body.premium-mode.christmas-theme .admin-footnote{color:#e4c8bd!important}
+body.premium-mode.christmas-theme input,
+body.premium-mode.christmas-theme select,
+body.premium-mode.christmas-theme textarea{
+  background:#260504!important;border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.premium-mode.christmas-theme .nav-links{
+  background:linear-gradient(180deg,#390905,#180402)!important;border-color:#a83243!important;
+}
+body.premium-mode.christmas-theme .nav-links .sidebar-link{color:#ffe9dc!important}
+body.premium-mode.christmas-theme .nav-links .sidebar-link:hover,
+body.premium-mode.christmas-theme .nav-links .sidebar-link.active{
+  background:linear-gradient(100deg,#78120d,#4b0805)!important;
+  border-color:#e2aa55!important;color:#fff!important;
+}
+body.premium-mode.christmas-theme .button-gold,
+body.premium-mode.christmas-theme .header-upload-notes,
+body.premium-mode.christmas-theme .header-admin-button,
+body.premium-mode.christmas-theme .header-dashboard,
+body.premium-mode.christmas-theme .admin-action{
+  background:linear-gradient(110deg,#ffe17b,#d89224)!important;
+  border-color:#ffc84c!important;color:#271000!important;
+}
+body.premium-mode.christmas-theme .site-footer{
+  background:#160302!important;border-color:#a83b22!important;color:#f5d7ad!important;
+}
+body.premium-mode.christmas-theme .dashboard-theme-section{
+  background:linear-gradient(145deg,#410805,#260302 58%,#1d0302)!important;border-color:#9f4b32!important;
+}
+body.premium-mode.christmas-theme .dashboard-theme-card{
+  background:#260504!important;border-color:#a64b34!important;color:#fff5ed!important;
+}
+body.premium-mode.christmas-theme .dashboard-theme-card.is-selected{
+  border-color:#ffd06c!important;box-shadow:0 0 0 3px #ffd06c22!important;
+}
+
+/* Snowfall layer is visible in Premium and remains behind page text. */
+body.premium-mode.christmas-theme #premiumSnowfall{
+  display:block!important;visibility:visible!important;z-index:8!important;pointer-events:none!important;
+}
+body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
+  display:block!important;visibility:visible!important;color:#fff!important;
+}
+body:not(.premium-mode) #premiumSnowfall{display:none!important;visibility:hidden!important}
+@keyframes premiumReferenceSnow{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 170px,0 210px,0 190px,0 240px,0 220px,0 180px,0 190px,0 210px}
+}
+
+@media(max-width:700px){
+  body.premium-mode.christmas-theme .upload-notes-bar{
+    margin:8px 12px 0 auto!important;max-width:calc(100% - 24px)!important;
+    padding:7px!important;gap:7px!important;
+  }
+  body.premium-mode.christmas-theme .upload-notes-bar .header-upload-notes,
+  body.premium-mode.christmas-theme .upload-notes-bar .header-admin-button{
+    min-height:44px!important;padding:10px 14px!important;font-size:12px!important;
+  }
+  body.premium-mode.christmas-theme main>.hero{
+    display:block!important;min-height:930px!important;
+    padding:78px 22px 150px!important;
+  }
+  body.premium-mode.christmas-theme main>.hero .hero-content{max-width:100%!important}
+  body.premium-mode.christmas-theme main>.hero h1{
+    font-size:clamp(52px,13vw,60px)!important;line-height:1.12!important;
+    letter-spacing:-1.8px!important;margin:25px 0 20px!important;
+  }
+  body.premium-mode.christmas-theme main>.hero .hero-copy{
+    max-width:100%!important;font-size:clamp(14px,4vw,17px)!important;line-height:1.75!important;
+  }
+  body.premium-mode.christmas-theme main>.hero .hero-actions{gap:12px!important;margin-top:30px!important}
+  body.premium-mode.christmas-theme main>.hero .button-gold{padding:15px 17px!important}
+  body.premium-mode.christmas-theme main>.hero .text-link{padding:13px 15px!important}
+  body.premium-mode.christmas-theme main>.hero .hero-note{margin-top:54px!important;font-size:12px!important}
+  body.premium-mode.christmas-theme main>.hero .christmas-santa-mascot{
+    width:clamp(150px,43vw,210px)!important;right:-12px!important;top:31%!important;
+  }
+  body.premium-mode.christmas-theme main>.semester-section{padding:58px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.premium-mode.christmas-theme main>.hero::before{animation:none!important}
+}
