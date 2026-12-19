@@ -617,10 +617,6 @@ body.image-viewer-open{overflow:hidden}
 .dashboard-list-item strong{font-size:12px}
 .dashboard-list-item small{font-size:10px;line-height:1.5}
 .dashboard-progress-ring{flex-basis:58px;width:58px;height:58px;font-size:16px}
-  margin-bottom:16px;padding:24px;
-  border-color:#2b5275;
-  background:linear-gradient(135deg,#10243a 0%,#0d1b2c 52%,#0b1725 100%);
-}
 .dashboard-footnote{padding:13px 15px;border:1px solid rgba(54,78,103,.45);border-radius:10px;background:rgba(12,23,36,.65)}
 .dashboard-nav>a.dashboard-website-link{
   animation:none;box-shadow:none;border-color:#315a7c;
@@ -739,9 +735,6 @@ body.image-viewer-open{overflow:hidden}
 }
 .dashboard-open-link{font-size:10px;font-weight:700;color:#8fcaff}
 .dashboard-empty{padding:12px 0;color:#8da2b8;font-size:11px;line-height:1.7}
-  border-color:#2b5275;
-  background:linear-gradient(135deg,#10243a 0%,#0d1b2c 52%,#0b1725 100%);
-}
 .dashboard-saved-panel{margin-top:0}
 .dashboard-footnote{
   margin:18px 0 0;padding:13px 15px;
