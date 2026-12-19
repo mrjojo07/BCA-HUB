@@ -369,13 +369,13 @@ body.premium-mode .lab-preview{display:none!important}
   width:auto!important;
   min-width:0!important;
   max-width:max-content!important;
-  min-height:29px!important;
-  height:29px!important;
-  padding:5px 11px!important;
-  font-size:10px!important;
+  min-height:36px!important;
+  height:36px!important;
+  padding:8px 16px!important;
+  font-size:12px!important;
   line-height:1.2!important;
-  border-radius:6px!important;
-  gap:5px!important;
+  border-radius:7px!important;
+  gap:6px!important;
   box-shadow:none!important;
 }
 body.premium-mode .lab-editor-actions{
@@ -384,5 +384,5 @@ body.premium-mode .lab-editor-actions{
 }
 @media(max-width:600px){
   .lab-editor-actions{padding:6px 9px}
-  .lab-editor-actions .lab-btn-run{min-height:29px!important;height:29px!important;padding:5px 11px!important;font-size:10px!important}
+  .lab-editor-actions .lab-btn-run{min-height:34px!important;height:34px!important;padding:7px 14px!important;font-size:11px!important}
 }
