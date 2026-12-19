@@ -3813,3 +3813,35 @@ body.christmas-theme .site-footer{background:#160302!important;border-color:#a83
 @keyframes christmas-snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 180px,0 230px,0 200px,0 240px,0 170px}}
 @media(max-width:650px){body.christmas-theme .hero-art:before{top:-16px!important;right:2%!important;font-size:100px!important}body.christmas-theme .hero-art:after{right:5%!important;bottom:0!important;font-size:46px!important}body.christmas-theme .hero{padding-top:52px!important}body.christmas-theme .hero-content{position:relative!important;z-index:2!important}}
 @media(prefers-reduced-motion:reduce){body.christmas-theme .hero{animation:none!important}}
+
+
+/* Restore the previous Premium Gold homepage atmosphere: falling snow + original Santa caps. */
+body.premium-mode #premiumSnowfall{
+  display:block!important;visibility:visible!important;z-index:1!important;
+}
+body.premium-mode #premiumSnowfall .snowflake{
+  display:block!important;visibility:visible!important;
+  animation:snow-fall var(--snow-duration) linear var(--snow-delay) infinite!important;
+}
+body.premium-mode #brandMenuToggle{
+  position:relative!important;overflow:visible!important;
+}
+body.premium-mode #brandMenuToggle::after{
+  content:""!important;display:block!important;visibility:visible!important;
+  position:absolute!important;left:-3px!important;top:-16px!important;
+  width:39px!important;height:32px!important;
+  background:url("assets/santa-hat.svg?v=3") center/contain no-repeat!important;
+  transform:rotate(-17deg)!important;filter:drop-shadow(0 2px 3px #0008)!important;
+  pointer-events:none!important;z-index:8!important;
+}
+body.premium-mode main>.hero h1{
+  position:relative!important;
+}
+body.premium-mode main>.hero h1::before{
+  content:""!important;display:block!important;visibility:visible!important;
+  position:absolute!important;left:-8px!important;top:-23px!important;
+  width:42px!important;height:34px!important;
+  background:url("assets/santa-hat.svg?v=3") center/contain no-repeat!important;
+  transform:rotate(-17deg)!important;filter:drop-shadow(0 2px 3px #0008)!important;
+  pointer-events:none!important;z-index:10!important;
+}
