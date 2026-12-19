@@ -355,25 +355,26 @@ body.premium-mode .lab-preview{display:none!important}
 }
 
 
-/* Place the primary Run action directly beneath the code editor, aligned right. */
+/* Compact Run action beneath the code editor, aligned right. */
 .lab-editor-actions{
   display:flex;
   justify-content:flex-end;
   align-items:center;
-  padding:10px 14px;
+  padding:7px 12px;
   border-top:1px solid #263449;
   background:#0e1724;
 }
 .lab-editor-actions .lab-btn-run{
-  min-width:104px;
-  min-height:38px;
-  font-size:12px;
+  min-width:0;
+  min-height:30px;
+  padding:6px 11px;
+  font-size:10px;
 }
 body.premium-mode .lab-editor-actions{
   border-color:#4b3b20;
   background:#19150e;
 }
 @media(max-width:600px){
-  .lab-editor-actions{padding:9px 10px}
-  .lab-editor-actions .lab-btn-run{min-height:36px;min-width:96px}
+  .lab-editor-actions{padding:6px 9px}
+  .lab-editor-actions .lab-btn-run{min-height:29px;padding:5px 10px}
 }
