@@ -4089,3 +4089,16 @@ body:not(.premium-mode) #premiumSnowfall{display:none!important;visibility:hidde
 @media(prefers-reduced-motion:reduce){
   body.premium-mode.christmas-theme main>.hero::before{animation:none!important}
 }
+
+
+/* User correction: Premium Christmas theme must NOT have falling snow. */
+body.premium-mode.christmas-theme #premiumSnowfall,
+body.premium-mode.christmas-theme #premiumSnowfall .snowflake{
+  display:none!important;
+  visibility:hidden!important;
+  animation:none!important;
+}
+body.premium-mode.christmas-theme main>.hero::before{
+  animation:none!important;
+  background-attachment:initial!important;
+}
