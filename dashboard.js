@@ -116,11 +116,11 @@ function applyDashboardTheme(theme) {
   const selected = ["classic", "christmas", "gold"].includes(theme) ? theme : "classic";
   try {
     localStorage.setItem("bca-sync-theme-choice", selected);
-    localStorage.setItem("bca-sync-christmas-theme", selected === "christmas" ? "1" : "0");
+    localStorage.setItem("bca-sync-christmas-theme", selected === "christmas" || selected === "gold" ? "1" : "0");
     localStorage.setItem("bca-sync-experience", selected === "gold" ? "premium" : "classic");
     sessionStorage.setItem("bca-sync-experience", selected === "gold" ? "premium" : "classic");
   } catch {}
-  document.body.classList.toggle("christmas-theme", selected === "christmas");
+  document.body.classList.toggle("christmas-theme", selected === "christmas" || selected === "gold");
   document.body.classList.toggle("premium-mode", selected === "gold");
   document.querySelectorAll("[data-dashboard-theme]").forEach((card) => {
     const active = card.dataset.dashboardTheme === selected;
@@ -139,13 +139,16 @@ async function loadDashboard() {
   }
   // Apply the saved theme immediately from the restored session metadata.
   // Do not wait for the extra network getUser() request, which caused an Old Theme flash on refresh.
-  const chosenTheme = localStorage.getItem("bca-sync-theme-choice") || (localStorage.getItem("bca-sync-christmas-theme") === "1" ? "christmas" : (localStorage.getItem("bca-sync-experience") === "premium" ? "gold" : "classic"));
+  const storedPremium = sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
+  const chosenTheme = storedPremium ? "gold" : (localStorage.getItem("bca-sync-theme-choice") || (localStorage.getItem("bca-sync-christmas-theme") === "1" ? "christmas" : "classic"));
   applyDashboardTheme(chosenTheme);
   const sessionUser = sessionData.session.user;
   const trustedMeta = sessionUser.app_metadata || {};
   const hasPremiumAccess = trustedMeta.role === "admin" || trustedMeta.admin === true || trustedMeta.premium === true || trustedMeta.premium_access === true;
   const premiumSelected = sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
-  document.body.classList.toggle("premium-mode", chosenTheme === "gold" || (hasPremiumAccess && premiumSelected));
+  const premiumThemeActive = chosenTheme === "gold" || (hasPremiumAccess && premiumSelected);
+  document.body.classList.toggle("premium-mode", premiumThemeActive);
+  document.body.classList.toggle("christmas-theme", premiumThemeActive || chosenTheme === "christmas");
   const { data: userData, error: userError } = await supabase.auth.getUser();
   const user = userData?.user;
   if (userError || !user) {
