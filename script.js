@@ -269,7 +269,7 @@ async function showMaterials(category, moduleNumber = 0) {
     const appMeta = signedInSession?.user?.app_metadata || {};
     const premiumExpiry = appMeta.premium_expires_at ? Date.parse(appMeta.premium_expires_at) : null;
     const premiumAccessCurrent = premiumExpiry === null || (Number.isFinite(premiumExpiry) && premiumExpiry > Date.now());
-    let canReadPremium = appMeta.premium === true || (appMeta.premium_access === true && premiumAccessCurrent);
+    let canReadPremium = (appMeta.premium === true || appMeta.premium_access === true) && premiumAccessCurrent;
     if (!canReadPremium && (appMeta.role === "admin" || appMeta.admin === true)) {
       const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       canReadPremium = assurance?.currentLevel === "aal2";
