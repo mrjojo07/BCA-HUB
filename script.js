@@ -32,12 +32,24 @@ function updateSidebarThemeLabel(){
 
 // Premium theme requires an explicit Premium-button choice in this tab,
 // plus trusted access from Supabase app_metadata.
-function applyBcaPremiumTheme(user){
+function applyBcaPremiumTheme(session){
+  const user=session?.user||null;
   const meta=user?.app_metadata||{};
-  const hasAccess=true; // Existing site-wide Gold theme access policy is unchanged.
+  let assuranceLevel="";
+  try{
+    const payload=session?.access_token?.split(".")[1]||"";
+    assuranceLevel=JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/"))).aal||"";
+  }catch{}
+  const expiry=meta.premium_expires_at?Date.parse(meta.premium_expires_at):NaN;
+  const paidMember=(meta.premium===true||meta.premium_access===true)&&Number.isFinite(expiry)&&expiry>Date.now();
+  const verifiedAdmin=(meta.role==="admin"||meta.admin===true)&&assuranceLevel==="aal2";
+  const hasAccess=paidMember||verifiedAdmin;
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const selectedTheme=localStorage.getItem("bca-sync-theme-choice")||"";
   const enabled=storedPremium&&hasAccess;
+  if(!hasAccess){
+    ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
+  }
   const christmasSelected=enabled; // Premium always uses the approved red-and-gold Christmas appearance.
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
@@ -86,13 +98,13 @@ function applyBcaPremiumTheme(user){
   }
   try{
     const {data:{session}}=await supabase.auth.getSession();
-    applyBcaPremiumTheme(session?.user||null);
+    applyBcaPremiumTheme(session);
     supabase.auth.onAuthStateChange((event,nextSession)=>{
       if(event==="SIGNED_OUT"){
         ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
         document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
       }
-      applyBcaPremiumTheme(nextSession?.user||null);
+      applyBcaPremiumTheme(nextSession);
     });
   }catch(error){
     applyBcaPremiumTheme(null);
