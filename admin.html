@@ -57,6 +57,7 @@
     <section id="uploadPanel" hidden>
     <nav class="admin-nav" id="adminNavigation" aria-label="Admin main navigation">
       <a href="#analyticsPanel"><span>▦</span> Dashboard</a>
+      <a href="#premiumAccessPanel"><span>♛</span> Premium Access</a>
       <a href="#learningMaterialsPanel"><span>↑</span> Learning Materials</a>
       <a href="#examTimetablePanel"><span>▣</span> Exam Timetable</a>
       <a href="#communityUploadsPanel"><span>♧</span> Community Uploads</a>
@@ -77,6 +78,15 @@
         </div>
         <div class="analytics-columns"><div><h3>Popular subjects</h3><div id="analyticsTopSubjects" class="analytics-ranking">Loading…</div></div><div><h3>Popular material categories</h3><div id="analyticsTopMaterials" class="analytics-ranking">Loading…</div></div></div>
         <p class="admin-intro" id="analyticsStatus" aria-live="polite">Loading website analytics…</p>
+      </section>
+      <section class="admin-timetable" id="premiumAccessPanel">
+        <div class="admin-toolbar"><div><h2>Premium Access</h2><p class="admin-intro">Activate five months of Premium for a registered BCA SYNC student after independently confirming the payment.</p></div></div>
+        <form id="premiumAccessForm" class="admin-form">
+          <label for="premiumStudentEmail">Student Gmail</label>
+          <input id="premiumStudentEmail" type="email" inputmode="email" autocomplete="off" maxlength="254" required placeholder="student@gmail.com">
+          <button class="admin-action" id="grantPremiumButton" type="submit">♛ Confirm &amp; Activate Premium</button>
+          <p class="admin-intro" id="premiumAccessStatus" aria-live="polite">Premium access will be activated for five months from the confirmation date.</p>
+        </form>
       </section>
       <div class="admin-toolbar"><div><h2>Learning Materials Upload</h2><p class="admin-intro">Upload Notes, Important Questions and Previous Year Papers directly from this panel.</p></div></div><div class="admin-bulk-guide"><div class="admin-bulk-step"><strong>1. Choose destination</strong>Select semester, subject and material type.</div><div class="admin-bulk-step"><strong>2. Select files</strong>Choose one or more PDF or image files.</div><div class="admin-bulk-step"><strong>3. Upload &amp; publish</strong>Files are immediately available on the website.</div></div>
       <form id="materialForm" class="admin-form"><span id="learningMaterialsPanel" class="admin-section-anchor" aria-hidden="true"></span>
@@ -337,6 +347,42 @@
       document.getElementById("mfaCode").value = "";
       document.getElementById("adminPassword").value = "";
       loginError.textContent = "";
+    });
+
+    const premiumAccessForm = document.getElementById("premiumAccessForm");
+    const premiumAccessStatus = document.getElementById("premiumAccessStatus");
+    const grantPremiumButton = document.getElementById("grantPremiumButton");
+    premiumAccessForm?.addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = document.getElementById("premiumStudentEmail").value.trim().toLowerCase();
+      if (!email) return;
+      grantPremiumButton.disabled = true;
+      premiumAccessStatus.textContent = "Checking the student account and activating Premium…";
+      try {
+        const { data, error } = await supabase.functions.invoke("admin-grant-premium", {
+          body: { email }
+        });
+        if (error) {
+          let message = error.message || "Premium activation failed.";
+          try {
+            const details = await error.context?.json?.();
+            if (details?.error) message = details.error;
+          } catch {}
+          throw new Error(message);
+        }
+        if (!data?.success || !data?.expires_at) throw new Error(data?.error || "The server did not confirm activation.");
+        const expiry = new Date(data.expires_at).toLocaleDateString("en-IN", {
+          day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata"
+        });
+        premiumAccessStatus.textContent = "Premium activated for " + data.email + " until " + expiry + ".";
+        premiumAccessStatus.dataset.kind = "success";
+        document.getElementById("premiumStudentEmail").value = "";
+      } catch (error) {
+        premiumAccessStatus.textContent = error.message || "Premium activation failed. Please try again.";
+        premiumAccessStatus.dataset.kind = "error";
+      } finally {
+        grantPremiumButton.disabled = false;
+      }
     });
 
     const subjectLists = {
