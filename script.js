@@ -267,7 +267,9 @@ async function showMaterials(category, moduleNumber = 0) {
     const files = [...uniqueFiles.values()];
     const { data: { session: signedInSession } } = await supabase.auth.getSession();
     const appMeta = signedInSession?.user?.app_metadata || {};
-    let canReadPremium = appMeta.premium === true || appMeta.premium_access === true;
+    const premiumExpiry = appMeta.premium_expires_at ? Date.parse(appMeta.premium_expires_at) : null;
+    const premiumAccessCurrent = premiumExpiry === null || (Number.isFinite(premiumExpiry) && premiumExpiry > Date.now());
+    let canReadPremium = appMeta.premium === true || (appMeta.premium_access === true && premiumAccessCurrent);
     if (!canReadPremium && (appMeta.role === "admin" || appMeta.admin === true)) {
       const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       canReadPremium = assurance?.currentLevel === "aal2";
