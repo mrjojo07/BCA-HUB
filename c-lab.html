@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 </head>
 <body class="c-lab-page">
-  <script>try{const premiumThemeActive=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";document.body.classList.toggle("premium-mode",premiumThemeActive);document.body.classList.toggle("christmas-theme",premiumThemeActive||localStorage.getItem("bca-sync-theme-choice")==="christmas")}catch(e){}</script>
+  <script>document.body.classList.remove("premium-mode","christmas-theme");</script>
   <header class="lab-topbar">
     <a class="lab-brand" href="index.html" aria-label="BCA SYNC home"><img src="assets/bca-sync-logo.svg?v=3" alt=""><span>BCA <b>SYNC</b></span></a>
     <span class="lab-topbar-meta">BCA SYNC / COMPUTER LAB</span>
@@ -119,7 +119,28 @@ int main(void) {
   </main>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
-  <script>
+  <script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
+  const supabase = createClient("https://efbkhmfekfujbwfdpfhk.supabase.co", "sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH");
+  const { data: { session } } = await supabase.auth.getSession();
+  const meta = session?.user?.app_metadata || {};
+  let aal = "";
+  try {
+    const payload = session?.access_token?.split(".")[1] || "";
+    aal = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).aal || "";
+  } catch {}
+  const expiry = meta.premium_expires_at ? Date.parse(meta.premium_expires_at) : NaN;
+  const paidMember = (meta.premium === true || meta.premium_access === true) && Number.isFinite(expiry) && expiry > Date.now();
+  const verifiedAdmin = (meta.role === "admin" || meta.admin === true) && aal === "aal2";
+  const premiumThemeActive = (paidMember || verifiedAdmin) &&
+    (sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium");
+  document.body.classList.toggle("premium-mode", premiumThemeActive);
+  document.body.classList.toggle("christmas-theme", premiumThemeActive);
+  if (!premiumThemeActive) {
+    ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key => {
+      localStorage.removeItem(key); sessionStorage.removeItem(key);
+    });
+  }
   (() => {
     const $ = id => document.getElementById(id);
     const starterCode = $('codeEditor').value;
