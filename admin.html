@@ -87,6 +87,15 @@
           <button class="admin-action" id="grantPremiumButton" type="submit">♛ Confirm &amp; Activate Premium</button>
           <p class="admin-intro" id="premiumAccessStatus" aria-live="polite">Premium access will be activated for five months from the confirmation date.</p>
         </form>
+        <div style="margin-top:24px">
+          <div class="admin-toolbar"><div><h3 style="margin:0">Active Premium Students</h3><p class="admin-intro" id="premiumStudentsStatus" aria-live="polite">Loading active Premium students…</p></div><button class="admin-back-button" id="refreshPremiumStudents" type="button">↻ Refresh</button></div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;min-width:520px;font-size:12px">
+              <thead><tr style="color:#8fc7ff;text-align:left;border-bottom:1px solid #26364c"><th style="padding:11px 8px">Student name</th><th style="padding:11px 8px">Gmail</th><th style="padding:11px 8px">Activated</th><th style="padding:11px 8px">Expires</th></tr></thead>
+              <tbody id="premiumStudentsTable"><tr><td colspan="4" style="padding:14px 8px;color:#9aabc0">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </section>
       <div class="admin-toolbar"><div><h2>Learning Materials Upload</h2><p class="admin-intro">Upload Notes, Important Questions and Previous Year Papers directly from this panel.</p></div></div><div class="admin-bulk-guide"><div class="admin-bulk-step"><strong>1. Choose destination</strong>Select semester, subject and material type.</div><div class="admin-bulk-step"><strong>2. Select files</strong>Choose one or more PDF or image files.</div><div class="admin-bulk-step"><strong>3. Upload &amp; publish</strong>Files are immediately available on the website.</div></div>
       <form id="materialForm" class="admin-form"><span id="learningMaterialsPanel" class="admin-section-anchor" aria-hidden="true"></span>
@@ -328,6 +337,7 @@
         loadCommunityUploads();
         loadExamTimetable();
         loadWebsiteAnalytics();
+        loadPremiumStudents();
         mfaQr.removeAttribute("src");
         document.getElementById("mfaCode").value = "";
       } catch (error) {
@@ -377,6 +387,7 @@
         premiumAccessStatus.textContent = "Premium activated for " + data.email + " until " + expiry + ".";
         premiumAccessStatus.dataset.kind = "success";
         document.getElementById("premiumStudentEmail").value = "";
+        await loadPremiumStudents();
       } catch (error) {
         premiumAccessStatus.textContent = error.message || "Premium activation failed. Please try again.";
         premiumAccessStatus.dataset.kind = "error";
@@ -384,6 +395,57 @@
         grantPremiumButton.disabled = false;
       }
     });
+
+    async function loadPremiumStudents() {
+      const status = document.getElementById("premiumStudentsStatus");
+      const table = document.getElementById("premiumStudentsTable");
+      const refresh = document.getElementById("refreshPremiumStudents");
+      if (!status || !table) return;
+      if (refresh) refresh.disabled = true;
+      status.textContent = "Loading active Premium students…";
+      table.replaceChildren();
+      try {
+        const { data, error } = await supabase.functions.invoke("admin-list-premium", { body: {} });
+        if (error) {
+          let message = error.message || "Could not load Premium students.";
+          try { const details = await error.context?.json?.(); if (details?.error) message = details.error; } catch {}
+          throw new Error(message);
+        }
+        if (!data?.success || !Array.isArray(data.students)) throw new Error(data?.error || "Invalid Premium student list.");
+        status.textContent = data.count + " active Premium student" + (data.count === 1 ? "" : "s");
+        if (!data.students.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 4;
+          cell.style.cssText = "padding:14px 8px;color:#9aabc0";
+          cell.textContent = "No active Premium students found.";
+          row.append(cell); table.append(row); return;
+        }
+        const formatDate = value => value ? new Date(value).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric", timeZone:"Asia/Kolkata" }) : "—";
+        for (const student of data.students) {
+          const row = document.createElement("tr");
+          row.style.borderBottom = "1px solid #1e2d40";
+          for (const value of [student.name || "—", student.email || "—", formatDate(student.granted_at), formatDate(student.expires_at)]) {
+            const cell = document.createElement("td");
+            cell.style.cssText = "padding:12px 8px;color:#d5e1f1;overflow-wrap:anywhere";
+            cell.textContent = value;
+            row.append(cell);
+          }
+          table.append(row);
+        }
+      } catch (error) {
+        status.textContent = error.message || "Could not load Premium students.";
+        status.dataset.kind = "error";
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4; cell.style.cssText = "padding:14px 8px;color:#f0a4a4";
+        cell.textContent = "Premium student list could not be loaded. Refresh or sign in again.";
+        row.append(cell); table.append(row);
+      } finally {
+        if (refresh) refresh.disabled = false;
+      }
+    }
+    document.getElementById("refreshPremiumStudents")?.addEventListener("click", loadPremiumStudents);
 
     const subjectLists = {
       "semester-1": [
