@@ -129,11 +129,8 @@ int main(void) {
     const payload = session?.access_token?.split(".")[1] || "";
     aal = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).aal || "";
   } catch {}
-  const expiry = meta.premium_expires_at ? Date.parse(meta.premium_expires_at) : NaN;
-  const paidMember = (meta.premium === true || meta.premium_access === true) && Number.isFinite(expiry) && expiry > Date.now();
-  const verifiedAdmin = (meta.role === "admin" || meta.admin === true) && aal === "aal2";
-  const premiumThemeActive = (paidMember || verifiedAdmin) &&
-    (sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium");
+  const premiumThemeActive =
+    sessionStorage.getItem("bca-sync-experience") === "premium" || localStorage.getItem("bca-sync-experience") === "premium";
   document.body.classList.toggle("premium-mode", premiumThemeActive);
   document.body.classList.toggle("christmas-theme", premiumThemeActive);
   if (!premiumThemeActive) {
