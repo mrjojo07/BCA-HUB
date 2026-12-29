@@ -43,10 +43,10 @@ function applyBcaPremiumTheme(session){
   const expiry=meta.premium_expires_at?Date.parse(meta.premium_expires_at):NaN;
   const paidMember=(meta.premium===true||meta.premium_access===true)&&Number.isFinite(expiry)&&expiry>Date.now();
   const verifiedAdmin=(meta.role==="admin"||meta.admin===true)&&assuranceLevel==="aal2";
-  const hasAccess=paidMember||verifiedAdmin;
+  const hasAccess=true; // Premium features are free for every student.
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const selectedTheme=localStorage.getItem("bca-sync-theme-choice")||"";
-  const enabled=storedPremium&&hasAccess;
+  const enabled=storedPremium;
   if(!hasAccess){
     ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
   }
@@ -281,11 +281,7 @@ async function showMaterials(category, moduleNumber = 0) {
     const appMeta = signedInSession?.user?.app_metadata || {};
     const premiumExpiry = appMeta.premium_expires_at ? Date.parse(appMeta.premium_expires_at) : null;
     const premiumAccessCurrent = premiumExpiry === null || (Number.isFinite(premiumExpiry) && premiumExpiry > Date.now());
-    let canReadPremium = (appMeta.premium === true || appMeta.premium_access === true) && premiumAccessCurrent;
-    if (!canReadPremium && (appMeta.role === "admin" || appMeta.admin === true)) {
-      const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      canReadPremium = assurance?.currentLevel === "aal2";
-    }
+    let canReadPremium = true; // Published Premium materials are free for all signed-in students.
     if (category === "previous-year-questions" && !canReadPremium) {
       const { data: answerKeyCatalog, error: catalogError } = await supabase.rpc(
         "get_published_answer_key_catalog",
