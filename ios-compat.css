@@ -201,3 +201,81 @@
     transform: rotate(-45deg) !important;
   }
 }
+
+
+/* iPhone header: allocate real width to the search field instead of
+   squeezing it between the theme, notifications and profile controls. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 700px) {
+    .site-header {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 5px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+    .site-header > .brand {
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      min-width: 34px !important;
+    }
+    .site-header .header-search {
+      display: flex !important;
+      flex: 1 1 130px !important;
+      width: auto !important;
+      min-width: 112px !important;
+      max-width: none !important;
+      overflow: hidden !important;
+      padding: 0 8px !important;
+    }
+    .site-header .header-search svg {
+      flex: 0 0 18px !important;
+      width: 18px !important;
+      height: 18px !important;
+    }
+    .site-header .header-search input {
+      display: block !important;
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      padding: 0 !important;
+      font-size: 11px !important;
+      text-overflow: ellipsis !important;
+    }
+    .site-header .header-search input::placeholder {
+      color: #d2b5a7 !important;
+      opacity: 1 !important;
+    }
+    .site-header .header-actions {
+      display: flex !important;
+      flex: 0 0 auto !important;
+      flex-wrap: nowrap !important;
+      gap: 5px !important;
+    }
+    .site-header .header-old-theme-link {
+      flex: 0 0 auto !important;
+      padding-left: 7px !important;
+      padding-right: 7px !important;
+      gap: 3px !important;
+      font-size: 10px !important;
+    }
+    .site-header .notification-bell {
+      flex: 0 0 38px !important;
+      width: 38px !important;
+      min-width: 38px !important;
+      height: 42px !important;
+    }
+    .site-header .account-button {
+      flex: 0 0 42px !important;
+      width: 42px !important;
+      min-width: 42px !important;
+      padding: 4px !important;
+      justify-content: center !important;
+    }
+    .site-header .account-button .account-label,
+    .site-header .account-button .account-chevron {
+      display: none !important;
+    }
+  }
+}
