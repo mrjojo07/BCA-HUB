@@ -1,0 +1,141 @@
+/* BCA SYNC — iOS Safari compatibility layer
+   Keeps the existing Android/desktop design intact; only normalizes iPhone rendering. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(76px + env(safe-area-inset-top));
+  }
+
+  html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  img, video, canvas, iframe, svg {
+    max-width: 100%;
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+  }
+
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+
+  button, a, input[type="button"], input[type="submit"] {
+    touch-action: manipulation;
+  }
+
+  .site-header {
+    padding-top: max(var(--header-padding-top, 0px), env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .nav-links {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .site-footer {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  /* Prevent long labels, email addresses and resource titles from widening the page. */
+  main, section, article, .dashboard-main, .admin-main,
+  .dashboard-panel, .dashboard-stat, .admin-login {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, p, a, label, small, strong, span {
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep form controls visually aligned with the existing theme while avoiding
+     Safari's automatic zoom and undersized tap targets. */
+  input, select, textarea {
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  button, .button, [role="button"] {
+    min-height: 44px;
+  }
+
+  /* Use the dynamic viewport on iPhones with browser chrome that expands/collapses. */
+  .modal, .auth-modal, .notification-panel {
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+
+    .site-header {
+      gap: 10px;
+      min-height: 60px;
+    }
+
+    .header-actions {
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-search {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .nav-links {
+      max-width: min(88vw, 340px);
+    }
+
+    .dashboard-main, .admin-main, main {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .dashboard-stat-grid,
+    .dashboard-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-nav {
+      max-width: 100%;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .upload-notes-bar {
+      max-width: 100%;
+    }
+  }
+}
