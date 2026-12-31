@@ -1143,7 +1143,7 @@ if (bcaSyncInstallButton) {
       return;
     }
     if (bcaSyncIsIOS) {
-      showInstallHelp("<p>iPhone-il BCA SYNC add cheyyan:</p><ol><li>Website Safari-il open cheyyuka. Vere app-inte browser aanenkil Safari-il open cheyyuka.</li><li>Safari-yile <strong>Share</strong> icon tap cheyyuka.</li><li><strong>Add to Home Screen</strong> select cheyyuka.</li><li><strong>Open as Web App</strong> option kaanunnundenkil enable cheythu <strong>Add</strong> tap cheyyuka.</li></ol><p>Pinne Home Screen-il BCA SYNC app icon kaanum.</p>");
+      showInstallHelp("<p>iPhone Chrome-il BCA SYNC add cheyyan:</p><ol><li>Chrome address bar-inte aduthulla <strong>Share</strong> icon tap cheyyuka.</li><li><strong>Add to Home Screen</strong> select cheyyuka. Kaanunnillenkil share menu-il scroll cheyyuka.</li><li>Name BCA SYNC enn confirm cheythu <strong>Add</strong> tap cheyyuka.</li></ol><p>BCA SYNC icon iPhone Home Screen-il varum. Chrome-il web app support available aanenkil app pole open aakum.</p>");
       return;
     }
     if (bcaSyncInstallPrompt) {
