@@ -1,4 +1,4 @@
-500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--navy:#05080e;--navy2:#0b1220;--blue:#168cff;--gold:#168cff;--ink:#f2f5fa;--muted:#a5afbf;--paper:#080c13;--line:#202a38}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}
 .site-header{height:78px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;background:#05080e;position:sticky;top:0;z-index:20;border-bottom:1px solid #1b2431}
