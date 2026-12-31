@@ -1079,3 +1079,79 @@ siteSearchForm?.addEventListener("submit",async event=>{
   }
 });
 
+// BCA SYNC installation: Android uses the native install prompt; iPhone uses Safari's
+// Add to Home Screen flow because iOS does not expose beforeinstallprompt.
+let bcaSyncInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  bcaSyncInstallPrompt = event;
+});
+window.addEventListener("appinstalled", () => {
+  bcaSyncInstallPrompt = null;
+});
+const bcaSyncInstallButton = document.getElementById("installAppButton");
+if (bcaSyncInstallButton) {
+  const bcaSyncIsIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const bcaSyncIsStandalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+  let installDialog = document.getElementById("bcaSyncInstallHelp");
+  if (!installDialog) {
+    installDialog = document.createElement("dialog");
+    installDialog.id = "bcaSyncInstallHelp";
+    installDialog.setAttribute("aria-labelledby", "bcaSyncInstallTitle");
+    installDialog.innerHTML = `
+      <div class="bca-install-content">
+        <button type="button" class="bca-install-close" aria-label="Close">×</button>
+        <div class="bca-install-mark">BCA SYNC</div>
+        <h2 id="bcaSyncInstallTitle">Install BCA SYNC</h2>
+        <div class="bca-install-message"></div>
+        <button type="button" class="bca-install-done">Got it</button>
+      </div>`;
+    const style = document.createElement("style");
+    style.textContent = `
+      #bcaSyncInstallHelp{width:min(420px,calc(100% - 32px));border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:0;background:#101722;color:#f7f8fb;box-shadow:0 24px 80px rgba(0,0,0,.45);font:inherit}
+      #bcaSyncInstallHelp::backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(5px)}
+      #bcaSyncInstallHelp .bca-install-content{position:relative;padding:26px}
+      #bcaSyncInstallHelp .bca-install-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:inherit;font-size:28px;cursor:pointer}
+      #bcaSyncInstallHelp .bca-install-mark{font-weight:800;letter-spacing:.08em;color:#d8b66a;font-size:13px}
+      #bcaSyncInstallHelp h2{margin:12px 34px 12px 0;font-size:22px}
+      #bcaSyncInstallHelp .bca-install-message{color:#d5dbe5;line-height:1.65;font-size:15px}
+      #bcaSyncInstallHelp .bca-install-message ol{padding-left:22px}
+      #bcaSyncInstallHelp .bca-install-message li{margin:8px 0}
+      #bcaSyncInstallHelp .bca-install-done{width:100%;margin-top:18px;padding:13px 16px;border:0;border-radius:12px;background:#d8b66a;color:#111;font-weight:700;font-size:15px}
+    `;
+    document.head.append(style);
+    document.body.append(installDialog);
+    installDialog.querySelector(".bca-install-close").addEventListener("click", () => installDialog.close());
+    installDialog.querySelector(".bca-install-done").addEventListener("click", () => installDialog.close());
+    installDialog.addEventListener("click", event => {
+      if (event.target === installDialog) installDialog.close();
+    });
+  }
+
+  const showInstallHelp = message => {
+    installDialog.querySelector(".bca-install-message").innerHTML = message;
+    if (typeof installDialog.showModal === "function") installDialog.showModal();
+    else window.alert(installDialog.querySelector(".bca-install-message").textContent);
+  };
+
+  bcaSyncInstallButton.addEventListener("click", async () => {
+    if (bcaSyncIsStandalone()) {
+      showInstallHelp("<p>BCA SYNC is already added to this device's Home Screen.</p>");
+      return;
+    }
+    if (bcaSyncIsIOS) {
+      showInstallHelp("<p>iPhone-il BCA SYNC add cheyyan:</p><ol><li>Website Safari-il open cheyyuka. Vere app-inte browser aanenkil Safari-il open cheyyuka.</li><li>Safari-yile <strong>Share</strong> icon tap cheyyuka.</li><li><strong>Add to Home Screen</strong> select cheyyuka.</li><li><strong>Open as Web App</strong> option kaanunnundenkil enable cheythu <strong>Add</strong> tap cheyyuka.</li></ol><p>Pinne Home Screen-il BCA SYNC app icon kaanum.</p>");
+      return;
+    }
+    if (bcaSyncInstallPrompt) {
+      bcaSyncInstallPrompt.prompt();
+      await bcaSyncInstallPrompt.userChoice;
+      bcaSyncInstallPrompt = null;
+      return;
+    }
+    showInstallHelp("<p>Browser menu open cheythu <strong>Install app</strong> or <strong>Add to Home Screen</strong> select cheyyuka. Option browser support anusarichu vary cheyyam.</p>");
+  });
+}
