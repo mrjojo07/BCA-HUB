@@ -46,7 +46,7 @@ function applyBcaPremiumTheme(session){
   const hasAccess=true; // Premium features are free for every student.
   const storedPremium=sessionStorage.getItem("bca-sync-experience")==="premium"||localStorage.getItem("bca-sync-experience")==="premium";
   const selectedTheme=localStorage.getItem("bca-sync-theme-choice")||"";
-  const enabled=storedPremium;
+  const enabled=storedPremium && Boolean(user);
   if(!hasAccess){
     ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
   }
