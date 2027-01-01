@@ -3216,3 +3216,14 @@ body:not(.premium-mode) .computer-lab-semester-card:hover{
   box-shadow:0 12px 32px #c39a4525!important;
   transform:translateY(-2px);
 }
+
+
+/* BCA SYNC — permanent Gold Premium theme (Christmas decorations retired) */
+#premiumSnowfall,
+body.premium-mode #premiumSnowfall,
+body.premium-mode .christmas-santa-mascot,
+body .christmas-santa-mascot{display:none!important;visibility:hidden!important;}
+body.premium-mode #brandMenuToggle::after,
+body.premium-mode .hero h1::before,
+body.premium-mode .hero h1::after{content:none!important;display:none!important;background:none!important;animation:none!important;}
+body.premium-mode .hero{animation:none!important;background-image:none!important;background-size:auto!important;}
