@@ -11,7 +11,7 @@ function switchToClassicBlue(){
       sessionStorage.removeItem(key);
     });
   }catch(error){}
-  document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
+  document.body.classList.remove("premium-mode","premium-transitioning");
   updateSidebarThemeLabel();
 }
 document.addEventListener("click",event=>{
@@ -50,15 +50,14 @@ function applyBcaPremiumTheme(session){
   if(!hasAccess){
     ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
   }
-  const christmasSelected=enabled; // Premium always uses the approved red-and-gold Christmas appearance.
   const shouldAnimate=enabled&&sessionStorage.getItem("bca-sync-premium-transition")==="1";
   if(shouldAnimate){
     sessionStorage.removeItem("bca-sync-premium-transition");
-    document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
+    document.body.classList.remove("premium-mode","premium-transitioning");
     window.bcaPremiumTransitionTimers=[];
     const beginTimer=window.setTimeout(()=>{
       if(!document.body.isConnected) return;
-      document.body.classList.add("premium-transitioning","premium-mode","christmas-theme");
+      document.body.classList.add("premium-transitioning","premium-mode");
       const finishTimer=window.setTimeout(()=>{
         document.body.classList.remove("premium-transitioning");
         window.bcaPremiumTransitionTimers=[];
@@ -69,7 +68,6 @@ function applyBcaPremiumTheme(session){
     window.bcaPremiumTransitionTimers.push(beginTimer);
   }else{
     document.body.classList.toggle("premium-mode",enabled);
-    document.body.classList.toggle("christmas-theme",christmasSelected);
     document.body.classList.remove("premium-transitioning");
     updateSidebarThemeLabel();
   }
@@ -102,7 +100,7 @@ function applyBcaPremiumTheme(session){
     supabase.auth.onAuthStateChange((event,nextSession)=>{
       if(event==="SIGNED_OUT"){
         ["bca-sync-experience","bca-sync-theme-choice","bca-sync-christmas-theme","bca-sync-premium-transition"].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
-        document.body.classList.remove("premium-mode","premium-transitioning","christmas-theme");
+        document.body.classList.remove("premium-mode","premium-transitioning");
       }
       applyBcaPremiumTheme(nextSession);
     });
