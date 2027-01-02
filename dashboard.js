@@ -103,7 +103,7 @@ function renderSaved(rows) {
     const link = document.createElement("a");
     link.className = "dashboard-open-link";
     link.href = item.resource_path || "index.html";
-    link.textContent = "Open ↗";
+    link.innerHTML = "Open <svg class="ui-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>";
     if (/^https?:\/\//i.test(link.href)) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
