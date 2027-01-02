@@ -3367,3 +3367,18 @@ body.premium-mode .header-search:focus-within{
 }
 .subject-arrow-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
 .ui-arrow-icon{width:.78em!important;height:.78em!important;min-width:.78em!important;vertical-align:-.08em!important}
+
+/* Gold Premium: notification and profile control borders. */
+body.premium-mode .notification-bell,
+body.premium-mode .notification-bell:hover,
+body.premium-mode .notification-bell[aria-expanded="true"]{
+  border:1.5px solid #d8b45b!important;
+  box-shadow:0 0 0 1px #d8b45b22,0 0 14px #d8b45b24!important;
+}
+body.premium-mode .account-button{
+  border:1.5px solid #d8b45b!important;
+  box-shadow:0 0 0 1px #d8b45b22,0 0 14px #d8b45b24!important;
+}
+body.premium-mode .account-avatar{
+  border:1.5px solid #e4c574!important;
+}
