@@ -3312,3 +3312,22 @@ body.premium-mode .hero-art:after{
 /* Render subject navigation arrows as SVG so iOS never substitutes an emoji glyph. */
 .subject-arrow-icon{display:block;width:24px;height:24px;flex:0 0 24px;overflow:visible}
 .subject-item>.subject-arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+
+/* Complete the Gold Premium treatment for the homepage action bar as well. */
+body.premium-mode .upload-notes-bar{
+  background:linear-gradient(110deg,#171208 0%,#2b2110 52%,#120e08 100%)!important;
+  border:1px solid #b9944577!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,235,195,.06)!important;
+}
+body.premium-mode .upload-notes-bar .header-upload-notes,
+body.premium-mode .upload-notes-bar .header-admin-button{
+  background:linear-gradient(110deg,#fff0b7 0%,#d8b45b 48%,#a8792c 100%)!important;
+  border:1px solid #e4c574!important;
+  color:#17120a!important;
+}
+body.premium-mode main>.hero{
+  background:linear-gradient(145deg,#292012 0%,#171208 56%,#0b0906 100%)!important;
+  border-color:#b9944577!important;
+  background-image:linear-gradient(145deg,#292012 0%,#171208 56%,#0b0906 100%)!important;
+  animation:none!important;
+}
