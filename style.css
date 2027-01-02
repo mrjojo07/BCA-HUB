@@ -3308,3 +3308,7 @@ body.premium-mode .hero-art:after{
   background:none!important;
   animation:none!important;
 }
+
+/* Render subject navigation arrows as SVG so iOS never substitutes an emoji glyph. */
+.subject-arrow-icon{display:block;width:24px;height:24px;flex:0 0 24px;overflow:visible}
+.subject-item>.subject-arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
