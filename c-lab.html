@@ -694,7 +694,7 @@ int main(void) {
           setTimeout(() => copy.textContent = 'Copy code', 1500);
         });
         const load = document.createElement('button');
-        load.type = 'button'; load.className = 'lab-btn lab-topic-load'; load.textContent = 'Load in editor ↗';
+        load.type = 'button'; load.className = 'lab-btn lab-topic-load'; load.innerHTML = 'Load in editor <svg class="ui-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         load.addEventListener('click', () => {
           editor.setValue(topic.code);
           editor.focus();
