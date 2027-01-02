@@ -3423,10 +3423,16 @@ body.premium-mode .notification-item-copy small{
   }
 }
 
-/* Gold Premium: change only the notification and profile card backgrounds. */
+/* Gold Premium: gold outline only; keep notification and profile cards dark. */
 body.premium-mode .notification-bell,
 body.premium-mode .notification-bell:hover,
 body.premium-mode .notification-bell[aria-expanded="true"],
 body.premium-mode .account-button{
-  background:linear-gradient(145deg,#f7e6a8 0%,#d8b45b 58%,#a77b2c 100%)!important;
+  background:#190403!important;
+  border:1.5px solid #d8b45b!important;
+  box-shadow:0 0 0 1px #d8b45b22!important;
+}
+body.premium-mode .account-avatar{
+  background:#190403!important;
+  border:1.5px solid #d8b45b!important;
 }
