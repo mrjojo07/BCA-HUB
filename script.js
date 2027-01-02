@@ -1,5 +1,6 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
 const supabase = createClient("https://efbkhmfekfujbwfdpfhk.supabase.co", "sb_publishable_N62MLBZ5CQ7016suLKhOmg_wpuQYSbH");
+const uiArrowSvg = '<svg class="ui-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function switchToClassicBlue(){
   // Persist Classic explicitly so the asynchronous auth/theme restore cannot re-enable Gold.
@@ -212,10 +213,10 @@ function showSemester(number) {
 function showCategories(name) {
   subjectBrowser.hidden = false;
   currentSubject = name;
-  const quizCard = '<button type="button" class="material-type" data-material="mcq"><span>✓</span><h4>MCQ Quiz</h4><p>Take a 10-question random quiz from 30 important questions.</p><small>Start quiz ↗</small></button>';
+  const quizCard = '<button type="button" class="material-type" data-material="mcq"><span>✓</span><h4>MCQ Quiz</h4><p>Take a 10-question random quiz from 30 important questions.</p><small>Start quiz ' + uiArrowSvg + '</small></button>';
   const codingLabCard = ''; // Computer Lab is a separate homepage section.
   const questionDnaCard = '';
-  subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · SUBJECT</div><h3>'+name+'</h3></div><button class="browser-close" data-back="subjects" type="button">← Subjects</button></div><div class="material-grid"><button type="button" class="material-type" data-material="notes"><span>▤</span><h4>Notes</h4><p>Module-wise study notes (Modules 1–4).</p><small>Choose module ↗</small></button><button type="button" class="material-type" data-material="important-questions"><span>✦</span><h4>Important Questions</h4><p>Key questions for revision and exam preparation.</p><small>Open category ↗</small></button><button type="button" class="material-type" data-material="previous-year-questions"><span>▧</span><h4>Previous Year Questions</h4><p>Previous examination question papers.</p><small>Open category ↗</small></button>'+quizCard+codingLabCard+questionDnaCard+'</div>'+progressTrackerMarkup(name);
+  subjectBrowser.innerHTML = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · SUBJECT</div><h3>'+name+'</h3></div><button class="browser-close" data-back="subjects" type="button">← Subjects</button></div><div class="material-grid"><button type="button" class="material-type" data-material="notes"><span>▤</span><h4>Notes</h4><p>Module-wise study notes (Modules 1–4).</p><small>Choose module ' + uiArrowSvg + '</small></button><button type="button" class="material-type" data-material="important-questions"><span>✦</span><h4>Important Questions</h4><p>Key questions for revision and exam preparation.</p><small>Open category ' + uiArrowSvg + '</small></button><button type="button" class="material-type" data-material="previous-year-questions"><span>▧</span><h4>Previous Year Questions</h4><p>Previous examination question papers.</p><small>Open category ' + uiArrowSvg + '</small></button>'+quizCard+codingLabCard+questionDnaCard+'</div>'+progressTrackerMarkup(name);
   loadSubjectProgress(name);
   subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -234,7 +235,7 @@ document.addEventListener("click", event => {
 
 function showNotesModules() {
   const heading = '<div class="browser-heading"><div><div class="eyebrow">SEMESTER '+currentSemester+' · NOTES</div><h3>'+currentSubject+'</h3></div><button class="browser-close" data-back="subject" type="button">← Back to subject</button></div>';
-  const modules = '<div class="subject-list">'+Array.from({length:4}, (_, i) => i + 1).map(number => '<button type="button" class="subject-item" data-module="'+number+'"><span class="subject-number">'+String(number).padStart(2,"0")+'</span><strong>Module '+number+'</strong><span class="subject-arrow">↗</span></button>').join('')+'</div>';
+  const modules = '<div class="subject-list">'+Array.from({length:4}, (_, i) => i + 1).map(number => '<button type="button" class="subject-item" data-module="'+number+'"><span class="subject-number">'+String(number).padStart(2,"0")+'</span><strong>Module '+number+'</strong><span class="subject-arrow"><svg class="ui-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>').join('')+'</div>';
   subjectBrowser.innerHTML = heading + modules;
   subjectBrowser.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -347,7 +348,7 @@ async function showMaterials(category, moduleNumber = 0) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.className = 'subject-arrow';
-        link.textContent = 'Open ↗';
+        link.innerHTML = 'Open ' + uiArrowSvg;
         const save = document.createElement('button');
         save.type = 'button';
         save.className = 'resource-save' + (isResourceSaved(link.href) ? ' is-saved' : '');
@@ -522,7 +523,7 @@ function renderSavedResources() {
     actions.className = "saved-resource-actions";
     const open = document.createElement("a");
     open.href = item.url; open.target = "_blank"; open.rel = "noopener noreferrer";
-    open.className = "saved-open"; open.textContent = "Open ↗";
+    open.className = "saved-open"; open.innerHTML = "Open " + uiArrowSvg;
     const remove = document.createElement("button");
     remove.type = "button"; remove.className = "saved-remove";
     remove.dataset.removeSaved = String(index); remove.textContent = "Remove";
@@ -1066,7 +1067,7 @@ siteSearchForm?.addEventListener("submit",async event=>{
         const row=document.createElement("div");row.className="subject-item";
         const name=document.createElement("strong");name.textContent=file.name;
         const detail=document.createElement("small");detail.textContent=file.subject+" · "+file.category;
-        const link=document.createElement("a");link.className="subject-arrow";link.href=file.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open ↗";
+        const link=document.createElement("a");link.className="subject-arrow";link.href=file.url;link.target="_blank";link.rel="noopener noreferrer";link.innerHTML="Open "+uiArrowSvg;
         row.append(name,detail,link);list.append(row);
       });
       browser.append(list);
