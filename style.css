@@ -3422,3 +3422,30 @@ body.premium-mode .notification-item-copy small{
     min-width:min(300px,calc(100vw - 24px))!important;
   }
 }
+
+/* Gold Premium: make notification and profile controls visibly gold, not only outlined. */
+body.premium-mode .notification-bell,
+body.premium-mode .notification-bell:hover,
+body.premium-mode .notification-bell[aria-expanded="true"]{
+  background:linear-gradient(145deg,#f7e6a8 0%,#d8b45b 58%,#a77b2c 100%)!important;
+  border:1.5px solid #f0d98d!important;
+  color:#211707!important;
+  box-shadow:0 0 0 1px #d8b45b44,0 0 16px #d8b45b35,inset 0 1px 0 #fff4c8!important;
+}
+body.premium-mode .notification-bell svg{
+  stroke:#211707!important;
+}
+body.premium-mode .account-button{
+  background:linear-gradient(145deg,#f7e6a8 0%,#d8b45b 58%,#a77b2c 100%)!important;
+  border:1.5px solid #f0d98d!important;
+  color:#211707!important;
+  box-shadow:0 0 0 1px #d8b45b44,0 0 16px #d8b45b35,inset 0 1px 0 #fff4c8!important;
+}
+body.premium-mode .account-avatar{
+  background:linear-gradient(145deg,#fff0bd 0%,#dfbd68 62%,#b48735 100%)!important;
+  border:1.5px solid #fff0bd!important;
+  color:#211707!important;
+}
+body.premium-mode .account-avatar svg{
+  stroke:#211707!important;
+}
