@@ -3436,3 +3436,16 @@ body.premium-mode .account-avatar{
   background:#190403!important;
   border:1.5px solid #d8b45b!important;
 }
+
+/* iPhone notification dropdown: compact width, aligned under the bell. */
+@media(max-width:650px){
+  body.premium-mode #notificationPanel,
+  #notificationPanel{
+    box-sizing:border-box!important;
+    width:min(320px,calc(100vw - 32px))!important;
+    min-width:0!important;
+    max-width:calc(100vw - 32px)!important;
+    right:-8px!important;
+    left:auto!important;
+  }
+}
