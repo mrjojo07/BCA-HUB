@@ -3331,3 +3331,39 @@ body.premium-mode main>.hero{
   background-image:linear-gradient(145deg,#292012 0%,#171208 56%,#0b0906 100%)!important;
   animation:none!important;
 }
+
+/* Final Gold theme polish: no snow, gold search outline, smaller arrows. */
+#premiumSnowfall,
+#premiumSnowfall *,
+.snowflake,
+.christmas-snow,
+.christmas-snowfall,
+.snow-overlay,
+body.premium-mode .snow,
+body.premium-mode [class*="snowflake"],
+body.premium-mode [class*="snowfall"]{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  animation:none!important;
+  background-image:none!important;
+}
+body.premium-mode .hero,
+body.premium-mode .hero::before,
+body.premium-mode .hero::after,
+body.premium-mode .hero-art,
+body.premium-mode .hero-art::before,
+body.premium-mode .hero-art::after{
+  background-image:none!important;
+  animation:none!important;
+}
+body.premium-mode .header-search{
+  border:1.5px solid #d8b45b!important;
+  box-shadow:0 0 0 1px #d8b45b22,inset 0 1px 0 #ffffff0b,0 0 14px #d8b45b20!important;
+}
+body.premium-mode .header-search:focus-within{
+  border-color:#f4df9a!important;
+  box-shadow:0 0 0 2px #d8b45b33,0 0 18px #d8b45b35!important;
+}
+.subject-arrow-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
+.ui-arrow-icon{width:.78em!important;height:.78em!important;min-width:.78em!important;vertical-align:-.08em!important}
