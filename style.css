@@ -3450,16 +3450,18 @@ body.premium-mode .account-avatar{
   }
 }
 
-/* Premium re-entry: restore the filled-gold notification and profile cards
-   whenever body.premium-mode is applied, including after switching from Classic. */
+/* Premium header cards: gold border only, Premium dark fill inside. */
 body.premium-mode .notification-bell,
 body.premium-mode .notification-bell:hover,
 body.premium-mode .notification-bell[aria-expanded="true"],
 body.premium-mode .account-button{
-  background:linear-gradient(145deg,#f7e6a8 0%,#d8b45b 58%,#a77b2c 100%)!important;
-  border-color:#e8ca7a!important;
+  background:#190403!important;
+  border:1.5px solid #d8b45b!important;
+  border-color:#d8b45b!important;
+  box-shadow:0 0 0 1px #d8b45b22!important;
 }
 body.premium-mode .account-avatar{
-  background:linear-gradient(145deg,#f7e6a8 0%,#d8b45b 58%,#a77b2c 100%)!important;
-  border-color:#e8ca7a!important;
+  background:#190403!important;
+  border:1.5px solid #d8b45b!important;
+  border-color:#d8b45b!important;
 }
