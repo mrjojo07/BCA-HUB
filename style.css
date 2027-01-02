@@ -3382,3 +3382,43 @@ body.premium-mode .account-button{
 body.premium-mode .account-avatar{
   border:1.5px solid #e4c574!important;
 }
+
+/* Fix mobile notification inbox width and keep notification text horizontal. */
+body.premium-mode .notification-panel,
+.notification-panel{
+  box-sizing:border-box!important;
+  width:min(360px,calc(100vw - 28px))!important;
+  min-width:min(300px,calc(100vw - 28px))!important;
+  max-width:calc(100vw - 28px)!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+}
+body.premium-mode .notification-panel{
+  border:1.5px solid #d8b45b!important;
+  background:linear-gradient(145deg,#211c12,#100e0a)!important;
+  box-shadow:0 18px 48px #000b,0 0 18px #d8b45b20!important;
+}
+body.premium-mode .notification-panel-head{
+  border-bottom-color:#8e713c!important;
+}
+body.premium-mode .notification-mark-all{
+  color:#e6c779!important;
+}
+body.premium-mode .notification-item-copy,
+body.premium-mode .notification-item-copy strong,
+body.premium-mode .notification-item-copy span,
+body.premium-mode .notification-item-copy small{
+  writing-mode:horizontal-tb!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:650px){
+  .notification-panel{
+    right:-8px!important;
+    top:calc(100% + 10px)!important;
+    width:min(360px,calc(100vw - 24px))!important;
+    min-width:min(300px,calc(100vw - 24px))!important;
+  }
+}
