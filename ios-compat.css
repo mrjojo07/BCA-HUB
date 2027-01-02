@@ -245,3 +245,7 @@
 /* Use vector arrows across BCA SYNC to prevent emoji-style rendering on iOS. */
 .ui-arrow-icon{display:inline-block;width:1em;height:1em;min-width:1em;vertical-align:-0.12em;overflow:visible;color:currentColor}
 .ui-arrow-icon path{vector-effect:non-scaling-stroke}
+
+/* Keep all SVG navigation arrows compact and consistent on iOS. */
+.ui-arrow-icon{width:.78em!important;height:.78em!important;min-width:.78em!important}
+.subject-arrow-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
